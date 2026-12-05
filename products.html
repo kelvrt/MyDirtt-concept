@@ -38,7 +38,7 @@ input:focus,button:focus-visible,a:focus-visible{outline:3px solid #1747b8;outli
 <a href="home.html" style="color: #e8e9e4; text-decoration: none; padding: 8px 0">Selling DIRTT</a>
 <a href="home.html" style="color: #e8e9e4; text-decoration: none; padding: 8px 0">Learning &amp; help</a>
 </nav>
-<a href="https://my.dirtt.com/mydirtt/profile/dirtt_profile.php" aria-label="Your profile" style="width: 36px; height: 36px; border-radius: 50%; background: #e8e9e4; color: #121212; display: flex; align-items: center; justify-content: center; font-weight: 700; text-decoration: none"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg></a>
+<a href="section.html#account" aria-label="Your profile" style="width: 36px; height: 36px; border-radius: 50%; background: #e8e9e4; color: #121212; display: flex; align-items: center; justify-content: center; font-weight: 700; text-decoration: none"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg></a>
 </div>
 </header>
 
@@ -101,7 +101,7 @@ input:focus,button:focus-visible,a:focus-visible{outline:3px solid #1747b8;outli
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); column-gap: 32px">
 <sc-for list="{{item.docs}}" as="doc" hint-placeholder-count="6">
-<a class="row" href="doc.html" onClick="{{doc.view}}" style="text-decoration: none; color: #121212">
+<a class="row" href="{{doc.url}}" onClick="{{doc.view}}" style="text-decoration: none; color: #121212">
 <span class="{{doc.fcls}}">{{doc.fx}}</span>
 <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
 <span style="font-weight: 600; font-size: 15px">{{doc.t}}</span>
@@ -125,8 +125,8 @@ input:focus,button:focus-visible,a:focus-visible{outline:3px solid #1747b8;outli
 <footer style="background: #121212; color: #e8e9e4; padding: 28px max(4vw, 16px); font-size: 15px">
 <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 12px 28px">
 <span>Can't find something?</span>
-<a href="https://www.dirtt.com/contact-us/find-your-dirtt-team/" style="color: #ffffff">Find your DIRTT team</a>
-<a href="https://my.dirtt.com/?id=310" style="color: #ffffff">Support team</a>
+<a href="section.html#find-team" style="color: #ffffff">Find your DIRTT team</a>
+<a href="section.html#support" style="color: #ffffff">Support team</a>
 <span>info@dirtt.com</span>
 </div>
 </footer>
@@ -137,7 +137,10 @@ input:focus,button:focus-visible,a:focus-visible{outline:3px solid #1747b8;outli
 <script type="text/x-dc" id="logic" data-props='{"start":{"editor":"enum","options":["Walls","Doors","Casework","Power & tech","Timber frame","Floor"],"default":"Doors"},"$preview":{"width":1280,"height":3000}}'>
 class Component extends DCLogic {
   state = { docs: null, prod: null, fam: 'All', q: '', open: {} };
+  hashProd() { const m = { walls: 'Walls', doors: 'Doors', casework: 'Casework', power: 'Power & tech', 'timber-frame': 'Timber frame', floor: 'Floor' }; return m[(location.hash || '').slice(1).toLowerCase()] || null; }
   componentDidMount() {
+    this.onHash = () => { const p = this.hashProd(); if (p) this.setState({ prod: p, fam: 'All', q: '', open: {} }); };
+    window.addEventListener('hashchange', this.onHash);
     Vault.docs().then((d) => {
       d.forEach((o) => { o.h = (o.t + ' ' + o.d + ' ' + o.w + ' ' + o.k + ' ' + o.g + ' ' + o.f).toLowerCase(); });
       this.setState({ docs: d });
@@ -146,7 +149,7 @@ class Component extends DCLogic {
   renderVals() {
     const S = this.state;
     const docs = S.docs || [];
-    const prod = S.prod || this.props.start || 'Doors';
+    const prod = S.prod || this.hashProd() || this.props.start || 'Doors';
     const BLURB = {
       'Walls': 'Solid, glass and specialty walls, with their components and engineering reports.',
       'Doors': 'Sliding, pivot and swing doors and their hardware: how to spec, order and install them.',
@@ -168,7 +171,7 @@ class Component extends DCLogic {
     const famList = FAMS[prod] || [];
     const pool = inProd.filter((o) => (S.fam === 'All' || o.g === S.fam) && toks.every((t) => o.h.includes(t)));
     const ftype = (f) => f === 'pdf' ? ['pdf', 'PDF'] : f === 'dwg' ? ['dwg', 'DWG'] : /^xls/.test(f) ? ['xls', 'XLS'] : /^(doc|dot)/.test(f) ? ['doc', 'DOC'] : /^ppt/.test(f) ? ['ppt', 'PPT'] : /^(jpg|png|gif)$/.test(f) ? ['img', 'IMG'] : ['x', (f || 'file').slice(0, 4).toUpperCase()];
-    const view = (o) => { const [c, x] = ftype(o.f); return { t: o.t, meta: (o.g && o.g !== 'General' ? o.g + ' · ' : '') + o.k + (o.u ? ' · updated ' + o.u : ''), fcls: 'ft ft-' + c, fx: x, url: 'https://my.dirtt.com/?did=' + o.i, view: () => { try { localStorage.setItem('mydirtt-current', JSON.stringify(o.i)); const r = (JSON.parse(localStorage.getItem('mydirtt-recent') || '[]')).filter((y) => y !== o.i); r.unshift(o.i); localStorage.setItem('mydirtt-recent', JSON.stringify(r.slice(0, 8))); } catch (e) {} } }; };
+    const view = (o) => { const [c, x] = ftype(o.f); return { t: o.t, meta: (o.g && o.g !== 'General' ? o.g + ' · ' : '') + o.k + (o.u ? ' · updated ' + o.u : ''), fcls: 'ft ft-' + c, fx: x, url: 'doc.html?id=' + o.i, view: () => { try { localStorage.setItem('mydirtt-current', JSON.stringify(o.i)); const r = (JSON.parse(localStorage.getItem('mydirtt-recent') || '[]')).filter((y) => y !== o.i); r.unshift(o.i); localStorage.setItem('mydirtt-recent', JSON.stringify(r.slice(0, 8))); } catch (e) {} } }; };
     const stages = STAGES.map(([id, label, sub, kinds]) => {
       const list = pool.filter((o) => kinds.includes(o.k)).sort((a, b) => (b.u || '').localeCompare(a.u || '') || a.t.localeCompare(b.t));
       const open = !!S.open[id];
@@ -181,7 +184,8 @@ class Component extends DCLogic {
         toggle: () => this.setState({ open: { ...S.open, [id]: !open } })
       };
     });
-    const pick = (p) => () => this.setState({ prod: p, fam: 'All', q: '', open: {} });
+    const SLUG = { 'Walls': 'walls', 'Doors': 'doors', 'Casework': 'casework', 'Power & tech': 'power', 'Timber frame': 'timber-frame', 'Floor': 'floor' };
+    const pick = (p) => () => { try { history.replaceState(null, '', '#' + SLUG[p]); } catch (e) {} this.setState({ prod: p, fam: 'All', q: '', open: {} }); };
     return {
       name: prod, lower: prod.toLowerCase(), blurb: BLURB[prod] || '',
       q: S.q, onQ: (e) => this.setState({ q: e.target.value }),

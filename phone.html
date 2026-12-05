@@ -46,16 +46,16 @@ input:focus,button:focus-visible,a:focus-visible{outline:3px solid #1747b8;outli
 
 <div style="flex: none; margin: 0 16px; padding: 14px 16px; background: #f1f2ec; border-radius: 12px">
 <h2 style="margin: 0 0 6px; font-size: 16px">Before you start</h2>
-<a href="https://my.dirtt.com/?did=10690" target="_blank" rel="noopener" style="display: block; padding: 9px 0; font-size: 15px; color: #121212; font-weight: 500">Site dimensions handbook</a>
-<a href="https://my.dirtt.com/?did=12310" target="_blank" rel="noopener" style="display: block; padding: 9px 0; font-size: 15px; color: #121212; font-weight: 500">Packing label guide</a>
-<a href="https://my.dirtt.com/?did=10701" target="_blank" rel="noopener" style="display: block; padding: 9px 0; font-size: 15px; color: #121212; font-weight: 500">Deficiency form</a>
+<a href="doc.html?id=10690" style="display: block; padding: 9px 0; font-size: 15px; color: #121212; font-weight: 500">Site dimensions handbook</a>
+<a href="doc.html?id=12310" style="display: block; padding: 9px 0; font-size: 15px; color: #121212; font-weight: 500">Packing label guide</a>
+<a href="doc.html?id=10701" style="display: block; padding: 9px 0; font-size: 15px; color: #121212; font-weight: 500">Deficiency form</a>
 </div>
 
 <sc-if value="{{hasAlerts}}" hint-placeholder-val="{{ true }}">
 <div style="padding: 0 16px">
 <h2 style="margin: 0 0 4px; font-size: 16px">Latest {{lower}} alerts</h2>
 <sc-for list="{{alerts}}" as="doc" hint-placeholder-count="3">
-<a href="{{doc.url}}" target="_blank" rel="noopener" style="display: flex; gap: 10px; align-items: center; padding: 10px 0; border-bottom: 1px solid #e6e8e1; text-decoration: none; color: #121212">
+<a href="{{doc.url}}" onClick="{{doc.view}}" style="display: flex; gap: 10px; align-items: center; padding: 10px 0; border-bottom: 1px solid #e6e8e1; text-decoration: none; color: #121212">
 <span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #b5470b; flex: none"></span>
 <span style="font-size: 15px">{{doc.t}}</span>
 </a>
@@ -72,7 +72,7 @@ input:focus,button:focus-visible,a:focus-visible{outline:3px solid #1747b8;outli
 <p style="color: #4a4d46">Loading…</p>
 </sc-if>
 <sc-for list="{{guides}}" as="doc" hint-placeholder-count="6">
-<a href="{{doc.url}}" target="_blank" rel="noopener" style="display: flex; gap: 12px; align-items: center; padding: 11px 0; border-bottom: 1px solid #e6e8e1; text-decoration: none; color: #121212; min-height: 44px">
+<a href="{{doc.url}}" onClick="{{doc.view}}" style="display: flex; gap: 12px; align-items: center; padding: 11px 0; border-bottom: 1px solid #e6e8e1; text-decoration: none; color: #121212; min-height: 44px">
 <span class="{{doc.fcls}}">{{doc.fx}}</span>
 <span style="flex: 1; min-width: 0; font-size: 15px; font-weight: 500">{{doc.t}}</span>
 </a>
@@ -86,7 +86,7 @@ input:focus,button:focus-visible,a:focus-visible{outline:3px solid #1747b8;outli
 <nav aria-label="App" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid #dcdfd6; background: #ffffff">
 <a href="home.html" style="min-height: 56px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; color: #121212; text-decoration: none">Home</a>
 <a href="products.html" style="min-height: 56px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; color: #121212; text-decoration: none">Products</a>
-<a href="https://my.dirtt.com/?id=310" style="min-height: 56px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; color: #121212; text-decoration: none">Support</a>
+<a href="section.html#support" style="min-height: 56px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; color: #121212; text-decoration: none">Support</a>
 </nav>
 </div>
 </template>
@@ -106,7 +106,7 @@ class Component extends DCLogic {
     const docs = S.docs || [];
     const toks = S.q.toLowerCase().split(/\s+/).filter((t) => t.length > 1);
     const ftype = (f) => f === 'pdf' ? ['pdf', 'PDF'] : f === 'dwg' ? ['dwg', 'DWG'] : /^xls/.test(f) ? ['xls', 'XLS'] : /^(doc|dot)/.test(f) ? ['doc', 'DOC'] : ['x', (f || 'file').slice(0, 4).toUpperCase()];
-    const view = (o) => { const [c, x] = ftype(o.f); return { t: o.t, fcls: 'ft ft-' + c, fx: x, url: 'https://my.dirtt.com/?did=' + o.i }; };
+    const view = (o) => { const [c, x] = ftype(o.f); return { t: o.t, fcls: 'ft ft-' + c, fx: x, url: 'doc.html?id=' + o.i, view: () => { try { const r = JSON.parse(localStorage.getItem('mydirtt-recent') || '[]').filter((y) => y !== o.i); r.unshift(o.i); localStorage.setItem('mydirtt-recent', JSON.stringify(r.slice(0, 8))); } catch (e) {} } }; };
     const inProd = docs.filter((o) => o.p === S.prod);
     const guides = inProd.filter((o) => o.k === 'Install guide' && toks.every((t) => o.h.includes(t))).sort((a, b) => a.t.localeCompare(b.t));
     const alerts = inProd.filter((o) => o.k === 'Release & alert' && /alert/i.test(o.t)).slice(0, 3);

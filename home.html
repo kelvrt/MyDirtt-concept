@@ -45,8 +45,8 @@ input:focus,button:focus-visible,a:focus-visible{outline:3px solid #1747b8;outli
 <a href="#find-help" style="color: #e8e9e4; text-decoration: none; padding: 8px 0">Learning &amp; help</a>
 </nav>
 <div style="display: flex; align-items: center; gap: 16px; font-size: 15px">
-<a href="https://my.dirtt.com/myfiles" style="color: #e8e9e4; text-decoration: none">myFiles</a>
-<a href="https://my.dirtt.com/mydirtt/profile/dirtt_profile.php" aria-label="Your profile" style="width: 36px; height: 36px; border-radius: 50%; background: #e8e9e4; color: #121212; display: flex; align-items: center; justify-content: center; font-weight: 700; text-decoration: none"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg></a>
+<a href="section.html#myfiles" style="color: #e8e9e4; text-decoration: none">myFiles</a>
+<a href="section.html#account" aria-label="Your profile" style="width: 36px; height: 36px; border-radius: 50%; background: #e8e9e4; color: #121212; display: flex; align-items: center; justify-content: center; font-weight: 700; text-decoration: none"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg></a>
 </div>
 </div>
 </header>
@@ -86,7 +86,7 @@ input:focus,button:focus-visible,a:focus-visible{outline:3px solid #1747b8;outli
 <div class="card">
 <span class="{{item.fcls}}">{{item.fx}}</span>
 <div style="flex: 1; min-width: 0">
-<a href="doc.html" onClick="{{item.view}}" style="font-weight: 600; font-size: 15px; color: #121212; text-decoration: none">{{item.t}}</a>
+<a href="{{item.url}}" onClick="{{item.view}}" style="font-weight: 600; font-size: 15px; color: #121212; text-decoration: none">{{item.t}}</a>
 <div style="font-size: 13px; color: #5a5d55; margin-top: 2px">{{item.p}} · {{item.k}}</div>
 </div>
 <button type="button" class="star on" onClick="{{item.pin}}" aria-label="Remove from my shelf"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"></path></svg></button>
@@ -100,7 +100,7 @@ input:focus,button:focus-visible,a:focus-visible{outline:3px solid #1747b8;outli
 <p style="margin: 0; font-size: 15px; color: #4a4d46">Files you open will show up here.</p>
 </sc-if>
 <sc-for list="{{recent}}" as="item" hint-placeholder-count="4">
-<a href="doc.html" onClick="{{item.view}}" style="display: flex; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid #e6e8e1; text-decoration: none; color: #121212; font-size: 15px">
+<a href="{{item.url}}" onClick="{{item.view}}" style="display: flex; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid #e6e8e1; text-decoration: none; color: #121212; font-size: 15px">
 <span style="font: 700 11px Inter, sans-serif; color: #4a4d46; width: 34px; flex: none">{{item.fx}}</span>
 <span style="flex: 1; min-width: 0">{{item.t}}</span>
 </a>
@@ -128,41 +128,44 @@ input:focus,button:focus-visible,a:focus-visible{outline:3px solid #1747b8;outli
 <div id="find-products" style="border-top: 3px solid #121212; padding-top: 14px">
 <h3 style="margin: 0 0 4px; font-size: 18px; font-weight: 700">Products</h3>
 <p style="margin: 0 0 10px; font-size: 14px; color: #4a4d46">Specs, drawings, ordering and install for each product.</p>
-<a href="products.html" style="color: #1b1b1b; text-decoration: none; padding: 5px 0; display: block">Walls</a>
-<a href="products.html" style="color: #1b1b1b; text-decoration: none; padding: 5px 0; display: block">Doors</a>
-<a href="products.html" style="color: #1b1b1b; text-decoration: none; padding: 5px 0; display: block">Casework</a>
-<a href="products.html" style="color: #1b1b1b; text-decoration: none; padding: 5px 0; display: block">Power &amp; tech</a>
-<a href="products.html" style="color: #1b1b1b; text-decoration: none; padding: 5px 0; display: block">Timber frame</a>
-<a href="https://my.dirtt.com/finishes/" style="color: #1b1b1b; text-decoration: none; padding: 5px 0; display: block">Finishes</a>
+<a href="products.html#walls" style="color: #1b1b1b; text-decoration: none; padding: 5px 0; display: block">Walls</a>
+<a href="products.html#doors" style="color: #1b1b1b; text-decoration: none; padding: 5px 0; display: block">Doors</a>
+<a href="products.html#casework" style="color: #1b1b1b; text-decoration: none; padding: 5px 0; display: block">Casework</a>
+<a href="products.html#power" style="color: #1b1b1b; text-decoration: none; padding: 5px 0; display: block">Power &amp; tech</a>
+<a href="products.html#timber-frame" style="color: #1b1b1b; text-decoration: none; padding: 5px 0; display: block">Timber frame</a>
+<a href="section.html#finishes" style="color: #1b1b1b; text-decoration: none; padding: 5px 0; display: block">Finishes</a>
 </div>
 <div id="find-project" style="border-top: 3px solid #121212; padding-top: 14px">
 <h3 style="margin: 0 0 4px; font-size: 18px; font-weight: 700">Running a project</h3>
 <p style="margin: 0 0 10px; font-size: 14px; color: #4a4d46">From first design to the final walk-through.</p>
-<a href="https://my.dirtt.com/design/" style="color: #1b1b1b; text-decoration: none; padding: 5px 0; display: block">Design</a>
-<a href="https://my.dirtt.com/ordering/" style="color: #1b1b1b; text-decoration: none; padding: 5px 0; display: block">Ordering</a>
-<a href="https://my.dirtt.com/manufacturing/" style="color: #1b1b1b; text-decoration: none; padding: 5px 0; display: block">Manufacturing</a>
-<a href="https://my.dirtt.com/installation/" style="color: #1b1b1b; text-decoration: none; padding: 5px 0; display: block">Installation</a>
-<a href="https://my.dirtt.com/products/tests/" style="color: #1b1b1b; text-decoration: none; padding: 5px 0; display: block">Test results</a>
-<a href="https://my.dirtt.com/myfiles" style="color: #1b1b1b; text-decoration: none; padding: 5px 0; display: block">myFiles (project files)</a>
+<a href="section.html#design" style="color: #1b1b1b; text-decoration: none; padding: 5px 0; display: block">Design</a>
+<a href="section.html#ordering" style="color: #1b1b1b; text-decoration: none; padding: 5px 0; display: block">Ordering</a>
+<a href="section.html#manufacturing" style="color: #1b1b1b; text-decoration: none; padding: 5px 0; display: block">Manufacturing</a>
+<a href="section.html#installation" style="color: #1b1b1b; text-decoration: none; padding: 5px 0; display: block">Installation</a>
+<a href="section.html#design-integration" style="color: #1b1b1b; text-decoration: none; padding: 5px 0; display: block">Design integration</a>
+<a href="section.html#test-results" style="color: #1b1b1b; text-decoration: none; padding: 5px 0; display: block">Test results</a>
+<a href="section.html#myfiles" style="color: #1b1b1b; text-decoration: none; padding: 5px 0; display: block">myFiles (project files)</a>
 </div>
 <div id="find-selling" style="border-top: 3px solid #121212; padding-top: 14px">
 <h3 style="margin: 0 0 4px; font-size: 18px; font-weight: 700">Selling DIRTT</h3>
 <p style="margin: 0 0 10px; font-size: 14px; color: #4a4d46">Material to win and present work.</p>
-<a href="https://my.dirtt.com/tools/sales-marketing/" style="color: #1b1b1b; text-decoration: none; padding: 5px 0; display: block">Sales &amp; marketing tools</a>
-<a href="https://my.dirtt.com/images/" style="color: #1b1b1b; text-decoration: none; padding: 5px 0; display: block">Image gallery</a>
-<a href="https://my.dirtt.com/video/gallery" style="color: #1b1b1b; text-decoration: none; padding: 5px 0; display: block">Marketing videos</a>
-<a href="https://cobranding.dirtt.com/" style="color: #1b1b1b; text-decoration: none; padding: 5px 0; display: block">Co-branding guidelines</a>
-<a href="https://my.dirtt.com/applications/healthcare/" style="color: #1b1b1b; text-decoration: none; padding: 5px 0; display: block">Healthcare, government, education</a>
+<a href="section.html#sales-marketing" style="color: #1b1b1b; text-decoration: none; padding: 5px 0; display: block">Sales &amp; marketing tools</a>
+<a href="section.html#images" style="color: #1b1b1b; text-decoration: none; padding: 5px 0; display: block">Image gallery</a>
+<a href="section.html#videos" style="color: #1b1b1b; text-decoration: none; padding: 5px 0; display: block">Marketing videos</a>
+<a href="section.html#co-branding" style="color: #1b1b1b; text-decoration: none; padding: 5px 0; display: block">Co-branding guidelines</a>
+<a href="section.html#healthcare" style="color: #1b1b1b; text-decoration: none; padding: 5px 0; display: block">Healthcare</a>
+<a href="section.html#government" style="color: #1b1b1b; text-decoration: none; padding: 5px 0; display: block">Government</a>
+<a href="section.html#education" style="color: #1b1b1b; text-decoration: none; padding: 5px 0; display: block">Education</a>
 </div>
 <div id="find-help" style="border-top: 3px solid #121212; padding-top: 14px">
 <h3 style="margin: 0 0 4px; font-size: 18px; font-weight: 700">Learning &amp; help</h3>
 <p style="margin: 0 0 10px; font-size: 14px; color: #4a4d46">Training, software and people to ask.</p>
-<a href="https://my.dirtt.com/training/" style="color: #1b1b1b; text-decoration: none; padding: 5px 0; display: block">Training</a>
-<a href="https://my.dirtt.com/dirtt_design_editor/" style="color: #1b1b1b; text-decoration: none; padding: 5px 0; display: block">DIRTT Design Editor</a>
-<a href="https://my.dirtt.com/revit/" style="color: #1b1b1b; text-decoration: none; padding: 5px 0; display: block">Revit Essentials</a>
-<a href="https://my.dirtt.com/forms/" style="color: #1b1b1b; text-decoration: none; padding: 5px 0; display: block">Request forms</a>
-<a href="https://my.dirtt.com/?id=310" style="color: #1b1b1b; text-decoration: none; padding: 5px 0; display: block">Support team</a>
-<a href="https://www.dirtt.com/contact-us/find-your-dirtt-team/" style="color: #1b1b1b; text-decoration: none; padding: 5px 0; display: block">Find your DIRTT team</a>
+<a href="section.html#training" style="color: #1b1b1b; text-decoration: none; padding: 5px 0; display: block">Training</a>
+<a href="section.html#design-editor" style="color: #1b1b1b; text-decoration: none; padding: 5px 0; display: block">DIRTT Design Editor</a>
+<a href="section.html#revit" style="color: #1b1b1b; text-decoration: none; padding: 5px 0; display: block">Revit Essentials</a>
+<a href="section.html#forms" style="color: #1b1b1b; text-decoration: none; padding: 5px 0; display: block">Request forms</a>
+<a href="section.html#support" style="color: #1b1b1b; text-decoration: none; padding: 5px 0; display: block">Support team</a>
+<a href="section.html#find-team" style="color: #1b1b1b; text-decoration: none; padding: 5px 0; display: block">Find your DIRTT team</a>
 </div>
 </div>
 </div>
@@ -202,7 +205,7 @@ input:focus,button:focus-visible,a:focus-visible{outline:3px solid #1747b8;outli
 <div class="row">
 <span class="{{item.fcls}}">{{item.fx}}</span>
 <div style="flex: 1; min-width: 0">
-<a href="doc.html" onClick="{{item.view}}" style="font-weight: 600; font-size: 16px; color: #121212; text-decoration: none">{{item.t}}</a>
+<a href="{{item.url}}" onClick="{{item.view}}" style="font-weight: 600; font-size: 16px; color: #121212; text-decoration: none">{{item.t}}</a>
 <div style="font-size: 14px; color: #5a5d55; margin-top: 3px">{{item.p}} · {{item.k}}</div>
 </div>
 <span style="font-size: 14px; color: #4a4d46; white-space: nowrap; font-variant-numeric: tabular-nums">{{item.date}}</span>
@@ -235,7 +238,7 @@ input:focus,button:focus-visible,a:focus-visible{outline:3px solid #1747b8;outli
 <div class="row">
 <span class="{{item.fcls}}">{{item.fx}}</span>
 <div style="flex: 1; min-width: 0">
-<a href="doc.html" onClick="{{item.view}}" style="font-weight: 600; font-size: 16px; color: #121212; text-decoration: none">{{item.t}}</a>
+<a href="{{item.url}}" onClick="{{item.view}}" style="font-weight: 600; font-size: 16px; color: #121212; text-decoration: none">{{item.t}}</a>
 <div style="font-size: 14px; color: #5a5d55; margin-top: 3px; overflow-wrap: anywhere">{{item.sub}}</div>
 <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px">
 <span style="font-size: 13px; padding: 2px 9px; border-radius: 999px; background: #eceee8; color: #2b2d28">{{item.k}}</span>
@@ -243,7 +246,7 @@ input:focus,button:focus-visible,a:focus-visible{outline:3px solid #1747b8;outli
 </div>
 </div>
 <button type="button" class="{{item.starCls}}" onClick="{{item.pin}}" aria-pressed="{{item.pinned}}" aria-label="{{item.pinLabel}}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="{{item.starFill}}" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"></path></svg></button>
-<a href="{{item.url}}" target="_blank" rel="noopener" onClick="{{item.opened}}" style="font-size: 15px; font-weight: 600; white-space: nowrap; padding: 10px 4px">Open</a>
+<a href="{{item.url}}" onClick="{{item.view}}" style="font-size: 15px; font-weight: 600; white-space: nowrap; padding: 10px 4px">View</a>
 </div>
 </sc-for>
 
@@ -259,20 +262,20 @@ input:focus,button:focus-visible,a:focus-visible{outline:3px solid #1747b8;outli
 <div style="max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; font-size: 15px">
 <div style="display: flex; flex-direction: column; gap: 8px">
 <strong style="color: #ffffff">Tools</strong>
-<a href="https://my.dirtt.com/dirtt_design_editor/" style="color: #e8e9e4">DIRTT Design Editor</a>
-<a href="https://my.dirtt.com/revit/" style="color: #e8e9e4">Revit Essentials</a>
-<a href="https://my.dirtt.com/finishes/" style="color: #e8e9e4">Finishes</a>
+<a href="section.html#design-editor" style="color: #e8e9e4">DIRTT Design Editor</a>
+<a href="section.html#revit" style="color: #e8e9e4">Revit Essentials</a>
+<a href="section.html#finishes" style="color: #e8e9e4">Finishes</a>
 </div>
 <div style="display: flex; flex-direction: column; gap: 8px">
 <strong style="color: #ffffff">Media</strong>
-<a href="https://my.dirtt.com/images/" style="color: #e8e9e4">Image gallery</a>
-<a href="https://my.dirtt.com/video/training" style="color: #e8e9e4">Training videos</a>
-<a href="https://my.dirtt.com/calendar/" style="color: #e8e9e4">Partner calendar</a>
+<a href="section.html#images" style="color: #e8e9e4">Image gallery</a>
+<a href="section.html#training" style="color: #e8e9e4">Training videos</a>
+<a href="section.html#calendar" style="color: #e8e9e4">Partner calendar</a>
 </div>
 <div style="display: flex; flex-direction: column; gap: 8px">
 <strong style="color: #ffffff">Help</strong>
-<a href="https://www.dirtt.com/contact-us/find-your-dirtt-team/" style="color: #e8e9e4">Find your DIRTT team</a>
-<a href="https://my.dirtt.com/forms/" style="color: #e8e9e4">Request forms</a>
+<a href="section.html#find-team" style="color: #e8e9e4">Find your DIRTT team</a>
+<a href="section.html#forms" style="color: #e8e9e4">Request forms</a>
 <span>info@dirtt.com</span>
 </div>
 </div>
@@ -327,7 +330,7 @@ class Component extends DCLogic {
     const fmt = (u) => { const [y, m, d] = u.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); };
     const pins = S.pins || [];
     const togglePin = (id) => () => { const p = pins.filter((x) => x !== id); if (!pins.includes(id)) p.unshift(id); this.ls('mydirtt-shelf', p); this.setState({ pins: p }); };
-    const view = (o) => { const [c, x] = ftype(o.f); const on = pins.includes(o.i); return { t: o.t, sub: o.d || o.w, k: o.k, p: o.p, fcls: 'ft ft-' + c, fx: x, url: 'https://my.dirtt.com/?did=' + o.i, date: o.u ? fmt(o.u) : '',
+    const view = (o) => { const [c, x] = ftype(o.f); const on = pins.includes(o.i); return { t: o.t, sub: o.d || o.w, k: o.k, p: o.p, fcls: 'ft ft-' + c, fx: x, url: 'doc.html?id=' + o.i, date: o.u ? fmt(o.u) : '',
       view: () => { this.ls('mydirtt-current', o.i); this.touch(o.i); }, opened: () => this.touch(o.i), pin: togglePin(o.i),
       pinned: String(on), starCls: 'star' + (on ? ' on' : ''), starFill: on ? 'currentColor' : 'none', pinLabel: on ? 'Remove from my shelf' : 'Pin to my shelf' }; };
     const byId = new Map(docs.map((o) => [o.i, o]));

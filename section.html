@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>myDIRTT area</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;700&amp;display=swap">
+<style>
+body{margin:0;background:#fff}
+a{color:#1747b8}a:hover{color:#0d2f80}
+.ft{font:700 11px Inter,sans-serif;width:38px;height:46px;flex:none;border-radius:4px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;box-sizing:border-box;color:#fff;background:#5d6058}
+.ft-pdf{background:#b42318}.ft-dwg{background:#1747b8}.ft-xls{background:#16733a}.ft-doc{background:#2f5fa7}.ft-ppt{background:#b5470b}.ft-img{background:#6b4fa3}
+.row{display:flex;gap:14px;align-items:center;padding:11px 4px;border-bottom:1px solid #e6e8e1;text-decoration:none;color:#121212}
+.row:hover{background:#f6f7f3}
+.sib{display:block;padding:9px 12px;border-radius:8px;text-decoration:none;color:#1b1b1b;font-size:15px}
+.sib:hover{background:#eceee8}.sib.on{background:#121212;color:#fff;font-weight:600}
+input:focus,button:focus-visible,a:focus-visible{outline:3px solid #1747b8;outline-offset:2px}
+</style>
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="site.css">
+<script src="vault.js"></script>
+<script>Vault.require();</script>
+</head>
+<body>
+<div id="bar"></div>
+<template id="tpl">
+<div style="font-family: Inter, system-ui, sans-serif; color: #121212; background: #ffffff; min-height: 100%">
+<header style="background: #121212; color: #ffffff; padding: 0 max(4vw, 16px)">
+<div style="max-width: 1240px; margin: 0 auto; min-height: 64px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px">
+<a href="home.html" style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; color: #ffffff; text-decoration: none">myDIRTT</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 4px 22px; font-size: 15px; flex: 1 1 400px">
+<a href="products.html" style="color: #e8e9e4; text-decoration: none; padding: 8px 0">Products</a>
+<a href="home.html#find-project" style="color: #e8e9e4; text-decoration: none; padding: 8px 0">Running a project</a>
+<a href="home.html#find-selling" style="color: #e8e9e4; text-decoration: none; padding: 8px 0">Selling DIRTT</a>
+<a href="home.html#find-help" style="color: #e8e9e4; text-decoration: none; padding: 8px 0">Learning &amp; help</a>
+</nav>
+</div>
+</header>
+
+<section style="background: #f1f2ec; padding: 22px max(4vw, 16px) 30px">
+<div style="max-width: 1240px; margin: 0 auto">
+<nav aria-label="Breadcrumb" style="font-size: 14px; color: #4a4d46; display: flex; gap: 8px; flex-wrap: wrap">
+<a href="home.html">Home</a><span aria-hidden="true">›</span><a href="{{areaHref}}">{{area}}</a><span aria-hidden="true">›</span><strong style="color: #121212">{{title}}</strong>
+</nav>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 32px; margin-top: 16px">
+<div style="flex: 1 1 460px">
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(32px, 4.2vw, 48px); line-height: 1.05; letter-spacing: -0.02em">{{title}}</h1>
+<p style="margin: 10px 0 0; font-size: 17px; color: #2b2d28; max-width: 62ch">{{blurb}}</p>
+</div>
+<sc-if value="{{hasDocs}}" hint-placeholder-val="{{ true }}">
+<div style="flex: 0 1 360px; display: flex; align-items: center; gap: 10px; background: #fff; border: 2px solid #121212; border-radius: 10px; padding: 0 14px">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4.2-4.2"></path></svg>
+<label for="sq" style="position: absolute; left: -9999px">Search this area</label>
+<input id="sq" type="search" value="{{q}}" onChange="{{onQ}}" placeholder="Search {{title}}" autocomplete="off" style="flex: 1; min-width: 0; border: 0; outline: none; font: 16px Inter, sans-serif; padding: 13px 0; background: transparent; color: #121212">
+</div>
+</sc-if>
+</div>
+</div>
+</section>
+
+<section style="padding: 28px max(4vw, 16px) 56px">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 32px 48px; align-items: flex-start">
+<main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 34px">
+<sc-if value="{{loading}}" hint-placeholder-val="{{ false }}"><p style="color: #4a4d46">Loading…</p></sc-if>
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
+<div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; border-bottom: 2px solid #121212; padding-bottom: 8px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px">{{g.label}}</h2>
+<span style="font-size: 14px; color: #4a4d46">{{g.count}}</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); column-gap: 28px">
+<sc-for list="{{g.docs}}" as="doc" hint-placeholder-count="4">
+<a class="row" href="{{doc.url}}" onClick="{{doc.view}}">
+<span class="{{doc.fcls}}">{{doc.fx}}</span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 15px">{{doc.t}}</span><span style="font-size: 13px; color: #5a5d55">{{doc.meta}}</span></span>
+</a>
+</sc-for>
+</div>
+</div>
+</sc-for>
+<sc-if value="{{noMatch}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 24px; background: #f1f2ec; border-radius: 10px; font-size: 16px"><strong>No documents match.</strong> Try another word.</div>
+</sc-if>
+<sc-if value="{{isInfo}}" hint-placeholder-val="{{ false }}">
+<div>
+<h2 style="margin: 0 0 10px; font-family: 'Space Grotesk', sans-serif; font-size: 22px; border-bottom: 2px solid #121212; padding-bottom: 8px">What this area holds</h2>
+<ul style="margin: 0; padding-left: 22px; font-size: 16px; line-height: 1.6; max-width: 70ch">
+<sc-for list="{{items}}" as="it" hint-placeholder-count="4"><li style="margin: 6px 0">{{it}}</li></sc-for>
+</ul>
+<p style="margin: 18px 0 0; padding: 14px 16px; background: #fff4d6; border-radius: 10px; font-size: 15px; color: #3d2800; max-width: 70ch">This area's content isn't part of the concept preview. In the redesign it keeps this place in the menu, with the same layout as the other areas.</p>
+</div>
+</sc-if>
+</main>
+<aside aria-label="Related areas" style="flex: 1 1 240px; max-width: 320px">
+<h2 style="margin: 0 0 8px; font-size: 15px; color: #4a4d46; font-weight: 600">{{area}}</h2>
+<sc-for list="{{siblings}}" as="s" hint-placeholder-count="6"><a class="{{s.cls}}" href="{{s.href}}">{{s.label}}</a></sc-for>
+</aside>
+</div>
+</section>
+</div>
+</template>
+<div id="app"></div>
+<script src="dc-lite.js"></script>
+<script type="text/x-dc" id="logic" data-props='{"$preview":{"width":1280,"height":1600}}'>
+class Component extends DCLogic {
+  state = { docs: null, id: '', q: '' };
+  readHash() { return (location.hash || '#installation').slice(1).toLowerCase(); }
+  componentDidMount() {
+    this.setState({ id: this.readHash() });
+    this.onHash = () => { this.setState({ id: this.readHash(), q: '' }); try { window.scrollTo(0, 0); } catch (e) {} };
+    window.addEventListener('hashchange', this.onHash);
+    Vault.docs().then((d) => { d.forEach((o) => { o.h = (o.t + ' ' + o.d + ' ' + o.k + ' ' + o.p).toLowerCase(); }); this.setState({ docs: d }); }).catch(() => this.setState({ docs: [] }));
+  }
+  componentWillUnmount() { window.removeEventListener('hashchange', this.onHash); }
+  renderVals() {
+    const S = this.state;
+    const A = { run: ['Running a project', 'home.html#find-project'], sell: ['Selling DIRTT', 'home.html#find-selling'], help: ['Learning & help', 'home.html#find-help'], who: ['Who it\'s for', 'home.html'], prod: ['Products', 'products.html'] };
+    const SECT = {
+      'design': ['run', 'Design', 'Design resources, DIRTT details, forms and processes, ICE tools and training for designing with DIRTT.'],
+      'ordering': ['run', 'Ordering', 'Won the project, or preparing an RFP? Guides, checklists, forms, calculators and reference material for ordering.'],
+      'manufacturing': ['run', 'Manufacturing', 'How DIRTT\'s factories handle a project, with ICE files and standard operating procedures.'],
+      'installation': ['run', 'Installation', 'Installation information for every DIRTT product, with the documents that go with it.'],
+      'test-results': ['run', 'Test results', 'Sound (STC), flame spread, load and code testing documentation for DIRTT systems.'],
+      'design-integration': ['run', 'Design integration', 'CSI specifications, acoustics, smoke partitions and other material for answering technical questions.'],
+      'myfiles': ['run', 'myFiles', 'Project files shared between your team and DIRTT.', ['Project files for each job, shared with DIRTT', 'Upload, download and folder sharing']],
+      'sales-marketing': ['sell', 'Sales and marketing tools', 'General, market and solution resources for presenting and selling DIRTT.'],
+      'healthcare': ['sell', 'Healthcare', 'What makes healthcare different, with capability statements, headwalls and guidelines.'],
+      'government': ['sell', 'Government', 'Contracts, GSA forms and resources for government projects.'],
+      'education': ['sell', 'Education', 'Resources, case studies and playbooks for education projects.'],
+      'images': ['sell', 'Image gallery', 'Photos of DIRTT projects and solutions.', ['Photos by solution: solid, glass and combination walls, Leaf folding walls, headwalls, doors, casework', 'Photos by industry sector', 'Recently added collections, such as Spectra thin-profile doors and colored powdercoat', 'Advanced search and keyword directory']],
+      'videos': ['sell', 'Marketing videos', 'Videos for presentations and social media.', ['Project and product videos', 'Case study videos', 'Fly-throughs for presentations']],
+      'co-branding': ['sell', 'Co-branding guidelines', 'How DIRTT Construction Partners use the DIRTT brand alongside their own.', ['Logo use with partner brands', 'Templates and examples']],
+      'training': ['help', 'Training', 'Live training, eLearning and webinars.', ['DIRTTy ICE: foundations for presenting and designing in ICE', 'Graphics Editor', 'Construction project management', 'DIRTT Power eLearning courses', 'Webinars', 'DIRTT U, the training video gallery and continuing education (CEU)']],
+      'design-editor': ['help', 'DIRTT Design Editor', 'Download the DIRTT Design Editor and find its help and support.', ['Downloads and release notes', 'Help documentation', 'Client Support Team']],
+      'revit': ['help', 'Revit Essentials', 'DIRTT\'s Revit families and how to use and share them.'],
+      'forms': ['help', 'Request forms', 'Forms for requests to DIRTT teams, such as renders and product communications.'],
+      'support': ['help', 'Support team', 'Consistent, timely and responsive service for partners.', ['What to expect from the DIRTT Support Team', 'Quick links to common help topics', 'Contact: info@dirtt.com']],
+      'find-team': ['help', 'Find your DIRTT team', 'The DIRTT people who look after your region and projects.', ['Sales representatives by region', 'Project and support contacts']],
+      'calendar': ['help', 'Partner calendar', 'Upcoming DIRTT events, training and deadlines.', ['Training sessions and webinars', 'Partner events']],
+      'account': ['help', 'Your account', 'Your profile and settings.', ['Profile settings', 'Change password', 'Email signature']],
+      'partners': ['who', 'DIRTT Construction Partners', 'Tools, articles, agreements, hiring tools and preferred vendors for partners.'],
+      'sales-reps': ['who', 'Sales representatives', 'Articles, client tour documents and other material for sales reps.'],
+      'interior-techs': ['who', 'Interior technicians', 'Installation guides and job-site information for technicians.'],
+      'project-managers': ['who', 'Project managers', 'Project set-up, order entry, installation and post-project documents.'],
+      'architects-designers': ['who', 'Architects and designers', 'Specifications and technical material for architects and designers.'],
+      'timber-frame': ['prod', 'DIRTT Timber Frame', 'DIRTT Timber Frame structures.']
+    };
+    const id = SECT[S.id] ? S.id : 'installation';
+    const [ak, title, blurb, items] = SECT[id];
+    const docs = S.docs || [];
+    const toks = S.q.toLowerCase().split(/\s+/).filter((t) => t.length > 1);
+    const ft = (f) => f === 'pdf' ? ['pdf', 'PDF'] : f === 'dwg' ? ['dwg', 'DWG'] : /^xls/.test(f) ? ['xls', 'XLS'] : /^(doc|dot)/.test(f) ? ['doc', 'DOC'] : /^ppt/.test(f) ? ['ppt', 'PPT'] : /^(jpg|png|gif)$/.test(f) ? ['img', 'IMG'] : ['x', (f || 'file').slice(0, 4).toUpperCase()];
+    const touch = (i) => { try { const r = JSON.parse(localStorage.getItem('mydirtt-recent') || '[]').filter((x) => x !== i); r.unshift(i); localStorage.setItem('mydirtt-recent', JSON.stringify(r.slice(0, 8))); } catch (e) {} };
+    const byGroup = new Map();
+    if (!items) docs.forEach((o) => { (o.s || []).forEach(([sid, g]) => { if (sid === id && toks.every((t) => o.h.includes(t))) { if (!byGroup.has(g)) byGroup.set(g, []); if (!byGroup.get(g).includes(o)) byGroup.get(g).push(o); } }); });
+    const groups = Array.from(byGroup.entries()).sort((a, b) => (a[0] === 'General') - (b[0] === 'General') || b[1].length - a[1].length).map(([label, list]) => ({
+      label, count: list.length + (list.length === 1 ? ' document' : ' documents'),
+      docs: list.sort((a, b) => a.t.localeCompare(b.t)).map((o) => { const [c, x] = ft(o.f); return { t: o.t, meta: o.k + (o.p && o.p !== 'General' ? ' · ' + o.p : ''), fcls: 'ft ft-' + c, fx: x, url: 'doc.html?id=' + o.i, view: () => touch(o.i) }; })
+    }));
+    const siblings = Object.keys(SECT).filter((k) => SECT[k][0] === ak).map((k) => ({ label: SECT[k][1], href: 'section.html#' + k, cls: 'sib' + (k === id ? ' on' : '') }));
+    try { document.title = title + ' · myDIRTT concept'; } catch (e) {}
+    return {
+      title, blurb, area: A[ak][0], areaHref: A[ak][1], q: S.q, onQ: (e) => this.setState({ q: e.target.value }),
+      hasDocs: !items, isInfo: !!items, items: items || [], groups,
+      loading: !items && !S.docs, noMatch: !items && !!S.docs && groups.length === 0, siblings
+    };
+  }
+}
+</script>
+<script>Vault.bar();DCLite.boot();</script>
+</body>
+</html>
