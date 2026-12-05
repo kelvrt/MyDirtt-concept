@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>myDIRTT admin</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;700&amp;display=swap">
+<style>
+body{margin:0;background:#fff}
+a{color:#1747b8}a:hover{color:#0d2f80}
+.lbl{display:block;font:600 14px Inter,sans-serif;margin:0 0 6px}
+.inp{width:100%;box-sizing:border-box;font:16px Inter,sans-serif;min-height:48px;padding:10px 12px;border:1px solid #8f928a;border-radius:8px;background:#fff;color:#121212}
+.inp.bad{border-color:#b42318;border-width:2px}
+.chk{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;border:1px solid #c9ccc4;border-radius:999px;font:500 15px Inter,sans-serif;cursor:pointer}
+.chk input{width:18px;height:18px;margin:0}
+.go{min-height:52px;padding:0 24px;border:0;border-radius:10px;background:#121212;color:#fff;font:600 16px Inter,sans-serif;cursor:pointer}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid #1747b8;outline-offset:2px}
+</style>
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="site.css">
+<script src="vault.js"></script>
+<script>Vault.require("admin");</script>
+</head>
+<body>
+<div id="bar"></div>
+<template id="tpl">
+<div style="font-family: Inter, system-ui, sans-serif; color: #121212; background: #ffffff; min-height: 100%">
+<header style="background: #121212; color: #ffffff; padding: 0 max(4vw, 16px)">
+<div style="max-width: 1240px; margin: 0 auto; min-height: 64px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px">
+<a href="home.html" style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; color: #ffffff; text-decoration: none">myDIRTT</a>
+<span style="font-size: 15px; color: #e8e9e4">Admin</span>
+</div>
+</header>
+
+<section style="background: #f1f2ec; padding: 32px max(4vw, 16px)">
+<div style="max-width: 1240px; margin: 0 auto">
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(32px, 4vw, 46px); line-height: 1.05; letter-spacing: -0.02em">Add a document</h1>
+<p style="margin: 12px 0 0; font-size: 17px; color: #2b2d28; max-width: 64ch">In the redesign, every upload needs a product, a document type and a date. That keeps search, product pages and "New and updated" sorted on their own. Try it: what you add here shows up across this preview on this device.</p>
+</div>
+</section>
+
+<section style="padding: 32px max(4vw, 16px) 56px">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
+<form onSubmit="{{submit}}" novalidate="novalidate" style="flex: 999 1 520px; max-width: 680px; display: flex; flex-direction: column; gap: 18px">
+<div><label class="lbl" for="at">Title</label><input id="at" class="{{tCls}}" value="{{t}}" onChange="{{onT}}" placeholder="e.g. Pivot Door Installation Guide"></div>
+<div><label class="lbl" for="ad">Short description <span style="font-weight: 400; color: #4a4d46">(optional)</span></label><input id="ad" class="inp" value="{{d}}" onChange="{{onD}}" placeholder="One line on what it's for"></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px">
+<div><label class="lbl" for="af">File type</label>
+<select id="af" class="inp" value="{{f}}" onChange="{{onF}}"><option value="pdf">PDF</option><option value="dwg">DWG drawing</option><option value="xlsx">Excel</option><option value="docx">Word</option><option value="pptx">PowerPoint</option><option value="jpg">Image</option></select></div>
+<div><label class="lbl" for="au">Last updated</label><input id="au" type="date" class="{{uCls}}" value="{{u}}" onChange="{{onU}}"></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px">
+<div><label class="lbl" for="ap">Product</label>
+<select id="ap" class="{{pCls}}" value="{{p}}" onChange="{{onP}}"><option value="">Choose one</option><option>Walls</option><option>Doors</option><option>Casework</option><option>Power &amp; tech</option><option>Timber frame</option><option>Floor</option><option>General</option></select></div>
+<div><label class="lbl" for="ak">Document type</label>
+<select id="ak" class="{{kCls}}" value="{{k}}" onChange="{{onK}}"><option value="">Choose one</option><option>Tech sheet</option><option>Install guide</option><option>Order guide</option><option>Drawing</option><option>Test &amp; code</option><option>Form &amp; checklist</option><option>Release &amp; alert</option><option>Guide</option><option>Glossary</option><option>Reference</option></select></div>
+</div>
+<sc-if value="{{hasFam}}" hint-placeholder-val="{{ false }}">
+<fieldset style="border: 0; margin: 0; padding: 0">
+<legend class="lbl">Type of {{lowerP}}</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{fams}}" as="item" hint-placeholder-count="6">
+<label class="chk"><input type="radio" name="fam" checked="{{item.on}}" onChange="{{item.pick}}">{{item.label}}</label>
+</sc-for>
+</div>
+</fieldset>
+</sc-if>
+<fieldset style="border: 0; margin: 0; padding: 0">
+<legend class="lbl">Who it's for</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{roles}}" as="item" hint-placeholder-count="5">
+<label class="chk"><input type="checkbox" checked="{{item.on}}" onChange="{{item.toggle}}">{{item.label}}</label>
+</sc-for>
+</div>
+</fieldset>
+<fieldset style="border: 0; margin: 0; padding: 0">
+<legend class="lbl">Market <span style="font-weight: 400; color: #4a4d46">(optional)</span></legend>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{mkts}}" as="item" hint-placeholder-count="3">
+<label class="chk"><input type="checkbox" checked="{{item.on}}" onChange="{{item.toggle}}">{{item.label}}</label>
+</sc-for>
+</div>
+</fieldset>
+<sc-if value="{{err}}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 0; font-size: 15px; color: #b42318">Fill in the title, product, document type and date.</p></sc-if>
+<sc-if value="{{saved}}" hint-placeholder-val="{{ false }}"><p role="status" style="margin: 0; padding: 12px 14px; background: #e3f1e7; border-radius: 8px; font-size: 15px; color: #0f4d27">Added. Search for it on the <a href="home.html">home page</a> or find it under <a href="products.html">Products</a>.</p></sc-if>
+<div><button type="submit" class="go">Add to the library</button></div>
+</form>
+
+<aside style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 24px">
+<div>
+<h2 style="margin: 0 0 8px; font-size: 17px">Added on this device</h2>
+<sc-if value="{{noAdded}}" hint-placeholder-val="{{ true }}"><p style="margin: 0; font-size: 15px; color: #4a4d46">Nothing added yet.</p></sc-if>
+<sc-for list="{{added}}" as="item" hint-placeholder-count="2">
+<div style="display: flex; gap: 10px; align-items: center; padding: 10px 0; border-bottom: 1px solid #e6e8e1">
+<div style="flex: 1; min-width: 0"><div style="font-weight: 600; font-size: 15px">{{item.t}}</div><div style="font-size: 13px; color: #5a5d55">{{item.p}} · {{item.k}} · {{item.u}}</div></div>
+<button type="button" onClick="{{item.remove}}" style="min-height: 40px; border: 1px solid #c9ccc4; border-radius: 8px; background: #fff; padding: 0 12px; font: 500 14px Inter, sans-serif; cursor: pointer">Remove</button>
+</div>
+</sc-for>
+</div>
+<div style="padding: 18px; background: #f1f2ec; border-radius: 12px; font-size: 15px">
+<h2 style="margin: 0 0 8px; font-size: 17px">Preview logins</h2>
+<p style="margin: 0 0 6px"><strong>admin</strong>: you. Sees this Admin page.</p>
+<p style="margin: 0"><strong>guest</strong>: share with people you're showing. Sees everything except Admin.</p>
+</div>
+</aside>
+</div>
+</section>
+</div>
+</template>
+<div id="app"></div>
+<script src="dc-lite.js"></script>
+<script type="text/x-dc" id="logic" data-props='{"$preview":{"width":1280,"height":1300}}'>
+class Component extends DCLogic {
+  today() { const n = new Date(); return n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0'); }
+  state = { t: '', d: '', f: 'pdf', u: '', p: '', k: '', g: 'General', r: [], m: [], tried: false, saved: false, added: [] };
+  load() { try { return JSON.parse(localStorage.getItem('mockup-added') || '[]'); } catch (e) { return []; } }
+  save(list) { try { localStorage.setItem('mockup-added', JSON.stringify(list)); } catch (e) {} this.setState({ added: list }); }
+  componentDidMount() { this.setState({ u: this.today(), added: this.load() }); }
+  renderVals() {
+    const S = this.state;
+    const FAMS = { 'Walls': ['General', 'Solid walls', 'Glass walls', 'Other wall types', 'Components', 'Add-ons & tech', 'Engineering reports'], 'Doors': ['General', 'Sliding (barn)', 'Pivot', 'Swing (butt hinge)', 'Spectra thin-profile', 'Inspire', 'Hardware'] };
+    const f = (k) => (e) => this.setState({ [k]: e.target.value, saved: false });
+    const missing = { t: !S.t.trim(), p: !S.p, k: !S.k, u: !S.u };
+    const bad = (x) => 'inp' + (S.tried && missing[x] ? ' bad' : '');
+    const tog = (key, v) => () => { const cur = S[key]; this.setState({ [key]: cur.includes(v) ? cur.filter((x) => x !== v) : cur.concat(v), saved: false }); };
+    const submit = (e) => {
+      e.preventDefault();
+      if (Object.values(missing).some(Boolean)) { this.setState({ tried: true, saved: false }); return; }
+      const list = this.load();
+      const id = 900000 + list.length + 1 + Math.floor(Math.random() * 1000);
+      const fam = FAMS[S.p] ? S.g : '';
+      list.unshift({ i: id, t: S.t.trim(), d: S.d.trim(), f: S.f, k: S.k, p: S.p, g: fam, r: S.r, m: S.m, u: S.u, w: 'Added in this preview' });
+      this.save(list);
+      this.setState({ t: '', d: '', p: '', k: '', g: 'General', r: [], m: [], tried: false, saved: true });
+    };
+    return {
+      t: S.t, d: S.d, f: S.f, u: S.u, p: S.p, k: S.k, g: S.g,
+      onT: f('t'), onD: f('d'), onF: f('f'), onU: f('u'), onP: (e) => this.setState({ p: e.target.value, g: 'General', saved: false }), onK: f('k'), onG: f('g'),
+      tCls: bad('t'), pCls: bad('p'), kCls: bad('k'), uCls: bad('u'),
+      hasFam: !!FAMS[S.p], fams: (FAMS[S.p] || []).map((v) => ({ label: v, on: S.g === v, pick: () => this.setState({ g: v, saved: false }) })), lowerP: (S.p || '').toLowerCase(),
+      roles: ['Installer', 'Project manager', 'Designer', 'Sales', 'Partner'].map((v) => ({ label: v, on: S.r.includes(v), toggle: tog('r', v) })),
+      mkts: ['Healthcare', 'Government', 'Education'].map((v) => ({ label: v, on: S.m.includes(v), toggle: tog('m', v) })),
+      err: S.tried && Object.values(missing).some(Boolean), saved: S.saved, submit,
+      added: S.added.map((o) => ({ t: o.t, p: o.p, k: o.k, u: o.u, remove: () => this.save(this.load().filter((x) => x.i !== o.i)) })),
+      noAdded: S.added.length === 0
+    };
+  }
+}
+</script>
+<script>Vault.bar();DCLite.boot();</script>
+</body>
+</html>

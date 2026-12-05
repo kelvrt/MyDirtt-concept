@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>myDIRTT preview sign in</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;700&amp;display=swap">
+<style>
+body{margin:0;background:#fff}
+a{color:#1747b8}a:hover{color:#0d2f80}
+.tab{flex:1;font:600 16px Inter,sans-serif;min-height:52px;border:0;border-bottom:3px solid #e6e8e1;background:transparent;color:#4a4d46;cursor:pointer}
+.tab.on{color:#121212;border-bottom-color:#121212}
+.lbl{display:block;font:600 14px Inter,sans-serif;margin:0 0 6px}
+.inp{width:100%;box-sizing:border-box;font:16px Inter,sans-serif;min-height:48px;padding:10px 12px;border:1px solid #8f928a;border-radius:8px;background:#fff;color:#121212}
+.inp.bad{border-color:#b42318;border-width:2px}
+.go{width:100%;min-height:52px;border:0;border-radius:10px;background:#121212;color:#fff;font:600 16px Inter,sans-serif;cursor:pointer}
+.go:hover{background:#2b2d28}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid #1747b8;outline-offset:2px}
+</style>
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="site.css">
+<script src="vault.js"></script>
+</head>
+<body>
+<template id="tpl">
+<div style="font-family: Inter, system-ui, sans-serif; color: #121212; background: #ffffff; min-height: 100%; display: flex; flex-wrap: wrap">
+
+<div style="flex: 1 1 460px; background: #121212; color: #ffffff; padding: clamp(28px, 5vw, 64px) max(5vw, 20px); display: flex; flex-direction: column; gap: 28px; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 18px">
+<span style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap"><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 26px">myDIRTT</span><span style="font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: #fff4d6; color: #5c3b00">Concept preview, not an official DIRTT site</span></span>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(34px, 4vw, 48px); line-height: 1.05; letter-spacing: -0.02em; text-wrap: balance">Everything you need to design, order and build DIRTT.</h1>
+<p style="margin: 0; font-size: 17px; color: #d6d8d1; max-width: 48ch">The private library for DIRTT Construction Partners, architects and designers, and DIRTT employees.</p>
+</div>
+<svg role="img" aria-label="Elevation drawing of a DIRTT wall with solid panels, glass panels and a sliding door" viewBox="0 0 520 240" style="width: 100%; max-width: 560px; height: auto">
+<rect x="0" y="226" width="520" height="4" fill="#5d6058"></rect>
+<rect x="10" y="20" width="96" height="206" fill="#2b2d28" stroke="#8f928a" stroke-width="2"></rect>
+<rect x="10" y="20" width="96" height="68" fill="#3a3c36" stroke="#8f928a" stroke-width="2"></rect>
+<rect x="10" y="158" width="96" height="68" fill="#3a3c36" stroke="#8f928a" stroke-width="2"></rect>
+<rect x="114" y="20" width="96" height="206" fill="#1f3d6e" stroke="#8f928a" stroke-width="2"></rect>
+<path d="M130 40 L170 40 L130 90 Z" fill="#ffffff" opacity=".12"></path>
+<rect x="218" y="20" width="96" height="206" fill="#1f3d6e" stroke="#8f928a" stroke-width="2"></rect>
+<path d="M234 40 L274 40 L234 90 Z" fill="#ffffff" opacity=".12"></path>
+<rect x="306" y="12" width="150" height="6" rx="2" fill="#d6d8d1"></rect>
+<rect x="330" y="20" width="96" height="206" fill="#e8e9e4" stroke="#8f928a" stroke-width="2"></rect>
+<rect x="408" y="104" width="6" height="40" rx="3" fill="#121212"></rect>
+<rect x="434" y="20" width="76" height="206" fill="#2b2d28" stroke="#8f928a" stroke-width="2"></rect>
+<rect x="434" y="96" width="76" height="62" fill="#b42318" stroke="#8f928a" stroke-width="2"></rect>
+</svg>
+<p style="margin: 0; font-size: 15px; color: #d6d8d1">Specs, drawings, ordering and install guides · Training and the DIRTT Design Editor · Project files</p>
+</div>
+
+<div style="flex: 1 1 460px; padding: clamp(28px, 5vw, 64px) max(5vw, 20px); display: flex; justify-content: center; align-items: flex-start">
+<div style="width: 100%; max-width: 440px; display: flex; flex-direction: column; gap: 22px">
+<div role="tablist" aria-label="Sign in or request access" style="display: flex">
+<button type="button" role="tab" class="{{signTab}}" aria-selected="{{isSign}}" onClick="{{toSign}}">Sign in</button>
+<button type="button" role="tab" class="{{reqTab}}" aria-selected="{{isReq}}" onClick="{{toReq}}">Request access</button>
+</div>
+
+<sc-if value="{{showSign}}" hint-placeholder-val="{{ true }}">
+<form onSubmit="{{submitSign}}" novalidate="novalidate" style="display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; font-size: 15px; color: #2b2d28">Sign in with the preview login you were given.</p>
+<div>
+<label class="lbl" for="un">Username</label>
+<input id="un" class="{{unCls}}" autocomplete="username" autocapitalize="none" spellcheck="false" value="{{user}}" onChange="{{onUser}}">
+</div>
+<div>
+<label class="lbl" for="pw">Password</label>
+<input id="pw" class="{{pwCls}}" type="password" autocomplete="current-password" value="{{pass}}" onChange="{{onPass}}">
+</div>
+<sc-if value="{{err}}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 0; font-size: 14px; color: #b42318">{{err}}</p></sc-if>
+<button type="submit" class="go">{{goText}}</button>
+<p style="margin: 0; font-size: 14px; color: #4a4d46; border-top: 1px solid #e6e8e1; padding-top: 16px">No login? Ask the person who shared this preview with you.</p>
+</form>
+</sc-if>
+
+<sc-if value="{{showReq}}" hint-placeholder-val="{{ false }}">
+<form onSubmit="{{submitReq}}" novalidate="novalidate" style="display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-size: 15px; color: #2b2d28">Tell us who you are and the DIRTT team will set you up.</p>
+<p style="margin: 0; padding: 10px 12px; background: #fff4d6; border-radius: 8px; font-size: 14px; color: #5c3b00">Preview only: this form shows the idea and doesn't send anything.</p>
+<div><label class="lbl" for="rn">Full name</label><input id="rn" class="{{nameCls}}" autocomplete="name" value="{{name}}" onChange="{{onName}}"></div>
+<div><label class="lbl" for="re">Work email</label><input id="re" class="{{remCls}}" type="email" autocomplete="email" value="{{remail}}" onChange="{{onRemail}}" placeholder="name@company.com"></div>
+<div><label class="lbl" for="rc">Company</label><input id="rc" class="{{coCls}}" autocomplete="organization" value="{{co}}" onChange="{{onCo}}"></div>
+<div><label class="lbl" for="rr">Your role</label>
+<select id="rr" class="{{roleCls}}" value="{{role}}" onChange="{{onRole}}">
+<option value="">Choose one</option>
+<option>DIRTT Construction Partner</option>
+<option>Architect or designer</option>
+<option>Sales representative</option>
+<option>Interior technician</option>
+<option>Project manager</option>
+<option>DIRTT employee</option>
+<option>Student</option>
+<option>Other</option>
+</select></div>
+<div><label class="lbl" for="rd">Your DIRTT contact <span style="font-weight: 400; color: #4a4d46">(optional)</span></label><input id="rd" class="inp" value="{{contact}}" onChange="{{onContact}}" placeholder="Sales rep or partner name"></div>
+<sc-if value="{{reqErr}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 14px; color: #b42318">Please fill in the highlighted fields.</p></sc-if>
+<button type="submit" class="go">Send request</button>
+</form>
+</sc-if>
+
+<sc-if value="{{showSent}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 22px; background: #f1f2ec; border-radius: 12px; display: flex; flex-direction: column; gap: 10px">
+<strong style="font-size: 18px">Request sent (preview)</strong>
+<span style="font-size: 15px; color: #2b2d28">Thanks, {{name}}. On the real site, the DIRTT team would review the request for {{co}} and email {{remail}} when the account is ready. Nothing was sent from this preview.</span>
+<button type="button" onClick="{{toSign}}" style="align-self: flex-start; border: 0; background: none; padding: 8px 0; color: #1747b8; font: 600 15px Inter, sans-serif; cursor: pointer; text-decoration: underline">Back to sign in</button>
+</div>
+</sc-if>
+</div>
+</div>
+</div>
+</template>
+<div id="app"></div>
+<script src="dc-lite.js"></script>
+<script type="text/x-dc" id="logic" data-props='{"$preview":{"width":1280,"height":960}}'>
+class Component extends DCLogic {
+  state = { view: 'sign', user: '', pass: '', err: '', busy: false, name: '', remail: '', co: '', role: '', contact: '', triedReq: false };
+  componentDidMount() {
+    const q = new URLSearchParams(location.search);
+    if (!q.has('preview') && window.Vault && Vault.session()) location.replace(q.get('next') || 'home.html');
+  }
+  renderVals() {
+    const S = this.state;
+    const okEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
+    const f = (k) => (e) => this.setState({ [k]: e.target.value, err: '' });
+    const bad = (cond, tried) => 'inp' + (tried && cond ? ' bad' : '');
+    const reqBad = { name: !S.name.trim(), remail: !okEmail(S.remail), co: !S.co.trim(), role: !S.role };
+    const isSignView = S.view === 'sign';
+    const signIn = async (e) => {
+      e.preventDefault();
+      if (S.busy) return;
+      if (!S.user.trim() || !S.pass) { this.setState({ err: 'Enter your username and password.' }); return; }
+      this.setState({ busy: true, err: '' });
+      try {
+        await Vault.login(S.user, S.pass);
+        const next = new URLSearchParams(location.search).get('next');
+        location.href = next && /^[a-z]+\.html$/.test(next) ? next : 'home.html';
+      } catch (x) { this.setState({ busy: false, pass: '', err: x.message === 'nomatch' ? 'That username and password don\'t match.' : 'Sign-in failed. Please try again.' }); }
+    };
+    return {
+      user: S.user, pass: S.pass, name: S.name, remail: S.remail, co: S.co, role: S.role, contact: S.contact,
+      onUser: f('user'), onPass: f('pass'), onName: f('name'), onRemail: f('remail'), onCo: f('co'), onRole: f('role'), onContact: f('contact'),
+      isSign: String(isSignView), isReq: String(!isSignView),
+      signTab: 'tab' + (isSignView ? ' on' : ''), reqTab: 'tab' + (!isSignView ? ' on' : ''),
+      toSign: () => this.setState({ view: 'sign' }), toReq: () => this.setState({ view: 'req' }),
+      showSign: S.view === 'sign', showReq: S.view === 'req', showSent: S.view === 'sent',
+      err: S.err, unCls: 'inp' + (S.err ? ' bad' : ''), pwCls: 'inp' + (S.err ? ' bad' : ''),
+      goText: S.busy ? 'Signing in…' : 'Sign in', submitSign: signIn,
+      nameCls: bad(reqBad.name, S.triedReq), remCls: bad(reqBad.remail, S.triedReq), coCls: bad(reqBad.co, S.triedReq), roleCls: bad(reqBad.role, S.triedReq),
+      reqErr: S.triedReq && Object.values(reqBad).some(Boolean),
+      submitReq: (e) => { e.preventDefault(); if (Object.values(reqBad).some(Boolean)) this.setState({ triedReq: true }); else this.setState({ view: 'sent' }); }
+    };
+  }
+}
+</script>
+<script>DCLite.boot();</script>
+</body>
+</html>

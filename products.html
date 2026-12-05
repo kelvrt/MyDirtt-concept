@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>myDIRTT products</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;700&amp;display=swap">
+<style>
+body{margin:0;background:#fff}
+a{color:#1747b8}a:hover{color:#0d2f80}
+.tab{font:600 16px Inter,sans-serif;min-height:48px;padding:0 18px;border:0;border-bottom:3px solid transparent;background:transparent;color:#4a4d46;cursor:pointer;white-space:nowrap}
+.tab:hover{color:#121212}.tab.on{color:#121212;border-bottom-color:#121212}
+.chip{font:500 15px Inter,sans-serif;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid #c9ccc4;background:#fff;color:#1b1b1b;cursor:pointer}
+.chip:hover{border-color:#121212}.chip.on{background:#121212;color:#fff;border-color:#121212}
+.ft{font:700 11px Inter,sans-serif;width:38px;height:46px;flex:none;border-radius:4px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;box-sizing:border-box;color:#fff;background:#5d6058}
+.ft-pdf{background:#b42318}.ft-dwg{background:#1747b8}.ft-xls{background:#16733a}.ft-doc{background:#2f5fa7}.ft-ppt{background:#b5470b}.ft-img{background:#6b4fa3}
+.row{display:flex;gap:14px;align-items:center;padding:11px 4px;border-bottom:1px solid #e6e8e1}
+.row:hover{background:#f6f7f3}
+input:focus,button:focus-visible,a:focus-visible{outline:3px solid #1747b8;outline-offset:2px}
+</style>
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="site.css">
+<script src="vault.js"></script>
+<script>Vault.require();</script>
+</head>
+<body>
+<div id="bar"></div>
+<template id="tpl">
+<div style="font-family: Inter, system-ui, sans-serif; color: #121212; background: #ffffff; min-height: 100%">
+
+<header style="background: #121212; color: #ffffff; padding: 0 max(4vw, 16px)">
+<div style="max-width: 1240px; margin: 0 auto; min-height: 64px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px">
+<a href="home.html" style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; color: #ffffff; text-decoration: none">myDIRTT</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 4px 22px; font-size: 15px; flex: 1 1 400px">
+<a href="products.html" style="color: #ffffff; font-weight: 600; text-decoration: none; padding: 8px 0; border-bottom: 2px solid #ffffff">Products</a>
+<a href="home.html" style="color: #e8e9e4; text-decoration: none; padding: 8px 0">Running a project</a>
+<a href="home.html" style="color: #e8e9e4; text-decoration: none; padding: 8px 0">Selling DIRTT</a>
+<a href="home.html" style="color: #e8e9e4; text-decoration: none; padding: 8px 0">Learning &amp; help</a>
+</nav>
+<a href="https://my.dirtt.com/mydirtt/profile/dirtt_profile.php" aria-label="Your profile" style="width: 36px; height: 36px; border-radius: 50%; background: #e8e9e4; color: #121212; display: flex; align-items: center; justify-content: center; font-weight: 700; text-decoration: none"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg></a>
+</div>
+</header>
+
+<section style="background: #f1f2ec; padding: 22px max(4vw, 16px) 0">
+<div style="max-width: 1240px; margin: 0 auto">
+<nav aria-label="Breadcrumb" style="font-size: 14px; color: #4a4d46; display: flex; gap: 8px; flex-wrap: wrap">
+<a href="home.html">Home</a><span aria-hidden="true">›</span><span>Products</span><span aria-hidden="true">›</span><strong style="color: #121212">{{name}}</strong>
+</nav>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 32px; margin-top: 18px">
+<div style="flex: 1 1 420px">
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(34px, 4.4vw, 50px); line-height: 1.05; letter-spacing: -0.02em">{{name}}</h1>
+<p style="margin: 10px 0 0; font-size: 17px; color: #2b2d28; max-width: 60ch">{{blurb}}</p>
+</div>
+<div style="flex: 0 1 380px; display: flex; align-items: center; gap: 10px; background: #fff; border: 2px solid #121212; border-radius: 10px; padding: 0 14px">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4.2-4.2"></path></svg>
+<label for="pq" style="position: absolute; left: -9999px">Search within this product</label>
+<input id="pq" type="search" value="{{q}}" onChange="{{onQ}}" placeholder="Search {{name}}" autocomplete="off" style="flex: 1; min-width: 0; border: 0; outline: none; font: 16px Inter, sans-serif; padding: 13px 0; background: transparent; color: #121212">
+</div>
+</div>
+<div role="tablist" aria-label="Products" style="display: flex; gap: 4px; overflow-x: auto; margin-top: 22px">
+<sc-for list="{{prods}}" as="item" hint-placeholder-count="6">
+<button type="button" role="tab" class="{{item.cls}}" aria-selected="{{item.on}}" onClick="{{item.pick}}">{{item.label}} <span style="font-weight: 400; color: #6a6d65">{{item.n}}</span></button>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section style="padding: 24px max(4vw, 16px) 8px; border-top: 1px solid #dcdfd6">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px">
+<sc-if value="{{hasFam}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<span style="font-size: 15px; color: #4a4d46; margin-right: 4px">Type of {{lower}}</span>
+<sc-for list="{{fams}}" as="item" hint-placeholder-count="7">
+<button type="button" class="{{item.cls}}" onClick="{{item.pick}}" aria-pressed="{{item.on}}">{{item.label}}</button>
+</sc-for>
+</div>
+</sc-if>
+<nav aria-label="On this page" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px">
+<sc-for list="{{stages}}" as="item" hint-placeholder-count="5">
+<a href="#{{item.id}}" style="display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; border: 1px solid #dcdfd6; border-radius: 10px; text-decoration: none; color: #121212; min-height: 72px">
+<span style="font-weight: 600; font-size: 16px">{{item.label}}</span>
+<span style="font-size: 14px; color: #4a4d46">{{item.countText}}</span>
+</a>
+</sc-for>
+</nav>
+</div>
+</section>
+
+<section style="padding: 16px max(4vw, 16px) 56px">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
+<sc-if value="{{loading}}" hint-placeholder-val="{{ false }}">
+<p style="color: #4a4d46; font-size: 16px">Loading documents…</p>
+</sc-if>
+<sc-for list="{{stages}}" as="item" hint-placeholder-count="5">
+<sc-if value="{{item.has}}" hint-placeholder-val="{{ true }}">
+<div id="{{item.id}}">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; border-bottom: 2px solid #121212; padding-bottom: 8px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px; letter-spacing: -0.01em">{{item.label}}</h2>
+<span style="font-size: 15px; color: #4a4d46">{{item.sub}}</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); column-gap: 32px">
+<sc-for list="{{item.docs}}" as="doc" hint-placeholder-count="6">
+<a class="row" href="doc.html" onClick="{{doc.view}}" style="text-decoration: none; color: #121212">
+<span class="{{doc.fcls}}">{{doc.fx}}</span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<span style="font-weight: 600; font-size: 15px">{{doc.t}}</span>
+<span style="font-size: 13px; color: #5a5d55">{{doc.meta}}</span>
+</span>
+</a>
+</sc-for>
+</div>
+<sc-if value="{{item.more}}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{item.toggle}}" style="margin-top: 12px; min-height: 44px; padding: 0 18px; border: 1px solid #121212; border-radius: 10px; background: #fff; font: 600 15px Inter, sans-serif; color: #121212; cursor: pointer">{{item.moreText}}</button>
+</sc-if>
+</div>
+</sc-if>
+</sc-for>
+<sc-if value="{{empty}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 28px; background: #f1f2ec; border-radius: 10px; font-size: 16px"><strong>No documents match.</strong> Try another word or pick “All” above.</div>
+</sc-if>
+</div>
+</section>
+
+<footer style="background: #121212; color: #e8e9e4; padding: 28px max(4vw, 16px); font-size: 15px">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 12px 28px">
+<span>Can't find something?</span>
+<a href="https://www.dirtt.com/contact-us/find-your-dirtt-team/" style="color: #ffffff">Find your DIRTT team</a>
+<a href="https://my.dirtt.com/?id=310" style="color: #ffffff">Support team</a>
+<span>info@dirtt.com</span>
+</div>
+</footer>
+</div>
+</template>
+<div id="app"></div>
+<script src="dc-lite.js"></script>
+<script type="text/x-dc" id="logic" data-props='{"start":{"editor":"enum","options":["Walls","Doors","Casework","Power & tech","Timber frame","Floor"],"default":"Doors"},"$preview":{"width":1280,"height":3000}}'>
+class Component extends DCLogic {
+  state = { docs: null, prod: null, fam: 'All', q: '', open: {} };
+  componentDidMount() {
+    Vault.docs().then((d) => {
+      d.forEach((o) => { o.h = (o.t + ' ' + o.d + ' ' + o.w + ' ' + o.k + ' ' + o.g + ' ' + o.f).toLowerCase(); });
+      this.setState({ docs: d });
+    }).catch(() => this.setState({ docs: [] }));
+  }
+  renderVals() {
+    const S = this.state;
+    const docs = S.docs || [];
+    const prod = S.prod || this.props.start || 'Doors';
+    const BLURB = {
+      'Walls': 'Solid, glass and specialty walls, with their components and engineering reports.',
+      'Doors': 'Sliding, pivot and swing doors and their hardware: how to spec, order and install them.',
+      'Casework': 'Millwork and casework: the process, guides, tech sheets and finishes.',
+      'Power & tech': 'Power, networks, media walls and other technology built into DIRTT walls.',
+      'Timber frame': 'DIRTT Timber Frame structures: overview, design and ordering.',
+      'Floor': 'Access floor documents.'
+    };
+    const FAMS = { 'Walls': ['Solid walls', 'Glass walls', 'Other wall types', 'Components', 'Add-ons & tech', 'Engineering reports', 'General'], 'Doors': ['Sliding (barn)', 'Pivot', 'Swing (butt hinge)', 'Spectra thin-profile', 'Inspire', 'Hardware', 'General'] };
+    const STAGES = [
+      ['learn', 'Learn & spec', 'Tech sheets, guides and test results', ['Tech sheet', 'Guide', 'Glossary', 'Reference', 'Test & code']],
+      ['draw', 'Drawings & CAD', 'DWG shop drawings and section details', ['Drawing']],
+      ['order', 'Ordering', 'Order guides, calculators and forms', ['Order guide', 'Form & checklist']],
+      ['install', 'Installing', 'Step-by-step install guides', ['Install guide']],
+      ['updates', 'Updates & alerts', 'Product releases, changes and alerts', ['Release & alert']]
+    ];
+    const toks = S.q.toLowerCase().split(/\s+/).filter((t) => t.length > 1);
+    const inProd = docs.filter((o) => o.p === prod);
+    const famList = FAMS[prod] || [];
+    const pool = inProd.filter((o) => (S.fam === 'All' || o.g === S.fam) && toks.every((t) => o.h.includes(t)));
+    const ftype = (f) => f === 'pdf' ? ['pdf', 'PDF'] : f === 'dwg' ? ['dwg', 'DWG'] : /^xls/.test(f) ? ['xls', 'XLS'] : /^(doc|dot)/.test(f) ? ['doc', 'DOC'] : /^ppt/.test(f) ? ['ppt', 'PPT'] : /^(jpg|png|gif)$/.test(f) ? ['img', 'IMG'] : ['x', (f || 'file').slice(0, 4).toUpperCase()];
+    const view = (o) => { const [c, x] = ftype(o.f); return { t: o.t, meta: (o.g && o.g !== 'General' ? o.g + ' · ' : '') + o.k + (o.u ? ' · updated ' + o.u : ''), fcls: 'ft ft-' + c, fx: x, url: 'https://my.dirtt.com/?did=' + o.i, view: () => { try { localStorage.setItem('mydirtt-current', JSON.stringify(o.i)); const r = (JSON.parse(localStorage.getItem('mydirtt-recent') || '[]')).filter((y) => y !== o.i); r.unshift(o.i); localStorage.setItem('mydirtt-recent', JSON.stringify(r.slice(0, 8))); } catch (e) {} } }; };
+    const stages = STAGES.map(([id, label, sub, kinds]) => {
+      const list = pool.filter((o) => kinds.includes(o.k)).sort((a, b) => (b.u || '').localeCompare(a.u || '') || a.t.localeCompare(b.t));
+      const open = !!S.open[id];
+      const shown = open || toks.length ? list : list.slice(0, 8);
+      return {
+        id: 'stage-' + id, label, sub, has: list.length > 0,
+        countText: list.length ? list.length + (list.length === 1 ? ' document' : ' documents') : 'None here',
+        docs: shown.map(view), more: list.length > 8 && !toks.length,
+        moreText: open ? 'Show fewer' : 'Show all ' + list.length,
+        toggle: () => this.setState({ open: { ...S.open, [id]: !open } })
+      };
+    });
+    const pick = (p) => () => this.setState({ prod: p, fam: 'All', q: '', open: {} });
+    return {
+      name: prod, lower: prod.toLowerCase(), blurb: BLURB[prod] || '',
+      q: S.q, onQ: (e) => this.setState({ q: e.target.value }),
+      prods: ['Walls', 'Doors', 'Casework', 'Power & tech', 'Timber frame', 'Floor'].map((p) => ({ label: p, n: docs.length ? docs.filter((o) => o.p === p).length : '', on: String(p === prod), cls: 'tab' + (p === prod ? ' on' : ''), pick: pick(p) })),
+      hasFam: famList.length > 0,
+      fams: ['All'].concat(famList).map((f) => ({ label: f === 'All' ? 'All ' + prod.toLowerCase() : f, on: String(S.fam === f), cls: 'chip' + (S.fam === f ? ' on' : ''), pick: () => this.setState({ fam: f, open: {} }) })),
+      stages, loading: !S.docs, empty: !!S.docs && pool.length === 0
+    };
+  }
+}
+</script>
+<script>Vault.bar();DCLite.boot();</script>
+</body>
+</html>

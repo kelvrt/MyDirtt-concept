@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>myDIRTT document</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;700&amp;display=swap">
+<style>
+body{margin:0;background:#fff}
+a{color:#1747b8}a:hover{color:#0d2f80}
+.ft{font:700 11px Inter,sans-serif;width:38px;height:46px;flex:none;border-radius:4px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;box-sizing:border-box;color:#fff;background:#5d6058}
+.ft-pdf{background:#b42318}.ft-dwg{background:#1747b8}.ft-xls{background:#16733a}.ft-doc{background:#2f5fa7}.ft-ppt{background:#b5470b}.ft-img{background:#6b4fa3}
+.cov{border-radius:6px;padding:22px;min-height:300px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;background:#5d6058;box-shadow:0 1px 0 #00000014}
+.cov-pdf{background:#b42318}.cov-dwg{background:#1747b8}.cov-xls{background:#16733a}.cov-doc{background:#2f5fa7}.cov-ppt{background:#b5470b}.cov-img{background:#6b4fa3}
+.rel{display:flex;gap:12px;align-items:center;width:100%;padding:10px 4px;border:0;border-bottom:1px solid #e6e8e1;background:transparent;text-align:left;cursor:pointer;font:inherit;color:#121212}
+.rel:hover{background:#f6f7f3}
+.pin{font:600 15px Inter,sans-serif;min-height:48px;border-radius:10px;border:1px solid #121212;background:#fff;color:#121212;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.pin.on{background:#fff4d6;border-color:#8a5a00;color:#5c3b00}
+input:focus,button:focus-visible,a:focus-visible{outline:3px solid #1747b8;outline-offset:2px}
+</style>
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="site.css">
+<script src="vault.js"></script>
+<script>Vault.require();</script>
+</head>
+<body>
+<div id="bar"></div>
+<template id="tpl">
+<div style="font-family: Inter, system-ui, sans-serif; color: #121212; background: #ffffff; min-height: 100%">
+
+<header style="background: #121212; color: #ffffff; padding: 0 max(4vw, 16px)">
+<div style="max-width: 1240px; margin: 0 auto; min-height: 64px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px">
+<a href="home.html" style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; color: #ffffff; text-decoration: none">myDIRTT</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 4px 22px; font-size: 15px; flex: 1 1 400px">
+<a href="products.html" style="color: #e8e9e4; text-decoration: none; padding: 8px 0">Products</a>
+<a href="home.html" style="color: #e8e9e4; text-decoration: none; padding: 8px 0">Running a project</a>
+<a href="home.html" style="color: #e8e9e4; text-decoration: none; padding: 8px 0">Selling DIRTT</a>
+<a href="home.html" style="color: #e8e9e4; text-decoration: none; padding: 8px 0">Learning &amp; help</a>
+</nav>
+<a href="https://my.dirtt.com/mydirtt/profile/dirtt_profile.php" aria-label="Your profile" style="width: 36px; height: 36px; border-radius: 50%; background: #e8e9e4; color: #121212; display: flex; align-items: center; justify-content: center; font-weight: 700; text-decoration: none"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg></a>
+</div>
+</header>
+
+<section style="background: #f1f2ec; padding: 20px max(4vw, 16px) 32px">
+<div style="max-width: 1240px; margin: 0 auto">
+<nav aria-label="Breadcrumb" style="font-size: 14px; color: #4a4d46; display: flex; gap: 8px; flex-wrap: wrap">
+<a href="home.html">Home</a><span aria-hidden="true">›</span>
+<a href="products.html">{{prod}}</a>
+<sc-if value="{{hasFam}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true">›</span><span>{{fam}}</span></sc-if>
+</nav>
+<div style="display: flex; flex-wrap: wrap; gap: 32px; margin-top: 18px; align-items: flex-start">
+<div style="flex: 999 1 520px; min-width: 0">
+<div style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px">
+<span style="font-size: 13px; padding: 3px 10px; border-radius: 999px; background: #121212; color: #ffffff">{{kind}}</span>
+<span style="font-size: 13px; padding: 3px 10px; border-radius: 999px; background: #ffffff; color: #2b2d28; border: 1px solid #c9ccc4">{{prod}}</span>
+<sc-if value="{{hasDate}}" hint-placeholder-val="{{ true }}"><span style="font-size: 13px; padding: 3px 10px; border-radius: 999px; background: #fff4d6; color: #5c3b00">Updated {{date}}</span></sc-if>
+</div>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(30px, 3.8vw, 44px); line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance">{{title}}</h1>
+<p style="margin: 12px 0 0; font-size: 17px; color: #2b2d28; max-width: 62ch">{{summary}}</p>
+<dl style="margin: 22px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0 28px; max-width: 760px">
+<sc-for list="{{meta}}" as="m" hint-placeholder-count="6">
+<div style="padding: 10px 0; border-top: 1px solid #d6d9cf">
+<dt style="font-size: 13px; color: #4a4d46">{{m.label}}</dt>
+<dd style="margin: 2px 0 0; font-size: 15px; font-weight: 500; overflow-wrap: anywhere">{{m.value}}</dd>
+</div>
+</sc-for>
+</dl>
+</div>
+<aside aria-label="Actions" style="flex: 1 1 280px; max-width: 360px; display: flex; flex-direction: column; gap: 12px">
+<div class="{{coverCls}}">
+<span style="font: 700 15px Inter, sans-serif; opacity: .9">{{ext}} file</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; line-height: 1.15">{{title}}</span>
+<span style="font-size: 13px; opacity: .85">myDIRTT · {{prod}}</span>
+</div>
+<a href="{{url}}" target="_blank" rel="noopener" onClick="{{onOpen}}" style="min-height: 52px; border-radius: 10px; background: #121212; color: #ffffff; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 16px; text-decoration: none">Open the {{ext}}</a>
+<button type="button" class="{{pinCls}}" onClick="{{togglePin}}" aria-pressed="{{pinned}}">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="{{starFill}}" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"></path></svg>
+<span>{{pinText}}</span>
+</button>
+<button type="button" onClick="{{copy}}" style="min-height: 44px; border: 0; background: transparent; color: #1747b8; font: 600 15px Inter, sans-serif; cursor: pointer; text-decoration: underline">{{copyText}}</button>
+</aside>
+</div>
+</div>
+</section>
+
+<section style="padding: 32px max(4vw, 16px) 56px">
+<div style="max-width: 1240px; margin: 0 auto">
+<h2 style="margin: 0 0 4px; font-family: 'Space Grotesk', sans-serif; font-size: 26px; letter-spacing: -0.01em">Goes with this document</h2>
+<p style="margin: 0 0 18px; color: #4a4d46; font-size: 15px">Other {{lowerProd}} files you'll likely need for the same job, in job order.</p>
+<sc-if value="{{loading}}" hint-placeholder-val="{{ false }}"><p style="color: #4a4d46">Loading…</p></sc-if>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px 32px">
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="4">
+<div>
+<h3 style="margin: 0 0 4px; font-size: 17px; padding-bottom: 8px; border-bottom: 2px solid #121212">{{g.label}}</h3>
+<sc-for list="{{g.docs}}" as="doc" hint-placeholder-count="3">
+<button type="button" class="rel" onClick="{{doc.pick}}">
+<span class="{{doc.fcls}}">{{doc.fx}}</span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<span style="font-weight: 600; font-size: 15px">{{doc.t}}</span>
+<span style="font-size: 13px; color: #5a5d55">{{doc.k}}</span>
+</span>
+</button>
+</sc-for>
+</div>
+</sc-for>
+</div>
+<sc-if value="{{noRelated}}" hint-placeholder-val="{{ false }}">
+<p style="font-size: 16px; color: #4a4d46">No closely related files found. Browse <a href="products.html">all {{lowerProd}} documents</a>.</p>
+</sc-if>
+</div>
+</section>
+</div>
+</template>
+<div id="app"></div>
+<script src="dc-lite.js"></script>
+<script type="text/x-dc" id="logic" data-props='{"start":{"editor":"int","default":15751},"$preview":{"width":1280,"height":1500}}'>
+class Component extends DCLogic {
+  state = { docs: null, id: null, pins: [], copied: false };
+  ls(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || 'null'); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
+  componentDidMount() {
+    Vault.docs().then((d) => this.setState({ docs: d })).catch(() => this.setState({ docs: [] }));
+    this.sync();
+    this.timer = setInterval(() => this.sync(), 800);
+  }
+  componentWillUnmount() { clearInterval(this.timer); }
+  sync() {
+    const cur = this.ls('mydirtt-current');
+    const pins = this.ls('mydirtt-shelf') || this.state.pins;
+    const next = {};
+    if (cur && cur !== this.lastCur) { this.lastCur = cur; next.id = cur; next.copied = false; }
+    if (JSON.stringify(pins) !== JSON.stringify(this.state.pins)) next.pins = pins;
+    if (Object.keys(next).length) this.setState(next);
+  }
+  go(id) {
+    this.lastCur = id; this.ls('mydirtt-current', id);
+    const rec = (this.ls('mydirtt-recent') || []).filter((x) => x !== id); rec.unshift(id); this.ls('mydirtt-recent', rec.slice(0, 8));
+    this.setState({ id, copied: false });
+    try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
+  }
+  renderVals() {
+    const S = this.state;
+    const docs = S.docs || [];
+    const id = S.id || this.props.start || 15751;
+    const o = docs.find((x) => x.i === id) || docs.find((x) => x.i === 15751) || { i: id, t: 'Loading document…', d: '', f: 'pdf', k: '', p: '', g: '', w: '', u: '' };
+    const ft = (f) => f === 'pdf' ? ['pdf', 'PDF'] : f === 'dwg' ? ['dwg', 'DWG'] : /^xls/.test(f) ? ['xls', 'Excel'] : /^(doc|dot)/.test(f) ? ['doc', 'Word'] : /^ppt/.test(f) ? ['ppt', 'PowerPoint'] : /^(jpg|png|gif)$/.test(f) ? ['img', 'image'] : ['x', (f || 'file').toUpperCase()];
+    const [c, ext] = ft(o.f);
+    const fmt = (u) => { const [y, m, d] = u.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }); };
+    const KIND_TXT = { 'Tech sheet': 'Specifications and dimensions to spec this product.', 'Install guide': 'Step-by-step instructions for installing on site.', 'Order guide': 'How to configure, price and order this product.', 'Drawing': 'CAD drawing for shop drawings and details.', 'Release & alert': 'A product release, change or alert to know about.', 'Test & code': 'Test results and code documentation.', 'Form & checklist': 'A form or checklist to fill in.', 'Guide': 'A how-to guide.', 'Glossary': 'Part names and terms.', 'Reference': 'Reference material.' };
+    const STAGES = [['Learn & spec', ['Tech sheet', 'Guide', 'Glossary', 'Reference', 'Test & code']], ['Drawings & CAD', ['Drawing']], ['Ordering', ['Order guide', 'Form & checklist']], ['Installing', ['Install guide']], ['Updates & alerts', ['Release & alert']]];
+    const STOP = new Set(['guide', 'design', 'order', 'installation', 'install', 'tech', 'sheet', 'technical', 'dirtt', 'with', 'and', 'the', 'for', 'release', 'update', 'product', 'overview', 'details', 'detail']);
+    const words = (t) => new Set(t.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter((w) => w.length > 3 && !STOP.has(w)));
+    const mine = words(o.t);
+    const scored = docs.filter((x) => x.i !== o.i && x.p === o.p).map((x) => { let s = 0; words(x.t).forEach((w) => { if (mine.has(w)) s += 2; }); if (o.g && o.g !== 'General' && x.g === o.g) s += 3; return [x, s]; }).filter(([, s]) => s > 1).sort((a, b) => b[1] - a[1]).slice(0, 12).map(([x]) => x);
+    const pinned = (S.pins || []).includes(o.i);
+    const url = 'https://my.dirtt.com/?did=' + o.i;
+    const groups = STAGES.map(([label, kinds]) => ({ label, docs: scored.filter((x) => kinds.includes(x.k)).map((x) => { const [cc, xx] = ft(x.f); return { t: x.t, k: x.k, fcls: 'ft ft-' + cc, fx: xx.slice(0, 4).toUpperCase(), pick: () => this.go(x.i) }; }) })).filter((g) => g.docs.length);
+    return {
+      title: o.t, summary: o.d || KIND_TXT[o.k] || '', kind: o.k || 'Document', prod: o.p || 'Products', lowerProd: (o.p || 'product').toLowerCase(),
+      fam: o.g, hasFam: !!o.g && o.g !== 'General', hasDate: !!o.u, date: o.u ? fmt(o.u) : '',
+      ext, coverCls: 'cov cov-' + c, url,
+      meta: [
+        { label: 'File type', value: ext },
+        { label: 'Last updated', value: o.u ? fmt(o.u) : 'Not recorded yet' },
+        { label: 'Product', value: o.p + (o.g && o.g !== 'General' ? ' · ' + o.g : '') },
+        { label: 'Document ID', value: String(o.i) },
+        { label: 'Version and file size', value: 'From myDIRTT records' },
+        { label: 'On the current site', value: o.w || '—' }
+      ],
+      pinned: String(pinned), pinCls: 'pin' + (pinned ? ' on' : ''), pinText: pinned ? 'On my shelf' : 'Pin to my shelf', starFill: pinned ? 'currentColor' : 'none',
+      togglePin: () => { const p = (S.pins || []).filter((x) => x !== o.i); if (!pinned) p.unshift(o.i); this.ls('mydirtt-shelf', p); this.setState({ pins: p }); },
+      onOpen: () => { const rec = (this.ls('mydirtt-recent') || []).filter((x) => x !== o.i); rec.unshift(o.i); this.ls('mydirtt-recent', rec.slice(0, 8)); },
+      copy: () => { try { navigator.clipboard.writeText(url).then(() => this.setState({ copied: true }), () => this.setState({ copied: 'fail' })); } catch (e) { this.setState({ copied: 'fail' }); } },
+      copyText: S.copied === true ? 'Link copied' : S.copied === 'fail' ? url : 'Copy link to share',
+      groups, noRelated: !!S.docs && groups.length === 0, loading: !S.docs
+    };
+  }
+}
+</script>
+<script>Vault.bar();DCLite.boot();</script>
+</body>
+</html>

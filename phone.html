@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>myDIRTT phone view</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;700&amp;display=swap">
+<style>
+body{margin:0;background:#fff}
+a{color:#1747b8}
+.chip{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #c9ccc4;background:#fff;color:#1b1b1b;cursor:pointer;white-space:nowrap;flex:none}
+.chip.on{background:#121212;color:#fff;border-color:#121212}
+.ft{font:700 10px Inter,sans-serif;width:34px;height:42px;flex:none;border-radius:4px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:5px;box-sizing:border-box;color:#fff;background:#5d6058}
+.ft-pdf{background:#b42318}.ft-dwg{background:#1747b8}.ft-xls{background:#16733a}.ft-doc{background:#2f5fa7}
+input:focus,button:focus-visible,a:focus-visible{outline:3px solid #1747b8;outline-offset:2px}
+</style>
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="site.css">
+<script src="vault.js"></script>
+<script>Vault.require();</script>
+</head>
+<body class="phone">
+<div id="bar"></div>
+<template id="tpl">
+<div style="width: 390px; height: 844px; display: flex; flex-direction: column; font-family: Inter, system-ui, sans-serif; color: #121212; background: #ffffff; overflow: hidden">
+
+<div style="background: #121212; color: #ffffff; padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px">myDIRTT</span>
+<span style="font-size: 14px; color: #d6d8d1">On site</span>
+</div>
+<label for="mq" style="position: absolute; left: -9999px">Search install guides</label>
+<div style="display: flex; align-items: center; gap: 10px; background: #ffffff; border-radius: 10px; padding: 0 12px">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4.2-4.2"></path></svg>
+<input id="mq" type="search" value="{{q}}" onChange="{{onQ}}" placeholder="Search install guides" autocomplete="off" style="flex: 1; min-width: 0; border: 0; outline: none; font: 16px Inter, sans-serif; padding: 13px 0; background: transparent; color: #121212">
+</div>
+</div>
+
+<div style="flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 22px; padding: 16px 0 24px">
+<div style="display: flex; flex: none; gap: 8px; overflow-x: auto; padding: 0 16px 4px">
+<sc-for list="{{prods}}" as="item" hint-placeholder-count="5">
+<button type="button" class="{{item.cls}}" onClick="{{item.pick}}" aria-pressed="{{item.on}}">{{item.label}}</button>
+</sc-for>
+</div>
+
+<div style="flex: none; margin: 0 16px; padding: 14px 16px; background: #f1f2ec; border-radius: 12px">
+<h2 style="margin: 0 0 6px; font-size: 16px">Before you start</h2>
+<a href="https://my.dirtt.com/?did=10690" target="_blank" rel="noopener" style="display: block; padding: 9px 0; font-size: 15px; color: #121212; font-weight: 500">Site dimensions handbook</a>
+<a href="https://my.dirtt.com/?did=12310" target="_blank" rel="noopener" style="display: block; padding: 9px 0; font-size: 15px; color: #121212; font-weight: 500">Packing label guide</a>
+<a href="https://my.dirtt.com/?did=10701" target="_blank" rel="noopener" style="display: block; padding: 9px 0; font-size: 15px; color: #121212; font-weight: 500">Deficiency form</a>
+</div>
+
+<sc-if value="{{hasAlerts}}" hint-placeholder-val="{{ true }}">
+<div style="padding: 0 16px">
+<h2 style="margin: 0 0 4px; font-size: 16px">Latest {{lower}} alerts</h2>
+<sc-for list="{{alerts}}" as="doc" hint-placeholder-count="3">
+<a href="{{doc.url}}" target="_blank" rel="noopener" style="display: flex; gap: 10px; align-items: center; padding: 10px 0; border-bottom: 1px solid #e6e8e1; text-decoration: none; color: #121212">
+<span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #b5470b; flex: none"></span>
+<span style="font-size: 15px">{{doc.t}}</span>
+</a>
+</sc-for>
+</div>
+</sc-if>
+
+<div style="padding: 0 16px">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px">{{prod}} install guides</h2>
+<span style="font-size: 14px; color: #4a4d46">{{count}}</span>
+</div>
+<sc-if value="{{loading}}" hint-placeholder-val="{{ false }}">
+<p style="color: #4a4d46">Loading…</p>
+</sc-if>
+<sc-for list="{{guides}}" as="doc" hint-placeholder-count="6">
+<a href="{{doc.url}}" target="_blank" rel="noopener" style="display: flex; gap: 12px; align-items: center; padding: 11px 0; border-bottom: 1px solid #e6e8e1; text-decoration: none; color: #121212; min-height: 44px">
+<span class="{{doc.fcls}}">{{doc.fx}}</span>
+<span style="flex: 1; min-width: 0; font-size: 15px; font-weight: 500">{{doc.t}}</span>
+</a>
+</sc-for>
+<sc-if value="{{empty}}" hint-placeholder-val="{{ false }}">
+<p style="font-size: 15px; color: #4a4d46">No install guides match. Try another word.</p>
+</sc-if>
+</div>
+</div>
+
+<nav aria-label="App" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid #dcdfd6; background: #ffffff">
+<a href="home.html" style="min-height: 56px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; color: #121212; text-decoration: none">Home</a>
+<a href="products.html" style="min-height: 56px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; color: #121212; text-decoration: none">Products</a>
+<a href="https://my.dirtt.com/?id=310" style="min-height: 56px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; color: #121212; text-decoration: none">Support</a>
+</nav>
+</div>
+</template>
+<div id="app"></div>
+<script src="dc-lite.js"></script>
+<script type="text/x-dc" id="logic" data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  state = { docs: null, prod: 'Doors', q: '' };
+  componentDidMount() {
+    Vault.docs().then((d) => {
+      d.forEach((o) => { o.h = (o.t + ' ' + o.g + ' ' + o.w).toLowerCase(); });
+      this.setState({ docs: d });
+    }).catch(() => this.setState({ docs: [] }));
+  }
+  renderVals() {
+    const S = this.state;
+    const docs = S.docs || [];
+    const toks = S.q.toLowerCase().split(/\s+/).filter((t) => t.length > 1);
+    const ftype = (f) => f === 'pdf' ? ['pdf', 'PDF'] : f === 'dwg' ? ['dwg', 'DWG'] : /^xls/.test(f) ? ['xls', 'XLS'] : /^(doc|dot)/.test(f) ? ['doc', 'DOC'] : ['x', (f || 'file').slice(0, 4).toUpperCase()];
+    const view = (o) => { const [c, x] = ftype(o.f); return { t: o.t, fcls: 'ft ft-' + c, fx: x, url: 'https://my.dirtt.com/?did=' + o.i }; };
+    const inProd = docs.filter((o) => o.p === S.prod);
+    const guides = inProd.filter((o) => o.k === 'Install guide' && toks.every((t) => o.h.includes(t))).sort((a, b) => a.t.localeCompare(b.t));
+    const alerts = inProd.filter((o) => o.k === 'Release & alert' && /alert/i.test(o.t)).slice(0, 3);
+    return {
+      q: S.q, onQ: (e) => this.setState({ q: e.target.value }),
+      prod: S.prod, lower: S.prod.toLowerCase(),
+      prods: ['Walls', 'Doors', 'Casework', 'Power & tech', 'Floor'].map((p) => ({ label: p, on: String(p === S.prod), cls: 'chip' + (p === S.prod ? ' on' : ''), pick: () => this.setState({ prod: p, q: '' }) })),
+      guides: guides.map(view), count: S.docs ? String(guides.length) : '',
+      alerts: alerts.map(view), hasAlerts: alerts.length > 0 && !toks.length,
+      loading: !S.docs, empty: !!S.docs && guides.length === 0
+    };
+  }
+}
+</script>
+<script>Vault.bar();DCLite.boot();</script>
+</body>
+</html>
