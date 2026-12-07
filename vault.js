@@ -53,7 +53,7 @@
       const links = [['home.html', 'Home'], ['products.html', 'Products'], ['doc.html', 'Document'], ['phone.html', 'Phone view'], ['index.html?preview=1', 'Sign-in page'], ['about.html', 'About this concept']];
       if (s.role === 'admin') links.push(['admin.html', 'Admin']);
       el.className = 'cbar';
-      el.innerHTML = '<div class="cbar-in"><span class="cbar-tag">Concept preview</span><span class="cbar-note">A proposed redesign of myDIRTT. Not an official DIRTT website.</span><nav class="cbar-nav" aria-label="Preview screens"></nav><span class="cbar-who"></span></div>';
+      el.innerHTML = '<div class="cbar-in"><span class="cbar-tag">Concept preview</span><span class="cbar-note">A proposed redesign of myDIRTT, DIRTT\'s private portal for partners and employees. Not an official DIRTT website.</span><nav class="cbar-nav" aria-label="Preview screens"></nav><span class="cbar-who"></span></div>';
       const nav = el.querySelector('.cbar-nav');
       links.forEach(([h, t]) => { const a = document.createElement('a'); a.href = h; a.textContent = t; if (h.split('?')[0] === here && !h.includes('?')) a.setAttribute('aria-current', 'page'); nav.appendChild(a); });
       const who = el.querySelector('.cbar-who');
