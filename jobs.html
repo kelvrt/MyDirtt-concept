@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>My jobs</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;700&amp;display=swap">
+<style>
+body{margin:0;background:#fff}
+a{color:#1747b8}a:hover{color:#0d2f80}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid #121212;background:#fff;color:#121212;font:600 15px Inter,sans-serif;text-decoration:none;cursor:pointer}
+.btn.pri{background:#121212;color:#fff}.btn.warn{border-color:#b42318;color:#b42318}
+.card{display:flex;flex-direction:column;gap:10px;padding:18px;border:1px solid #dcdfd6;border-radius:12px;background:#fff;text-decoration:none;color:#121212}
+.card:hover{border-color:#121212}
+.bar{height:8px;border-radius:99px;background:#e6e8e1;overflow:hidden}.bar>span{display:block;height:100%;background:#16733a}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border:1px solid #c9ccc4;border-radius:999px;font:500 15px Inter,sans-serif;cursor:pointer;background:#fff}
+.chip input{width:18px;height:18px;margin:0}
+.lbl{display:block;font:600 14px Inter,sans-serif;margin:0 0 6px}
+.inp{width:100%;box-sizing:border-box;font:16px Inter,sans-serif;min-height:48px;padding:10px 12px;border:1px solid #8f928a;border-radius:8px;background:#fff;color:#121212}
+.inp.bad{border:2px solid #b42318}
+.step{border-bottom:1px solid #e6e8e1;padding:12px 0}
+.step.done .stitle{color:#4a4d46;text-decoration:line-through}
+.ck{width:24px;height:24px;margin:2px 0 0;flex:none;accent-color:#16733a}
+.ft{font:700 11px Inter,sans-serif;width:34px;height:42px;flex:none;border-radius:4px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:5px;box-sizing:border-box;color:#fff;background:#5d6058}
+.ft-pdf{background:#b42318}.ft-dwg{background:#1747b8}.ft-xls{background:#16733a}.ft-doc{background:#2f5fa7}
+.row{display:flex;gap:12px;align-items:center;padding:9px 2px;border-bottom:1px solid #e6e8e1;text-decoration:none;color:#121212}
+.row:hover{background:#f6f7f3}
+.thumb{width:72px;height:72px;object-fit:cover;border-radius:6px;border:1px solid #dcdfd6}
+input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid #1747b8;outline-offset:2px}
+</style>
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="site.css">
+<script src="vault.js"></script>
+<script>Vault.require();</script>
+</head>
+<body>
+<div id="bar"></div>
+<template id="tpl">
+<div style="font-family: Inter, system-ui, sans-serif; color: #121212; background: #ffffff; min-height: 100%">
+<header style="background: #121212; color: #ffffff; padding: 0 max(4vw, 16px)">
+<div style="max-width: 1240px; margin: 0 auto; min-height: 64px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px">
+<a href="home.html" style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; color: #ffffff; text-decoration: none">myDIRTT</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 4px 22px; font-size: 15px; flex: 1 1 400px">
+<a href="jobs.html" style="color: #ffffff; font-weight: 600; text-decoration: none; padding: 8px 0">My jobs</a>
+<a href="products.html" style="color: #e8e9e4; text-decoration: none; padding: 8px 0">Products</a>
+<a href="home.html#find-project" style="color: #e8e9e4; text-decoration: none; padding: 8px 0">Running a project</a>
+<a href="home.html#find-selling" style="color: #e8e9e4; text-decoration: none; padding: 8px 0">Selling DIRTT</a>
+<a href="home.html#find-help" style="color: #e8e9e4; text-decoration: none; padding: 8px 0">Learning &amp; help</a>
+</nav>
+</div>
+</header>
+
+<sc-if value="{{isList}}" hint-placeholder-val="{{ true }}">
+<section style="background: #f1f2ec; padding: 28px max(4vw, 16px)">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div style="flex: 1 1 420px">
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(34px, 4.4vw, 50px); line-height: 1.05; letter-spacing: -0.02em">My jobs</h1>
+<p style="margin: 10px 0 0; font-size: 17px; color: #2b2d28; max-width: 60ch">Each job gets its own pack of guides, alerts and drawings for the products you're installing, and a checklist from the first site visit to sign-off.</p>
+</div>
+<a class="btn pri" href="#new">Add a job</a>
+</div>
+</section>
+<section style="padding: 28px max(4vw, 16px) 56px">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+<main style="flex: 999 1 560px; min-width: 0">
+<sc-if value="{{hasExamples}}" hint-placeholder-val="{{ true }}"><p style="margin: 0 0 14px; font-size: 14px; color: #4a4d46">Jobs marked Example show how it works. Add your own with "Add a job".</p></sc-if>
+<sc-if value="{{noJobs}}" hint-placeholder-val="{{ false }}"><p style="padding: 22px; border: 1px dashed #c9ccc4; border-radius: 12px; font-size: 16px">No jobs yet. Add one to get its job pack and checklist.</p></sc-if>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px">
+<sc-for list="{{jobs}}" as="job" hint-placeholder-count="2">
+<a class="card" href="{{job.href}}">
+<div style="display: flex; justify-content: space-between; gap: 8px; align-items: flex-start">
+<strong style="font-size: 18px; line-height: 1.25">{{job.name}}</strong>
+<sc-if value="{{job.example}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: #fff4d6; color: #5c3b00; flex: none">Example</span></sc-if>
+</div>
+<span style="font-size: 14px; color: #4a4d46">{{job.when}}</span>
+<span style="font-size: 14px; color: #2b2d28">{{job.prods}}</span>
+<div class="bar" aria-hidden="true"><span style="width: {{job.pct}}%"></span></div>
+<div style="display: flex; justify-content: space-between; gap: 8px; font-size: 14px"><span>{{job.progress}}</span><sc-if value="{{job.hasAlerts}}" hint-placeholder-val="{{ true }}"><span style="color: #b5470b; font-weight: 600">{{job.alertText}}</span></sc-if></div>
+</a>
+</sc-for>
+</div>
+</main>
+<aside style="flex: 1 1 280px; max-width: 360px; display: flex; flex-direction: column; gap: 16px">
+<div style="padding: 18px; border: 1px solid #dcdfd6; border-radius: 12px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><h2 style="margin: 0; font-size: 17px">Your certifications</h2><span style="font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: #fff4d6; color: #5c3b00">Example</span></div>
+<sc-for list="{{certs}}" as="c" hint-placeholder-count="3">
+<div style="display: flex; gap: 10px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid #e6e8e1">
+<span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; margin-top: 6px; flex: none; background: {{c.dot}}"></span>
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 15px">{{c.name}}</span><span style="font-size: 13px; color: #4a4d46">{{c.status}}</span></span>
+</div>
+</sc-for>
+<a href="section.html#training" style="display: inline-block; margin-top: 10px; font-size: 15px; font-weight: 600">Find training</a>
+</div>
+<div style="padding: 18px; background: #f1f2ec; border-radius: 12px">
+<h2 style="margin: 0 0 6px; font-size: 17px">Scan a packing label</h2>
+<p style="margin: 0 0 12px; font-size: 15px; color: #2b2d28">Point your phone at the label on a DIRTT box to open its install guide and parts list.</p>
+<button type="button" class="btn" onClick="{{toggleScan}}">Scan a label</button>
+<sc-if value="{{showScan}}" hint-placeholder-val="{{ false }}"><p role="status" style="margin: 12px 0 0; padding: 10px 12px; background: #fff4d6; border-radius: 8px; font-size: 14px; color: #3d2800">Preview only: scanning needs DIRTT's label data, so it isn't switched on here.</p></sc-if>
+</div>
+</aside>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{isForm}}" hint-placeholder-val="{{ false }}">
+<section style="background: #f1f2ec; padding: 24px max(4vw, 16px)">
+<div style="max-width: 1240px; margin: 0 auto">
+<nav aria-label="Breadcrumb" style="font-size: 14px; color: #4a4d46"><a href="#">My jobs</a> › {{formTitle}}</nav>
+<h1 style="margin: 12px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(30px, 4vw, 44px); line-height: 1.05; letter-spacing: -0.02em">{{formTitle}}</h1>
+</div>
+</section>
+<section style="padding: 28px max(4vw, 16px) 56px">
+<form onSubmit="{{saveJob}}" novalidate="novalidate" style="max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px">
+<div><label class="lbl" for="jn">Job name</label><input id="jn" class="{{nameCls}}" value="{{fName}}" onChange="{{onName}}" placeholder="e.g. Clinic fit-out, Level 3"></div>
+<div><label class="lbl" for="js">Site or client <span style="font-weight: 400; color: #4a4d46">(optional)</span></label><input id="js" class="inp" value="{{fSite}}" onChange="{{onSite}}" placeholder="Address or client name"></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px">
+<div><label class="lbl" for="j1">Start date</label><input id="j1" type="date" class="inp" value="{{fStart}}" onChange="{{onStart}}"></div>
+<div><label class="lbl" for="j2">Finish date</label><input id="j2" type="date" class="inp" value="{{fEnd}}" onChange="{{onEnd}}"></div>
+</div>
+<sc-for list="{{pickGroups}}" as="pg" hint-placeholder-count="3">
+<fieldset style="border: 0; margin: 0; padding: 0">
+<legend class="lbl">{{pg.label}}</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{pg.items}}" as="it" hint-placeholder-count="5"><label class="chip"><input type="checkbox" checked="{{it.on}}" onChange="{{it.toggle}}">{{it.label}}</label></sc-for>
+</div>
+</fieldset>
+</sc-for>
+<sc-if value="{{formErr}}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 0; color: #b42318; font-size: 15px">Give the job a name and pick at least one product.</p></sc-if>
+<div style="display: flex; gap: 12px; flex-wrap: wrap"><button type="submit" class="btn pri">Save job</button><a class="btn" href="{{cancelHref}}">Cancel</a></div>
+</form>
+</section>
+</sc-if>
+
+<sc-if value="{{isDetail}}" hint-placeholder-val="{{ false }}">
+<section style="background: #f1f2ec; padding: 22px max(4vw, 16px) 26px">
+<div style="max-width: 1240px; margin: 0 auto">
+<nav aria-label="Breadcrumb" style="font-size: 14px; color: #4a4d46"><a href="#">My jobs</a> › {{d.name}}</nav>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-top: 12px">
+<div style="flex: 1 1 420px">
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(30px, 4vw, 46px); line-height: 1.05; letter-spacing: -0.02em">{{d.name}}</h1>
+<p style="margin: 8px 0 0; font-size: 16px; color: #2b2d28">{{d.meta}}</p>
+<p style="margin: 6px 0 0; font-size: 15px; color: #2b2d28">{{d.prods}}</p>
+</div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<a class="btn" href="{{d.editHref}}">Edit job</a>
+<button type="button" class="btn" onClick="{{toggleOffline}}">Save for offline</button>
+<button type="button" class="{{delCls}}" onClick="{{del}}">{{delText}}</button>
+</div>
+</div>
+<sc-if value="{{showOffline}}" hint-placeholder-val="{{ false }}"><p role="status" style="margin: 14px 0 0; padding: 10px 12px; background: #fff4d6; border-radius: 8px; font-size: 14px; color: #3d2800; max-width: 760px">Preview only: on the finished site this saves all {{d.packCount}} files in this job pack to your phone, so they open on site with no signal.</p></sc-if>
+<div style="display: flex; align-items: center; gap: 14px; margin-top: 18px; max-width: 760px">
+<div class="bar" style="flex: 1"><span style="width: {{d.pct}}%"></span></div><span style="font-size: 15px; font-weight: 600; white-space: nowrap">{{d.progress}}</span>
+</div>
+</div>
+</section>
+
+<section style="padding: 24px max(4vw, 16px) 56px">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px">
+<sc-if value="{{d.needsTraining}}" hint-placeholder-val="{{ false }}">
+<p role="note" style="margin: 0; padding: 14px 16px; border: 2px solid #b5470b; border-radius: 10px; font-size: 15px; background: #fff8f1">This job includes Spectra thin-profile doors. Your example certifications show training is needed before installing them. <a href="section.html#training">Find training</a></p>
+</sc-if>
+<sc-if value="{{d.hasAlerts}}" hint-placeholder-val="{{ true }}">
+<div id="alerts" style="padding: 16px 18px; border: 1px solid #e9c99a; background: #fff8f1; border-radius: 12px">
+<h2 style="margin: 0 0 6px; font-size: 18px">Alerts for this job's products</h2>
+<sc-for list="{{d.alerts}}" as="doc" hint-placeholder-count="3">
+<a href="{{doc.url}}" onClick="{{doc.view}}" style="display: flex; gap: 10px; align-items: center; padding: 8px 0; text-decoration: none; color: #121212; font-size: 15px; border-bottom: 1px solid #f0dcc0"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #b5470b; flex: none"></span><span style="flex: 1">{{doc.t}}</span><span style="font-size: 13px; color: #6a4a1f">{{doc.prod}}</span></a>
+</sc-for>
+</div>
+</sc-if>
+
+<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+<div style="flex: 1 1 520px; min-width: 0">
+<h2 style="margin: 0 0 4px; font-family: 'Space Grotesk', sans-serif; font-size: 26px">Checklist</h2>
+<p style="margin: 0 0 8px; font-size: 15px; color: #4a4d46">Tick steps as you go. Add a note or photo to any step.</p>
+<sc-for list="{{d.stages}}" as="stg" hint-placeholder-count="3">
+<div style="margin-top: 18px">
+<h3 style="margin: 0; font-size: 18px; padding-bottom: 6px; border-bottom: 2px solid #121212; display: flex; justify-content: space-between"><span>{{stg.label}}</span><span style="font-size: 14px; font-weight: 500; color: #4a4d46">{{stg.count}}</span></h3>
+<sc-for list="{{stg.steps}}" as="st" hint-placeholder-count="3">
+<div class="{{st.cls}}">
+<div style="display: flex; gap: 12px; align-items: flex-start">
+<input type="checkbox" class="ck" id="{{st.domId}}" checked="{{st.done}}" onChange="{{st.toggle}}">
+<div style="flex: 1; min-width: 0">
+<label for="{{st.domId}}" class="stitle" style="display: block; font-weight: 600; font-size: 16px; cursor: pointer">{{st.label}}</label>
+<sc-for list="{{st.docs}}" as="doc" hint-placeholder-count="1"><a href="{{doc.url}}" onClick="{{doc.view}}" style="display: block; font-size: 14px; margin-top: 4px">{{doc.t}}</a></sc-for>
+<sc-if value="{{st.hasHint}}" hint-placeholder-val="{{ false }}"><span style="display: block; font-size: 14px; color: #4a4d46; margin-top: 4px">{{st.hint}}</span></sc-if>
+<sc-if value="{{st.hasNote}}" hint-placeholder-val="{{ false }}"><p style="margin: 6px 0 0; font-size: 14px; color: #2b2d28; white-space: pre-wrap">{{st.note}}</p></sc-if>
+<sc-if value="{{st.hasPhotos}}" hint-placeholder-val="{{ false }}"><div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px"><sc-for list="{{st.photos}}" as="ph" hint-placeholder-count="1"><img class="thumb" src="{{ph.src}}" alt="Photo for this step"></sc-for></div></sc-if>
+<button type="button" onClick="{{st.openIt}}" style="display: block; margin-top: 6px; border: 0; background: none; padding: 6px 0; font: 600 14px Inter, sans-serif; color: #1747b8; cursor: pointer">{{st.openText}}</button>
+<sc-if value="{{st.open}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 12px; background: #f6f7f3; border-radius: 10px; margin-top: 4px">
+<label class="lbl" for="{{st.noteId}}" style="margin: 0">Note</label>
+<textarea id="{{st.noteId}}" class="inp" rows="3" value="{{st.note}}" onChange="{{st.onNote}}" placeholder="What happened, what's left to do"></textarea>
+<label class="btn" style="align-self: flex-start">Add photo<input type="file" accept="image/*" capture="environment" onChange="{{st.onPhoto}}" style="position: absolute; width: 1px; height: 1px; opacity: 0"></label>
+<sc-if value="{{st.hasPhotos}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{st.clearPhotos}}" style="align-self: flex-start; border: 0; background: none; padding: 4px 0; font: 500 14px Inter, sans-serif; color: #b42318; cursor: pointer">Remove photos</button></sc-if>
+</div>
+</sc-if>
+</div>
+</div>
+</div>
+</sc-for>
+</div>
+</sc-for>
+</div>
+
+<aside style="flex: 1 1 400px; min-width: 0">
+<h2 style="margin: 0 0 4px; font-family: 'Space Grotesk', sans-serif; font-size: 26px">Job pack</h2>
+<p style="margin: 0 0 12px; font-size: 15px; color: #4a4d46">{{d.packText}}</p>
+<label for="pq" class="lbl">Having a problem on site?</label>
+<input id="pq" type="search" class="inp" value="{{pq}}" onChange="{{onPq}}" placeholder="e.g. door sagging, wall not level" autocomplete="off">
+<sc-if value="{{hasProblem}}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 10px; padding: 12px 14px; border: 1px solid #c9ccc4; border-radius: 10px">
+<strong style="font-size: 15px">{{problemTitle}}</strong>
+<sc-for list="{{problemDocs}}" as="doc" hint-placeholder-count="3"><a class="row" href="{{doc.url}}" onClick="{{doc.view}}"><span class="{{doc.fcls}}">{{doc.fx}}</span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-weight: 600; font-size: 14px">{{doc.t}}</span><span style="font-size: 13px; color: #5a5d55">{{doc.meta}}</span></span></a></sc-for>
+</div>
+</sc-if>
+<sc-if value="{{loading}}" hint-placeholder-val="{{ false }}"><p style="color: #4a4d46">Loading…</p></sc-if>
+<sc-for list="{{d.pack}}" as="grp" hint-placeholder-count="3">
+<div style="margin-top: 18px">
+<h3 style="margin: 0; font-size: 16px; padding-bottom: 6px; border-bottom: 2px solid #121212; display: flex; justify-content: space-between"><span>{{grp.label}}</span><span style="font-weight: 500; color: #4a4d46; font-size: 14px">{{grp.n}}</span></h3>
+<sc-for list="{{grp.docs}}" as="doc" hint-placeholder-count="4"><a class="row" href="{{doc.url}}" onClick="{{doc.view}}"><span class="{{doc.fcls}}">{{doc.fx}}</span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-weight: 600; font-size: 14px">{{doc.t}}</span><span style="font-size: 13px; color: #5a5d55">{{doc.meta}}</span></span></a></sc-for>
+<sc-if value="{{grp.more}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{grp.toggle}}" style="margin-top: 6px; border: 0; background: none; padding: 6px 0; font: 600 14px Inter, sans-serif; color: #1747b8; cursor: pointer">{{grp.moreText}}</button></sc-if>
+</div>
+</sc-for>
+</aside>
+</div>
+</div>
+</section>
+</sc-if>
+</div>
+</template>
+<div id="app"></div>
+<script src="dc-lite.js"></script>
+<script type="text/x-dc" id="logic" data-props='{"$preview":{"width":1280,"height":2000}}'>
+class Component extends DCLogic {
+  state = { docs: null, jobs: [], route: '', f: null, tried: false, showScan: false, showOffline: false, confirmDel: false, open: {}, pq: '', packOpen: {} };
+  PRODS = [
+    ['w-solid', 'Walls', 'Solid walls', 'Solid walls'], ['w-glass', 'Walls', 'Glass walls', 'Glass walls'], ['w-other', 'Walls', 'Other wall types', 'Leaf, seismic and other walls'], ['w-comp', 'Walls', 'Components', 'Wall components'], ['w-tech', 'Walls', 'Add-ons & tech', 'Wall add-ons and tech'],
+    ['d-slide', 'Doors', 'Sliding (barn)', 'Sliding (barn) doors'], ['d-pivot', 'Doors', 'Pivot', 'Pivot doors'], ['d-swing', 'Doors', 'Swing (butt hinge)', 'Swing doors'], ['d-spectra', 'Doors', 'Spectra thin-profile', 'Spectra thin-profile doors'], ['d-inspire', 'Doors', 'Inspire', 'Inspire doors'], ['d-hw', 'Doors', 'Hardware', 'Door hardware'],
+    ['casework', 'Casework', '', 'Casework'], ['power', 'Power & tech', '', 'Power and tech'], ['floor', 'Floor', '', 'Floor'], ['timber', 'Timber frame', '', 'Timber frame']
+  ];
+  ls(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || 'null'); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
+  ymd(add) { const n = new Date(); n.setDate(n.getDate() + add); return n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0'); }
+  componentDidMount() {
+    let jobs = this.ls('mockup-jobs');
+    if (!jobs) {
+      jobs = [
+        { id: 'ex1', example: true, name: 'Riverside clinic fit-out, Level 2', site: 'Example: medical clinic, 14 exam rooms', start: this.ymd(2), end: this.ymd(11), prods: ['w-glass', 'w-solid', 'd-slide', 'power'], checks: { b1: true, b2: true }, notes: { b1: 'Ceiling height varies 20 mm along the east corridor. Flagged to PM.' }, photos: {} },
+        { id: 'ex2', example: true, name: 'Northgate office refresh', site: 'Example: open office and two meeting rooms', start: this.ymd(18), end: this.ymd(24), prods: ['w-solid', 'd-spectra', 'd-hw'], checks: {}, notes: {}, photos: {} }
+      ];
+      this.ls('mockup-jobs', jobs);
+    }
+    this.setState({ jobs, route: (location.hash || '').slice(1) });
+    this.onHash = () => { this.setState({ route: (location.hash || '').slice(1), tried: false, confirmDel: false, showOffline: false, pq: '', open: {}, packOpen: {}, f: null }); try { window.scrollTo(0, 0); } catch (e) {} };
+    window.addEventListener('hashchange', this.onHash);
+    Vault.docs().then((d) => { d.forEach((o) => { o.h = (o.t + ' ' + o.d + ' ' + o.k).toLowerCase(); }); this.setState({ docs: d }); }).catch(() => this.setState({ docs: [] }));
+  }
+  componentWillUnmount() { window.removeEventListener('hashchange', this.onHash); }
+  saveJobs(jobs) { this.ls('mockup-jobs', jobs); this.setState({ jobs }); }
+  patch(id, fn) { const jobs = this.state.jobs.map((j) => (j.id === id ? fn(JSON.parse(JSON.stringify(j))) : j)); this.saveJobs(jobs); }
+  addPhoto(jobId, stepId, file) {
+    if (!file) return;
+    const rd = new FileReader();
+    rd.onload = () => { const im = new Image(); im.onload = () => { const s = Math.min(1, 480 / Math.max(im.width, im.height)); const c = document.createElement('canvas'); c.width = Math.round(im.width * s); c.height = Math.round(im.height * s); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); const url = c.toDataURL('image/jpeg', 0.7); this.patch(jobId, (j) => { j.photos = j.photos || {}; j.photos[stepId] = (j.photos[stepId] || []).concat(url).slice(-4); return j; }); }; im.src = rd.result; };
+    rd.readAsDataURL(file);
+  }
+  renderVals() {
+    const S = this.state;
+    const docs = S.docs || [];
+    const P = this.PRODS;
+    const byKey = Object.fromEntries(P.map((p) => [p[0], p]));
+    const label = (k) => (byKey[k] ? byKey[k][3] : k);
+    const fmt = (u) => { if (!u) return ''; const [y, m, d] = u.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); };
+    const when = (j) => j.start && j.end ? fmt(j.start) + ' to ' + fmt(j.end) : j.start ? 'Starts ' + fmt(j.start) : 'No dates yet';
+    const ft = (f) => f === 'pdf' ? ['pdf', 'PDF'] : f === 'dwg' ? ['dwg', 'DWG'] : /^xls/.test(f) ? ['xls', 'XLS'] : /^(doc|dot)/.test(f) ? ['doc', 'DOC'] : ['x', (f || 'file').slice(0, 4).toUpperCase()];
+    const touch = (i) => { try { const r = JSON.parse(localStorage.getItem('mydirtt-recent') || '[]').filter((x) => x !== i); r.unshift(i); localStorage.setItem('mydirtt-recent', JSON.stringify(r.slice(0, 8))); } catch (e) {} };
+    const view = (o, extra) => { const [c, x] = ft(o.f); return Object.assign({ t: o.t, meta: o.k, fcls: 'ft ft-' + c, fx: x, url: 'doc.html?id=' + o.i, view: () => touch(o.i) }, extra || {}); };
+    const byId = new Map(docs.map((o) => [o.i, o]));
+    const packFor = (j) => { const out = []; const seen = new Set(); (j.prods || []).forEach((k) => { const p = byKey[k]; if (!p) return; docs.forEach((o) => { if (o.p === p[1] && (!p[2] || o.g === p[2]) && !seen.has(o.i) && ['Install guide', 'Tech sheet', 'Release & alert', 'Glossary', 'Drawing', 'Guide'].includes(o.k)) { seen.add(o.i); out.push([o, p[3]]); } }); }); return out; };
+    const alertsOf = (pack) => pack.filter(([o]) => o.k === 'Release & alert' && /alert/i.test(o.t)).sort((a, b) => (b[0].u || '').localeCompare(a[0].u || '') || a[0].t.localeCompare(b[0].t));
+    const stepsFor = (j) => [
+      ['Before you go', [['b1', 'Confirm site dimensions and conditions', [10690]], ['b2', 'Read the alerts for this job\'s products', [], 'Listed at the top of this page'], ['b3', 'Review the install guides in the job pack', []], ['b4', 'Check the drawings against the site', []]]],
+      ['On site', [['s1', 'Check deliveries against the packing labels', [12310]]].concat((j.prods || []).map((k) => ['p-' + k, 'Install ' + label(k).toLowerCase(), [], 'Install guides for this are in the job pack'])).concat([['s9', 'Record any change orders', [10700]]])],
+      ['Close-out', [['c1', 'Log deficiencies', [10701]], ['c2', 'Walk through with the client', [10705]], ['c3', 'Get the project sign-off', [10704]], ['c4', 'Leave the care and cleaning guide', [10415]]]]
+    ];
+    const progressOf = (j) => { const all = stepsFor(j).flatMap((s) => s[1]); const done = all.filter((s) => j.checks && j.checks[s[0]]).length; return [done, all.length]; };
+    const certs = [{ name: 'DIRTT Certified Interior Technician', status: 'Current, renews March 2027', dot: '#16733a' }, { name: 'DIRTT Power', status: 'Current', dot: '#16733a' }, { name: 'Spectra thin-profile doors', status: 'Training needed before installing', dot: '#b5470b' }];
+    const PROBLEMS = [[['sag', 'sagging', 'droop', 'dropping'], ['sag', 'adjust', 'roller']], [['level', 'uneven', 'crooked', 'out of plumb', 'leveling'], ['level', 'leveler', 'adjust']], [['close', 'closing', 'slam', 'closer', 'swing back'], ['closer', 'soft close', 'pneumatic']], [['lock', 'locking', 'latch', 'key'], ['lock', 'latch', 'cylinder']], [['gap', 'gaps', 'draft', 'seal', 'light leak'], ['seal', 'gasket', 'trim']], [['noise', 'sound', 'rattle', 'squeak', 'acoustic'], ['acoustic', 'stc', 'seal']], [['loose', 'wobble', 'wobbly', 'shaking'], ['bracket', 'spacer', 'clip', 'connection']], [['power', 'outlet', 'electrical', 'no power', 'wiring'], ['power', 'electrical', 'wiring', 'zone box']], [['clean', 'cleaning', 'stain', 'scratch'], ['clean', 'care']], [['track', 'off track', 'stuck', 'sliding'], ['track', 'roller', 'stop']]];
+    const problemSearch = (q, pool) => {
+      const ql = q.toLowerCase().trim(); if (ql.length < 3) return null;
+      const hit = PROBLEMS.find(([phr]) => phr.some((p) => ql.includes(p)));
+      const terms = hit ? hit[1] : ql.split(/\s+/).filter((t) => t.length > 2);
+      const res_ = terms.map((t) => new RegExp('\\b' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'));
+      const want = /\bdoors?\b/.test(ql) ? 'Doors' : /\bwalls?\b/.test(ql) ? 'Walls' : /casework|cabinet/.test(ql) ? 'Casework' : null;
+      const rank = (o) => (res_[0].test(o.t) ? 0 : 2) + (o.k === 'Release & alert' ? 0 : o.k === 'Install guide' ? 0.5 : 1);
+      const res = pool.filter(([o]) => (!want || o.p === want) && res_.some((r) => r.test(o.h))).sort((a, b) => rank(a[0]) - rank(b[0]) || (b[0].u || '').localeCompare(a[0].u || '')).slice(0, 6);
+      return { title: res.length ? (hit ? 'These may help with that:' : 'Matching documents in this job pack:') : 'Nothing in this job pack matches. Try other words, or search all documents from the home page.', docs: res.map(([o, pl]) => view(o, { meta: o.k + ' · ' + pl })) };
+    };
+    const route = S.route;
+    const isForm = route === 'new' || route.startsWith('edit-');
+    const isDetail = route.startsWith('job-');
+    const job = isDetail ? S.jobs.find((j) => 'job-' + j.id === route) : route.startsWith('edit-') ? S.jobs.find((j) => 'edit-' + j.id === route) : null;
+    const vals = { isList: !isForm && !(isDetail && job), isForm, isDetail: isDetail && !!job, certs, showScan: S.showScan, toggleScan: () => this.setState({ showScan: !S.showScan }), loading: !S.docs };
+    vals.jobs = S.jobs.map((j) => { const [dn, tot] = progressOf(j); const al = docs.length ? alertsOf(packFor(j)).length : 0; return { name: j.name, href: '#job-' + j.id, example: !!j.example, when: when(j), prods: (j.prods || []).map(label).join(', '), pct: tot ? Math.round((dn / tot) * 100) : 0, progress: dn + ' of ' + tot + ' steps done', hasAlerts: al > 0, alertText: al + (al === 1 ? ' alert' : ' alerts') }; });
+    vals.hasExamples = S.jobs.some((j) => j.example); vals.noJobs = S.jobs.length === 0;
+    if (isForm) {
+      const f = S.f || (job ? { name: job.name, site: job.site || '', start: job.start || '', end: job.end || '', prods: (job.prods || []).slice() } : { name: '', site: '', start: this.ymd(1), end: '', prods: [] });
+      const setF = (k) => (e) => this.setState({ f: Object.assign({}, f, { [k]: e.target.value }) });
+      const groups = [['Walls', P.filter((p) => p[1] === 'Walls')], ['Doors', P.filter((p) => p[1] === 'Doors')], ['Other products', P.filter((p) => !['Walls', 'Doors'].includes(p[1]))]];
+      const bad = !f.name.trim() || f.prods.length === 0;
+      Object.assign(vals, {
+        formTitle: job ? 'Edit job' : 'Add a job', fName: f.name, fSite: f.site, fStart: f.start, fEnd: f.end,
+        onName: setF('name'), onSite: setF('site'), onStart: setF('start'), onEnd: setF('end'),
+        nameCls: 'inp' + (S.tried && !f.name.trim() ? ' bad' : ''), formErr: S.tried && bad, cancelHref: job ? '#job-' + job.id : '#',
+        pickGroups: groups.map(([lab, items]) => ({ label: lab, items: items.map((p) => ({ label: p[3], on: f.prods.includes(p[0]), toggle: () => this.setState({ f: Object.assign({}, f, { prods: f.prods.includes(p[0]) ? f.prods.filter((x) => x !== p[0]) : f.prods.concat(p[0]) }) }) })) })),
+        saveJob: (e) => { e.preventDefault(); if (bad) { this.setState({ f, tried: true }); return; } if (job) { this.patch(job.id, (j) => Object.assign(j, { name: f.name.trim(), site: f.site.trim(), start: f.start, end: f.end, prods: f.prods })); location.hash = 'job-' + job.id; } else { const id = 'j' + Date.now().toString(36); this.saveJobs([{ id, name: f.name.trim(), site: f.site.trim(), start: f.start, end: f.end, prods: f.prods, checks: {}, notes: {}, photos: {} }].concat(S.jobs)); location.hash = 'job-' + id; } }
+      });
+    }
+    if (isDetail && job) {
+      const pack = packFor(job);
+      const alerts = alertsOf(pack);
+      const [dn, tot] = progressOf(job);
+      const GROUPS = [['Install guides', ['Install guide']], ['Alerts and updates', ['Release & alert']], ['Tech sheets, guides and glossaries', ['Tech sheet', 'Guide', 'Glossary']], ['Drawings', ['Drawing']]];
+      const prob = problemSearch(S.pq, pack);
+      Object.assign(vals, {
+        pq: S.pq, onPq: (e) => this.setState({ pq: e.target.value }), hasProblem: !!prob, problemTitle: prob ? prob.title : '', problemDocs: prob ? prob.docs : [],
+        showOffline: S.showOffline, toggleOffline: () => this.setState({ showOffline: !S.showOffline }),
+        delCls: 'btn warn', delText: S.confirmDel ? 'Tap again to delete' : 'Delete job',
+        del: () => { if (!S.confirmDel) { this.setState({ confirmDel: true }); return; } this.saveJobs(S.jobs.filter((j) => j.id !== job.id)); location.hash = ''; },
+        d: {
+          name: job.name, meta: [job.site, when(job)].filter(Boolean).join(' · '), prods: (job.prods || []).map(label).join(', '), editHref: '#edit-' + job.id,
+          pct: tot ? Math.round((dn / tot) * 100) : 0, progress: dn + ' of ' + tot + ' done', packCount: pack.length,
+          packText: S.docs ? pack.length + ' documents for the products on this job.' : '',
+          needsTraining: (job.prods || []).includes('d-spectra'),
+          hasAlerts: alerts.length > 0, alerts: alerts.slice(0, 5).map(([o, pl]) => view(o, { prod: pl })),
+          stages: stepsFor(job).map(([lab, steps]) => ({
+            label: lab, count: steps.filter((s) => job.checks && job.checks[s[0]]).length + ' of ' + steps.length,
+            steps: steps.map(([sid, slabel, ids, hint]) => {
+              const done = !!(job.checks && job.checks[sid]); const note = (job.notes && job.notes[sid]) || ''; const photos = (job.photos && job.photos[sid]) || []; const open = !!S.open[sid];
+              return {
+                id: sid, domId: 'ck-' + sid, noteId: 'note-' + sid, label: slabel, done, cls: 'step' + (done ? ' done' : ''),
+                docs: ids.map((i) => byId.get(i)).filter(Boolean).map((o) => view(o)), hasHint: !!hint, hint: hint || '',
+                note, hasNote: !!note && !open, photos: photos.map((src) => ({ src })), hasPhotos: photos.length > 0, open,
+                openText: open ? 'Done' : (note || photos.length ? 'Edit note or photos' : 'Add note or photo'),
+                toggle: () => this.patch(job.id, (j) => { j.checks = j.checks || {}; j.checks[sid] = !done; return j; }),
+                openIt: () => this.setState({ open: Object.assign({}, S.open, { [sid]: !open }) }),
+                onNote: (e) => { const v = e.target.value; this.patch(job.id, (j) => { j.notes = j.notes || {}; j.notes[sid] = v; return j; }); },
+                onPhoto: (e) => this.addPhoto(job.id, sid, e.target.files && e.target.files[0]),
+                clearPhotos: () => this.patch(job.id, (j) => { if (j.photos) delete j.photos[sid]; return j; })
+              };
+            })
+          })),
+          pack: GROUPS.map(([lab, kinds]) => {
+            const list = pack.filter(([o]) => kinds.includes(o.k)).sort((a, b) => (b[0].u || '').localeCompare(a[0].u || '') || a[0].t.localeCompare(b[0].t));
+            const openG = !!S.packOpen[lab];
+            return { label: lab, n: String(list.length), docs: (openG ? list : list.slice(0, 5)).map(([o, pl]) => view(o, { meta: o.k + ' · ' + pl })), more: list.length > 5, moreText: openG ? 'Show fewer' : 'Show all ' + list.length, toggle: () => this.setState({ packOpen: Object.assign({}, S.packOpen, { [lab]: !openG }) }) };
+          }).filter((g) => g.n !== '0')
+        }
+      });
+    }
+    return vals;
+  }
+}
+</script>
+<script>Vault.bar();DCLite.boot();</script>
+</body>
+</html>

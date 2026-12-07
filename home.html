@@ -39,6 +39,7 @@ input:focus,button:focus-visible,a:focus-visible{outline:3px solid #1747b8;outli
 <div style="max-width: 1240px; margin: 0 auto; min-height: 64px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px">
 <a href="home.html" style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; color: #ffffff; text-decoration: none">myDIRTT</a>
 <nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 4px 22px; font-size: 15px; flex: 1 1 400px">
+<a href="jobs.html" style="color: #e8e9e4; text-decoration: none; padding: 8px 0">My jobs</a>
 <a href="products.html" style="color: #e8e9e4; text-decoration: none; padding: 8px 0">Products</a>
 <a href="#find-project" style="color: #e8e9e4; text-decoration: none; padding: 8px 0">Running a project</a>
 <a href="#find-selling" style="color: #e8e9e4; text-decoration: none; padding: 8px 0">Selling DIRTT</a>
@@ -117,6 +118,7 @@ input:focus,button:focus-visible,a:focus-visible{outline:3px solid #1747b8;outli
 <sc-for list="{{tasks}}" as="item" hint-placeholder-count="6">
 <button type="button" class="{{item.cls}}" onClick="{{item.pick}}" aria-pressed="{{item.on}}"><span>{{item.label}}</span><span style="font-weight: 400; font-size: 14px; opacity: .75">{{item.sub}}</span></button>
 </sc-for>
+<a class="task" href="jobs.html" style="text-decoration: none"><span>Organise a job</span><span style="font-weight: 400; font-size: 14px; opacity: .75">Job packs and checklists</span></a>
 </div>
 </div>
 </section>
@@ -197,6 +199,15 @@ input:focus,button:focus-visible,a:focus-visible{outline:3px solid #1747b8;outli
 </aside>
 
 <main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+<sc-if value="{{hasProblem}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 16px 18px; border: 2px solid #121212; border-radius: 12px; background: #fff">
+<h2 style="margin: 0 0 2px; font-size: 18px">Sounds like a problem on site</h2>
+<p style="margin: 0 0 6px; font-size: 14px; color: #4a4d46">Alerts and install guides that cover it, newest first.</p>
+<sc-for list="{{problemDocs}}" as="item" hint-placeholder-count="3">
+<a class="row" href="{{item.url}}" onClick="{{item.view}}" style="text-decoration: none; color: #121212"><span class="{{item.fcls}}">{{item.fx}}</span><span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 600; font-size: 15px">{{item.t}}</span><span style="display: block; font-size: 13px; color: #5a5d55">{{item.p}} · {{item.k}}</span></span></a>
+</sc-for>
+</div>
+</sc-if>
 
 <sc-if value="{{idle}}" hint-placeholder-val="{{ true }}">
 <div>
@@ -336,6 +347,13 @@ class Component extends DCLogic {
       pinned: String(on), starCls: 'star' + (on ? ' on' : ''), starFill: on ? 'currentColor' : 'none', pinLabel: on ? 'Remove from my shelf' : 'Pin to my shelf' }; };
     const byId = new Map(docs.map((o) => [o.i, o]));
     const hits = scored.filter(([o]) => pass(o)).sort((a, b) => b[1] - a[1] || a[0].t.localeCompare(b[0].t)).map(([o]) => o);
+    const PROBLEMS = [[['sag', 'sagging', 'droop'], ['sag', 'adjust', 'roller']], [['uneven', 'not level', 'crooked', 'out of plumb'], ['level', 'leveler', 'adjust']], [['won\'t close', 'not closing', 'slam', 'slams', 'swings back'], ['closer', 'soft close', 'pneumatic']], [['won\'t lock', 'not locking', 'latch'], ['lock', 'latch', 'cylinder']], [['gap', 'gaps', 'draft', 'light leak'], ['seal', 'gasket', 'trim']], [['rattle', 'squeak', 'noisy'], ['seal', 'spacer', 'bracket']], [['loose', 'wobble', 'wobbly'], ['bracket', 'spacer', 'clip']], [['no power', 'outlet not working', 'wiring'], ['power', 'electrical', 'zone box']], [['stain', 'scratch', 'dirty'], ['clean', 'care']], [['off track', 'stuck', 'jumped'], ['track', 'roller', 'stop']]];
+    const ql = S.q.toLowerCase();
+    const prob = ql.length > 2 ? PROBLEMS.find(([ph]) => ph.some((p) => ql.includes(p))) : null;
+    const pres = prob ? prob[1].map((t) => new RegExp('\\b' + t, 'i')) : [];
+    const pwant = /\bdoors?\b/.test(ql) ? 'Doors' : /\bwalls?\b/.test(ql) ? 'Walls' : /casework|cabinet/.test(ql) ? 'Casework' : null;
+    const prank = (o) => (pres[0].test(o.t) ? 0 : 2) + (o.k === 'Release & alert' ? 0 : o.k === 'Install guide' ? 0.5 : 1);
+    const problemDocs = prob ? docs.filter((o) => (!pwant || o.p === pwant) && pres.some((r) => r.test(o.h)) && ['Release & alert', 'Install guide', 'Guide'].includes(o.k)).sort((a, b) => prank(a) - prank(b) || (b.u || '').localeCompare(a.u || '')).slice(0, 5) : [];
     const anyFilter = S.role !== 'All' || S.prod !== 'All' || S.kind !== 'All' || S.mkt !== 'All';
     const hasQ = toks.length > 0;
     const TASKS = [['Install a product', 'Install guide', 'Step-by-step guides'], ['Order or price a job', 'Order guide', 'Order guides, calculators'], ['Spec a product', 'Tech sheet', 'Tech sheets'], ['Get CAD details', 'Drawing', 'DWG shop drawings'], ['Prove performance', 'Test & code', 'Acoustic, fire, load'], ['Fill in a form', 'Form & checklist', 'Forms, checklists']];
@@ -356,6 +374,7 @@ class Component extends DCLogic {
       heading, anyFilter: anyFilter || hasQ,
       countText: S.docs ? (hits.length ? 'Showing ' + Math.min(S.n, hits.length) + ' of ' + hits.length.toLocaleString() : '') : '',
       loading: !S.docs, empty: !!S.docs && hits.length === 0,
+      hasProblem: problemDocs.length > 0, problemDocs: problemDocs.map(view),
       results: hits.slice(0, S.n).map(view), more: hits.length > S.n,
       shelf: pins.map((i) => byId.get(i)).filter(Boolean).map(view), shelfEmpty: !!S.docs && pins.length === 0,
       shelfNote: JSON.stringify(pins) === JSON.stringify(this.SEED) ? 'Example pins to start you off' : pins.length ? pins.length + ' pinned' : '',
