@@ -132,11 +132,13 @@ class Component extends DCLogic {
   componentDidMount() {
     const qid = +new URLSearchParams(location.search).get('id');
     if (qid) { this.lastCur = qid; this.ls('mydirtt-current', qid); this.state.id = qid; }
+    this.countOpen(qid || this.ls('mydirtt-current') || this.props.start);
     Vault.docs().then((d) => this.setState({ docs: d })).catch(() => this.setState({ docs: [] }));
     this.sync();
     this.timer = setInterval(() => this.sync(), 800);
   }
   componentWillUnmount() { clearInterval(this.timer); }
+  countOpen(id) { if (!id) return; const m = this.ls('mockup-opens') || {}; m[id] = (m[id] || 0) + 1; this.ls('mockup-opens', m); }
   sync() {
     const cur = this.ls('mydirtt-current');
     const pins = this.ls('mydirtt-shelf') || this.state.pins;
@@ -146,7 +148,7 @@ class Component extends DCLogic {
     if (Object.keys(next).length) this.setState(next);
   }
   go(id) {
-    this.lastCur = id; this.ls('mydirtt-current', id);
+    this.lastCur = id; this.ls('mydirtt-current', id); this.countOpen(id);
     const rec = (this.ls('mydirtt-recent') || []).filter((x) => x !== id); rec.unshift(id); this.ls('mydirtt-recent', rec.slice(0, 8));
     this.setState({ id, copied: false, openNote: false, repOpen: false, repSent: false });
     try { history.replaceState(null, '', 'doc.html?id=' + id); } catch (e) {}

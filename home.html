@@ -73,6 +73,22 @@ input:focus,button:focus-visible,a:focus-visible{outline:3px solid #1747b8;outli
 </div>
 </section>
 
+<sc-if value="{{hasComing}}" hint-placeholder-val="{{ false }}">
+<section style="padding: 24px max(4vw, 16px) 0">
+<div style="max-width: 1240px; margin: 0 auto">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 10px"><h2 style="margin: 0; font-size: 17px; font-weight: 600">Coming up on your jobs</h2><a href="jobs.html" style="font-size: 15px; font-weight: 600">All jobs</a></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px">
+<sc-for list="{{coming}}" as="c" hint-placeholder-count="2">
+<a href="{{c.href}}" style="display: block; padding: 14px 16px; border: 2px solid #121212; border-radius: 10px; text-decoration: none; color: #121212">
+<span style="display: block; font-size: 13px; font-weight: 600; color: {{c.color}}">{{c.when}}</span>
+<strong style="display: block; font-size: 16px; margin: 2px 0">{{c.name}}</strong>
+<span style="display: block; font-size: 14px; color: #2b2d28">{{c.todo}}</span>
+</a>
+</sc-for>
+</div>
+</div>
+</section>
+</sc-if>
 <section style="padding: 28px max(4vw, 16px) 4px">
 <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 24px 40px">
 <div style="flex: 999 1 560px; min-width: 0">
@@ -306,12 +322,20 @@ class Component extends DCLogic {
     if (JSON.stringify(pins) !== JSON.stringify(this.state.pins) || JSON.stringify(recent) !== JSON.stringify(this.state.recent)) this.setState({ pins, recent });
   }
   componentWillUnmount() { clearInterval(this.timer); }
+  logSearch() {
+    const q = (this.state.q || '').trim().toLowerCase();
+    if (q.length < 3) return;
+    const list = (this.ls('mockup-searches') || []).filter((x) => !(x.q === q && Date.now() - x.at < 60000));
+    list.push({ q, n: this._hits || 0, at: Date.now() });
+    this.ls('mockup-searches', list.slice(-400));
+  }
   touch(id) { const r = (this.ls('mydirtt-recent') || this.state.recent).filter((x) => x !== id); r.unshift(id); const recent = r.slice(0, 8); this.ls('mydirtt-recent', recent); this.setState({ recent }); }
   componentDidMount() {
     if (this.ls('mydirtt-shelf') === null) { this.ls('mydirtt-shelf', this.SEED); this.ls('mydirtt-recent', [15750, 12219, 10701]); }
     const pins = this.ls('mydirtt-shelf'), recent = this.ls('mydirtt-recent');
     this.setState({ pins: pins || this.SEED, recent: recent || [15750, 12219, 10701] });
     this.timer = setInterval(() => this.sync(), 800);
+    this.setState({ jobs: this.ls('mockup-jobs') || [] });
     Vault.docs().then((d) => {
       d.forEach((o) => { o.h = (o.t + ' ' + o.d + ' ' + o.w + ' ' + o.k + ' ' + o.p + ' ' + o.f + (o.f === 'dwg' ? ' cad drawing' : '')).toLowerCase(); o.tl = o.t.toLowerCase(); });
       this.setState({ docs: d });
@@ -354,13 +378,24 @@ class Component extends DCLogic {
     const pwant = /\bdoors?\b/.test(ql) ? 'Doors' : /\bwalls?\b/.test(ql) ? 'Walls' : /casework|cabinet/.test(ql) ? 'Casework' : null;
     const prank = (o) => (pres[0].test(o.t) ? 0 : 2) + (o.k === 'Release & alert' ? 0 : o.k === 'Install guide' ? 0.5 : 1);
     const problemDocs = prob ? docs.filter((o) => (!pwant || o.p === pwant) && pres.some((r) => r.test(o.h)) && ['Release & alert', 'Install guide', 'Guide'].includes(o.k)).sort((a, b) => prank(a) - prank(b) || (b.u || '').localeCompare(a.u || '')).slice(0, 5) : [];
+    this._hits = hits.length + problemDocs.length;
+    const ymdNow = (add) => { const n = new Date(); n.setDate(n.getDate() + add); return n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0'); };
+    const dayDiff = (u) => { const [y, mo, d] = u.split('-').map(Number); const [ty, tmo, td] = ymdNow(0).split('-').map(Number); return Math.round((new Date(y, mo - 1, d) - new Date(ty, tmo - 1, td)) / 86400000); };
+    const coming = (S.jobs || []).filter((j) => j.start).map((j) => {
+      const ds = dayDiff(j.start), de = j.end ? dayDiff(j.end) : ds;
+      const open = (j.defects || []).filter((x) => x.status === 'open').length;
+      const before = ['b1', 'b2', 'b3', 'b4'].filter((k) => !(j.checks || {})[k]).length;
+      if (ds > 0 && ds <= 7) return { k: ds, name: j.name, href: 'jobs.html#job-' + j.id, color: '#8a5a00', when: ds === 1 ? 'Starts tomorrow' : 'Starts in ' + ds + ' days', todo: before ? before + ' steps to do before you go' : 'Ready to go' };
+      if (ds <= 0 && de >= 0) return { k: 0, name: j.name, href: 'jobs.html#job-' + j.id, color: '#0f4d27', when: 'On site now', todo: open ? open + ' open ' + (open === 1 ? 'deficiency' : 'deficiencies') + '. Send today\'s report before you leave.' : 'Send today\'s report before you leave.' };
+      return null;
+    }).filter(Boolean).sort((a, b) => a.k - b.k).slice(0, 3);
     const anyFilter = S.role !== 'All' || S.prod !== 'All' || S.kind !== 'All' || S.mkt !== 'All';
     const hasQ = toks.length > 0;
     const TASKS = [['Install a product', 'Install guide', 'Step-by-step guides'], ['Order or price a job', 'Order guide', 'Order guides, calculators'], ['Spec a product', 'Tech sheet', 'Tech sheets'], ['Get CAD details', 'Drawing', 'DWG shop drawings'], ['Prove performance', 'Test & code', 'Acoustic, fire, load'], ['Fill in a form', 'Form & checklist', 'Forms, checklists']];
     const heading = hasQ ? 'Results for “' + S.q.trim() + '”' : S.kind !== 'All' ? S.kind + 's' : S.prod !== 'All' ? S.prod + ' documents' : 'All documents';
     return {
       q: S.q, hasQ, total: docs.length ? docs.length.toLocaleString() : '1,055',
-      onQ: (e) => this.setState({ q: e.target.value, n: 25 }),
+      onQ: (e) => { clearTimeout(this._lt); this._lt = setTimeout(() => this.logSearch(), 1500); this.setState({ q: e.target.value, n: 25 }); },
       clearQ: () => this.setState({ q: '', n: 25 }),
       clearAll: () => this.setState({ q: '', role: 'All', prod: 'All', kind: 'All', mkt: 'All', n: 25 }),
       showMore: () => this.setState({ n: S.n + 25 }),
@@ -374,6 +409,7 @@ class Component extends DCLogic {
       heading, anyFilter: anyFilter || hasQ,
       countText: S.docs ? (hits.length ? 'Showing ' + Math.min(S.n, hits.length) + ' of ' + hits.length.toLocaleString() : '') : '',
       loading: !S.docs, empty: !!S.docs && hits.length === 0,
+      coming, hasComing: coming.length > 0,
       hasProblem: problemDocs.length > 0, problemDocs: problemDocs.map(view),
       results: hits.slice(0, S.n).map(view), more: hits.length > S.n,
       shelf: pins.map((i) => byId.get(i)).filter(Boolean).map(view), shelfEmpty: !!S.docs && pins.length === 0,

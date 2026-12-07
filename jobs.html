@@ -9,13 +9,13 @@
 <style>
 body{margin:0;background:#fff}
 a{color:#1747b8}a:hover{color:#0d2f80}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid #121212;background:#fff;color:#121212;font:600 15px Inter,sans-serif;text-decoration:none;cursor:pointer}
-.btn.pri{background:#121212;color:#fff}.btn.warn{border-color:#b42318;color:#b42318}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid #121212;background:#fff;color:#121212;font:600 15px Inter,sans-serif;text-decoration:none;cursor:pointer;position:relative}
+.btn.pri{background:#121212;color:#fff}.btn.warn{border-color:#b42318;color:#b42318}.btn.sm{min-height:38px;padding:0 12px;font-size:14px}
 .card{display:flex;flex-direction:column;gap:10px;padding:18px;border:1px solid #dcdfd6;border-radius:12px;background:#fff;text-decoration:none;color:#121212}
 .card:hover{border-color:#121212}
 .bar{height:8px;border-radius:99px;background:#e6e8e1;overflow:hidden}.bar>span{display:block;height:100%;background:#16733a}
-.chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border:1px solid #c9ccc4;border-radius:999px;font:500 15px Inter,sans-serif;cursor:pointer;background:#fff}
-.chip input{width:18px;height:18px;margin:0}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border:1px solid #c9ccc4;border-radius:999px;font:500 15px Inter,sans-serif;cursor:pointer;background:#fff;color:#121212}
+.chip input{width:18px;height:18px;margin:0}.chip.on{background:#121212;color:#fff;border-color:#121212}
 .lbl{display:block;font:600 14px Inter,sans-serif;margin:0 0 6px}
 .inp{width:100%;box-sizing:border-box;font:16px Inter,sans-serif;min-height:48px;padding:10px 12px;border:1px solid #8f928a;border-radius:8px;background:#fff;color:#121212}
 .inp.bad{border:2px solid #b42318}
@@ -27,7 +27,14 @@ a{color:#1747b8}a:hover{color:#0d2f80}
 .row{display:flex;gap:12px;align-items:center;padding:9px 2px;border-bottom:1px solid #e6e8e1;text-decoration:none;color:#121212}
 .row:hover{background:#f6f7f3}
 .thumb{width:72px;height:72px;object-fit:cover;border-radius:6px;border:1px solid #dcdfd6}
+.panel{padding:18px;border:1px solid #dcdfd6;border-radius:12px;background:#fff}
+.tl{display:grid;grid-template-columns:170px repeat(28,minmax(30px,1fr));min-width:1060px}
+.def{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid #e6e8e1}
+.def.fixed .dtext{text-decoration:line-through;color:#4a4d46}
+.tag{font-size:12px;font-weight:600;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.tag.open{background:#fde7e4;color:#8a1c12}.tag.fixed{background:#e3f1e7;color:#0f4d27}
 input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid #1747b8;outline-offset:2px}
+@media print{header,.noprint{display:none!important}body{font-size:12pt}}
 </style>
 <link rel="icon" href="favicon.svg">
 <link rel="stylesheet" href="site.css">
@@ -56,39 +63,71 @@ input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px soli
 <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
 <div style="flex: 1 1 420px">
 <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(34px, 4.4vw, 50px); line-height: 1.05; letter-spacing: -0.02em">My jobs</h1>
-<p style="margin: 10px 0 0; font-size: 17px; color: #2b2d28; max-width: 60ch">Each job gets its own pack of guides, alerts and drawings for the products you're installing, and a checklist from the first site visit to sign-off.</p>
+<p style="margin: 10px 0 0; font-size: 17px; color: #2b2d28; max-width: 60ch">Each job gets its own pack of guides, alerts and drawings, a checklist from first site visit to sign-off, a deficiency list and a daily report.</p>
 </div>
 <a class="btn pri" href="#new">Add a job</a>
 </div>
 </section>
-<section style="padding: 28px max(4vw, 16px) 56px">
+<section style="padding: 26px max(4vw, 16px) 56px">
 <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
-<main style="flex: 999 1 560px; min-width: 0">
-<sc-if value="{{hasExamples}}" hint-placeholder-val="{{ true }}"><p style="margin: 0 0 14px; font-size: 14px; color: #4a4d46">Jobs marked Example show how it works. Add your own with "Add a job".</p></sc-if>
+<main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+<sc-if value="{{hasReminders}}" hint-placeholder-val="{{ true }}">
+<div class="panel" style="border-color: #121212">
+<h2 style="margin: 0 0 4px; font-size: 18px">Coming up</h2>
+<sc-for list="{{reminders}}" as="r" hint-placeholder-count="2">
+<a href="{{r.href}}" style="display: block; padding: 10px 0; border-bottom: 1px solid #e6e8e1; text-decoration: none; color: #121212">
+<span style="display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap"><strong style="font-size: 16px">{{r.name}}</strong><span style="font-size: 14px; font-weight: 600; color: {{r.color}}">{{r.when}}</span></span>
+<span style="display: block; font-size: 14px; color: #2b2d28; margin-top: 3px">{{r.todo}}</span>
+</a>
+</sc-for>
+</div>
+</sc-if>
+<div role="group" aria-label="View" style="display: flex; gap: 8px">
+<button type="button" class="{{listBtn}}" aria-pressed="{{isListView}}" onClick="{{toList}}">List</button>
+<button type="button" class="{{calBtn}}" aria-pressed="{{isCalView}}" onClick="{{toCal}}">Calendar</button>
+</div>
+<sc-if value="{{showListView}}" hint-placeholder-val="{{ true }}">
+<div>
+<sc-if value="{{hasExamples}}" hint-placeholder-val="{{ true }}"><p style="margin: 0 0 12px; font-size: 14px; color: #4a4d46">Jobs marked Example show how it works. Add your own with "Add a job".</p></sc-if>
 <sc-if value="{{noJobs}}" hint-placeholder-val="{{ false }}"><p style="padding: 22px; border: 1px dashed #c9ccc4; border-radius: 12px; font-size: 16px">No jobs yet. Add one to get its job pack and checklist.</p></sc-if>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px">
 <sc-for list="{{jobs}}" as="job" hint-placeholder-count="2">
 <a class="card" href="{{job.href}}">
-<div style="display: flex; justify-content: space-between; gap: 8px; align-items: flex-start">
-<strong style="font-size: 18px; line-height: 1.25">{{job.name}}</strong>
-<sc-if value="{{job.example}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: #fff4d6; color: #5c3b00; flex: none">Example</span></sc-if>
-</div>
+<div style="display: flex; justify-content: space-between; gap: 8px; align-items: flex-start"><strong style="font-size: 18px; line-height: 1.25">{{job.name}}</strong><sc-if value="{{job.example}}" hint-placeholder-val="{{ false }}"><span class="tag" style="background: #fff4d6; color: #5c3b00">Example</span></sc-if></div>
 <span style="font-size: 14px; color: #4a4d46">{{job.when}}</span>
 <span style="font-size: 14px; color: #2b2d28">{{job.prods}}</span>
 <div class="bar" aria-hidden="true"><span style="width: {{job.pct}}%"></span></div>
-<div style="display: flex; justify-content: space-between; gap: 8px; font-size: 14px"><span>{{job.progress}}</span><sc-if value="{{job.hasAlerts}}" hint-placeholder-val="{{ true }}"><span style="color: #b5470b; font-weight: 600">{{job.alertText}}</span></sc-if></div>
+<div style="display: flex; justify-content: space-between; gap: 8px; font-size: 14px; flex-wrap: wrap"><span>{{job.progress}}</span><span style="color: #8a1c12; font-weight: 600">{{job.defText}}</span></div>
 </a>
 </sc-for>
 </div>
+</div>
+</sc-if>
+<sc-if value="{{showCalView}}" hint-placeholder-val="{{ false }}">
+<div>
+<p style="margin: 0 0 10px; font-size: 14px; color: #4a4d46">{{calRange}}. Scroll sideways on a phone.</p>
+<div style="overflow-x: auto; border: 1px solid #dcdfd6; border-radius: 12px">
+<div class="tl" style="border-bottom: 1px solid #dcdfd6; background: #f6f7f3">
+<span style="grid-column: 1; padding: 8px 12px; font-size: 13px; font-weight: 600; color: #4a4d46">Job</span>
+<sc-for list="{{calDays}}" as="dy" hint-placeholder-count="28"><span style="{{dy.hstyle}}">{{dy.top}}<br>{{dy.num}}</span></sc-for>
+</div>
+<sc-for list="{{calRows}}" as="cr" hint-placeholder-count="2">
+<div class="tl" style="border-bottom: 1px solid #e6e8e1; min-height: 46px">
+<a href="{{cr.href}}" style="grid-column: 1; grid-row: 1; padding: 12px; font-size: 14px; font-weight: 600; color: #121212; text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{cr.name}}</a>
+<sc-for list="{{cr.cells}}" as="cl" hint-placeholder-count="28"><span style="{{cl.style}}"></span></sc-for>
+<sc-if value="{{cr.show}}" hint-placeholder-val="{{ true }}"><a href="{{cr.href}}" aria-label="{{cr.aria}}" style="grid-row: 1; grid-column: {{cr.col}}; align-self: center; height: 26px; margin: 0 2px; border-radius: 6px; background: {{cr.color}}; z-index: 1"></a></sc-if>
+</div>
+</sc-for>
+</div>
+<sc-if value="{{hasUndated}}" hint-placeholder-val="{{ false }}"><p style="margin: 10px 0 0; font-size: 14px; color: #4a4d46">{{undatedText}}</p></sc-if>
+</div>
+</sc-if>
 </main>
 <aside style="flex: 1 1 280px; max-width: 360px; display: flex; flex-direction: column; gap: 16px">
-<div style="padding: 18px; border: 1px solid #dcdfd6; border-radius: 12px">
-<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><h2 style="margin: 0; font-size: 17px">Your certifications</h2><span style="font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: #fff4d6; color: #5c3b00">Example</span></div>
+<div class="panel">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><h2 style="margin: 0; font-size: 17px">Your certifications</h2><span class="tag" style="background: #fff4d6; color: #5c3b00">Example</span></div>
 <sc-for list="{{certs}}" as="c" hint-placeholder-count="3">
-<div style="display: flex; gap: 10px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid #e6e8e1">
-<span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; margin-top: 6px; flex: none; background: {{c.dot}}"></span>
-<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 15px">{{c.name}}</span><span style="font-size: 13px; color: #4a4d46">{{c.status}}</span></span>
-</div>
+<div style="display: flex; gap: 10px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid #e6e8e1"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; margin-top: 6px; flex: none; background: {{c.dot}}"></span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 15px">{{c.name}}</span><span style="font-size: 13px; color: #4a4d46">{{c.status}}</span></span></div>
 </sc-for>
 <a href="section.html#training" style="display: inline-block; margin-top: 10px; font-size: 15px; font-weight: 600">Find training</a>
 </div>
@@ -119,10 +158,17 @@ input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px soli
 <div><label class="lbl" for="j2">Finish date</label><input id="j2" type="date" class="inp" value="{{fEnd}}" onChange="{{onEnd}}"></div>
 </div>
 <sc-for list="{{pickGroups}}" as="pg" hint-placeholder-count="3">
-<fieldset style="border: 0; margin: 0; padding: 0">
-<legend class="lbl">{{pg.label}}</legend>
-<div style="display: flex; flex-wrap: wrap; gap: 8px">
-<sc-for list="{{pg.items}}" as="it" hint-placeholder-count="5"><label class="chip"><input type="checkbox" checked="{{it.on}}" onChange="{{it.toggle}}">{{it.label}}</label></sc-for>
+<fieldset style="border: 0; margin: 0; padding: 0"><legend class="lbl">{{pg.label}}</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{pg.items}}" as="it" hint-placeholder-count="5"><label class="chip"><input type="checkbox" checked="{{it.on}}" onChange="{{it.toggle}}">{{it.label}}</label></sc-for></div>
+</fieldset>
+</sc-for>
+<div><label class="lbl" for="jc">Crew <span style="font-weight: 400; color: #4a4d46">(names, separated by commas)</span></label><input id="jc" class="inp" value="{{fCrew}}" onChange="{{onCrew}}" placeholder="e.g. Jordan, Sam"></div>
+<sc-for list="{{contactFields}}" as="cf" hint-placeholder-count="3">
+<fieldset style="border: 0; margin: 0; padding: 0"><legend class="lbl">{{cf.label}} <span style="font-weight: 400; color: #4a4d46">(optional)</span></legend>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px">
+<input class="inp" id="{{cf.idName}}" aria-label="{{cf.ariaName}}" value="{{cf.name}}" onChange="{{cf.onName}}" placeholder="Name">
+<input class="inp" id="{{cf.idPhone}}" aria-label="{{cf.ariaPhone}}" type="tel" value="{{cf.phone}}" onChange="{{cf.onPhone}}" placeholder="Phone">
+<input class="inp" id="{{cf.idEmail}}" aria-label="{{cf.ariaEmail}}" type="email" value="{{cf.email}}" onChange="{{cf.onEmail}}" placeholder="Email">
 </div>
 </fieldset>
 </sc-for>
@@ -143,36 +189,58 @@ input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px soli
 <p style="margin: 6px 0 0; font-size: 15px; color: #2b2d28">{{d.prods}}</p>
 </div>
 <div style="display: flex; gap: 10px; flex-wrap: wrap">
+<a class="btn pri" href="{{d.reportHref}}">Today's report</a>
 <a class="btn" href="{{d.editHref}}">Edit job</a>
 <button type="button" class="btn" onClick="{{toggleOffline}}">Save for offline</button>
-<button type="button" class="{{delCls}}" onClick="{{del}}">{{delText}}</button>
+<button type="button" class="btn warn" onClick="{{del}}">{{delText}}</button>
 </div>
 </div>
 <sc-if value="{{showOffline}}" hint-placeholder-val="{{ false }}"><p role="status" style="margin: 14px 0 0; padding: 10px 12px; background: #fff4d6; border-radius: 8px; font-size: 14px; color: #3d2800; max-width: 760px">Preview only: on the finished site this saves all {{d.packCount}} files in this job pack to your phone, so they open on site with no signal.</p></sc-if>
-<div style="display: flex; align-items: center; gap: 14px; margin-top: 18px; max-width: 760px">
-<div class="bar" style="flex: 1"><span style="width: {{d.pct}}%"></span></div><span style="font-size: 15px; font-weight: 600; white-space: nowrap">{{d.progress}}</span>
-</div>
+<div style="display: flex; align-items: center; gap: 14px; margin-top: 18px; max-width: 760px"><div class="bar" style="flex: 1"><span style="width: {{d.pct}}%"></span></div><span style="font-size: 15px; font-weight: 600; white-space: nowrap">{{d.progress}}</span></div>
 </div>
 </section>
 
 <section style="padding: 24px max(4vw, 16px) 56px">
 <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px">
-<sc-if value="{{d.needsTraining}}" hint-placeholder-val="{{ false }}">
-<p role="note" style="margin: 0; padding: 14px 16px; border: 2px solid #b5470b; border-radius: 10px; font-size: 15px; background: #fff8f1">This job includes Spectra thin-profile doors. Your example certifications show training is needed before installing them. <a href="section.html#training">Find training</a></p>
-</sc-if>
-<sc-if value="{{d.hasAlerts}}" hint-placeholder-val="{{ true }}">
-<div id="alerts" style="padding: 16px 18px; border: 1px solid #e9c99a; background: #fff8f1; border-radius: 12px">
-<h2 style="margin: 0 0 6px; font-size: 18px">Alerts for this job's products</h2>
-<sc-for list="{{d.alerts}}" as="doc" hint-placeholder-count="3">
-<a href="{{doc.url}}" onClick="{{doc.view}}" style="display: flex; gap: 10px; align-items: center; padding: 8px 0; text-decoration: none; color: #121212; font-size: 15px; border-bottom: 1px solid #f0dcc0"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #b5470b; flex: none"></span><span style="flex: 1">{{doc.t}}</span><span style="font-size: 13px; color: #6a4a1f">{{doc.prod}}</span></a>
+<sc-if value="{{d.needsTraining}}" hint-placeholder-val="{{ false }}"><p role="note" style="margin: 0; padding: 14px 16px; border: 2px solid #b5470b; border-radius: 10px; font-size: 15px; background: #fff8f1">This job includes Spectra thin-profile doors. Your example certifications show training is needed before installing them. <a href="section.html#training">Find training</a></p></sc-if>
+
+<div class="panel" style="display: flex; flex-wrap: wrap; gap: 20px 40px">
+<div style="flex: 2 1 420px; min-width: 0">
+<h2 style="margin: 0 0 8px; font-size: 18px">People on this job</h2>
+<sc-if value="{{d.noContacts}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 15px; color: #4a4d46">No contacts yet. Add the PM, DIRTT rep and site contact with Edit job.</p></sc-if>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px">
+<sc-for list="{{d.contacts}}" as="ct" hint-placeholder-count="3">
+<div style="padding: 12px; background: #f6f7f3; border-radius: 10px">
+<span style="display: block; font-size: 13px; color: #4a4d46">{{ct.role}}</span>
+<strong style="display: block; font-size: 16px; margin: 2px 0 8px">{{ct.name}}</strong>
+<span style="display: flex; gap: 8px; flex-wrap: wrap">
+<sc-if value="{{ct.hasPhone}}" hint-placeholder-val="{{ true }}"><a class="btn sm" href="{{ct.tel}}">Call {{ct.phone}}</a></sc-if>
+<sc-if value="{{ct.hasEmail}}" hint-placeholder-val="{{ true }}"><a class="btn sm" href="{{ct.mail}}">Email</a></sc-if>
+</span>
+</div>
 </sc-for>
+</div>
+</div>
+<div style="flex: 1 1 240px; min-width: 0">
+<h2 style="margin: 0 0 8px; font-size: 18px">Crew</h2>
+<sc-if value="{{d.noCrew}}" hint-placeholder-val="{{ false }}"><p style="margin: 0 0 10px; font-size: 15px; color: #4a4d46">No crew added yet.</p></sc-if>
+<div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px"><sc-for list="{{d.crew}}" as="cw" hint-placeholder-count="2"><span class="chip" style="cursor: default">{{cw.name}} <span style="font-size: 13px; color: #4a4d46">{{cw.count}}</span></span></sc-for></div>
+<button type="button" class="btn" onClick="{{toggleShare}}">Share with crew</button>
+<sc-if value="{{showShare}}" hint-placeholder-val="{{ false }}"><p role="status" style="margin: 10px 0 0; padding: 10px 12px; background: #fff4d6; border-radius: 8px; font-size: 14px; color: #3d2800">Preview only: on the finished site everyone on the crew gets this job on their own phone and sees who ticked each step.</p></sc-if>
+</div>
+</div>
+
+<sc-if value="{{d.hasAlerts}}" hint-placeholder-val="{{ true }}">
+<div style="padding: 16px 18px; border: 1px solid #e9c99a; background: #fff8f1; border-radius: 12px">
+<h2 style="margin: 0 0 6px; font-size: 18px">Alerts for this job's products</h2>
+<sc-for list="{{d.alerts}}" as="doc" hint-placeholder-count="3"><a href="{{doc.url}}" onClick="{{doc.view}}" style="display: flex; gap: 10px; align-items: center; padding: 8px 0; text-decoration: none; color: #121212; font-size: 15px; border-bottom: 1px solid #f0dcc0"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #b5470b; flex: none"></span><span style="flex: 1">{{doc.t}}</span><span style="font-size: 13px; color: #6a4a1f">{{doc.prod}}</span></a></sc-for>
 </div>
 </sc-if>
 
 <div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
 <div style="flex: 1 1 520px; min-width: 0">
 <h2 style="margin: 0 0 4px; font-family: 'Space Grotesk', sans-serif; font-size: 26px">Checklist</h2>
-<p style="margin: 0 0 8px; font-size: 15px; color: #4a4d46">Tick steps as you go. Add a note or photo to any step.</p>
+<p style="margin: 0 0 8px; font-size: 15px; color: #4a4d46">Tick steps as you go. Add a note, photo or crew member to any step.</p>
 <sc-for list="{{d.stages}}" as="stg" hint-placeholder-count="3">
 <div style="margin-top: 18px">
 <h3 style="margin: 0; font-size: 18px; padding-bottom: 6px; border-bottom: 2px solid #121212; display: flex; justify-content: space-between"><span>{{stg.label}}</span><span style="font-size: 14px; font-weight: 500; color: #4a4d46">{{stg.count}}</span></h3>
@@ -184,11 +252,16 @@ input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px soli
 <label for="{{st.domId}}" class="stitle" style="display: block; font-weight: 600; font-size: 16px; cursor: pointer">{{st.label}}</label>
 <sc-for list="{{st.docs}}" as="doc" hint-placeholder-count="1"><a href="{{doc.url}}" onClick="{{doc.view}}" style="display: block; font-size: 14px; margin-top: 4px">{{doc.t}}</a></sc-for>
 <sc-if value="{{st.hasHint}}" hint-placeholder-val="{{ false }}"><span style="display: block; font-size: 14px; color: #4a4d46; margin-top: 4px">{{st.hint}}</span></sc-if>
+<sc-if value="{{st.hasMeta}}" hint-placeholder-val="{{ false }}"><span style="display: block; font-size: 13px; color: #0f4d27; margin-top: 4px">{{st.metaText}}</span></sc-if>
 <sc-if value="{{st.hasNote}}" hint-placeholder-val="{{ false }}"><p style="margin: 6px 0 0; font-size: 14px; color: #2b2d28; white-space: pre-wrap">{{st.note}}</p></sc-if>
 <sc-if value="{{st.hasPhotos}}" hint-placeholder-val="{{ false }}"><div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px"><sc-for list="{{st.photos}}" as="ph" hint-placeholder-count="1"><img class="thumb" src="{{ph.src}}" alt="Photo for this step"></sc-for></div></sc-if>
 <button type="button" onClick="{{st.openIt}}" style="display: block; margin-top: 6px; border: 0; background: none; padding: 6px 0; font: 600 14px Inter, sans-serif; color: #1747b8; cursor: pointer">{{st.openText}}</button>
 <sc-if value="{{st.open}}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; flex-direction: column; gap: 10px; padding: 12px; background: #f6f7f3; border-radius: 10px; margin-top: 4px">
+<sc-if value="{{d.hasCrew}}" hint-placeholder-val="{{ true }}">
+<span class="lbl" style="margin: 0">Assigned to</span>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{st.assignOpts}}" as="ao" hint-placeholder-count="3"><button type="button" class="{{ao.cls}}" aria-pressed="{{ao.on}}" onClick="{{ao.pick}}">{{ao.label}}</button></sc-for></div>
+</sc-if>
 <label class="lbl" for="{{st.noteId}}" style="margin: 0">Note</label>
 <textarea id="{{st.noteId}}" class="inp" rows="3" value="{{st.note}}" onChange="{{st.onNote}}" placeholder="What happened, what's left to do"></textarea>
 <label class="btn" style="align-self: flex-start">Add photo<input type="file" accept="image/*" capture="environment" onChange="{{st.onPhoto}}" style="position: absolute; width: 1px; height: 1px; opacity: 0"></label>
@@ -209,8 +282,7 @@ input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px soli
 <label for="pq" class="lbl">Having a problem on site?</label>
 <input id="pq" type="search" class="inp" value="{{pq}}" onChange="{{onPq}}" placeholder="e.g. door sagging, wall not level" autocomplete="off">
 <sc-if value="{{hasProblem}}" hint-placeholder-val="{{ false }}">
-<div style="margin-top: 10px; padding: 12px 14px; border: 1px solid #c9ccc4; border-radius: 10px">
-<strong style="font-size: 15px">{{problemTitle}}</strong>
+<div style="margin-top: 10px; padding: 12px 14px; border: 1px solid #c9ccc4; border-radius: 10px"><strong style="font-size: 15px">{{problemTitle}}</strong>
 <sc-for list="{{problemDocs}}" as="doc" hint-placeholder-count="3"><a class="row" href="{{doc.url}}" onClick="{{doc.view}}"><span class="{{doc.fcls}}">{{doc.fx}}</span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-weight: 600; font-size: 14px">{{doc.t}}</span><span style="font-size: 13px; color: #5a5d55">{{doc.meta}}</span></span></a></sc-for>
 </div>
 </sc-if>
@@ -224,6 +296,72 @@ input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px soli
 </sc-for>
 </aside>
 </div>
+
+<div id="deficiencies" class="panel">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 10px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px">Deficiencies</h2>
+<span style="font-size: 15px; color: #4a4d46">{{d.defSummary}}</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0">
+<sc-for list="{{d.defFilters}}" as="df" hint-placeholder-count="3"><button type="button" class="{{df.cls}}" aria-pressed="{{df.on}}" onClick="{{df.pick}}">{{df.label}}</button></sc-for>
+<button type="button" class="btn pri sm" onClick="{{toggleDefForm}}" style="margin-left: auto">{{defFormText}}</button>
+</div>
+<sc-if value="{{showDefForm}}" hint-placeholder-val="{{ false }}">
+<form onSubmit="{{addDef}}" novalidate="novalidate" style="display: flex; flex-direction: column; gap: 12px; padding: 14px; background: #f6f7f3; border-radius: 10px; margin-bottom: 10px">
+<div><label class="lbl" for="dt">What's wrong</label><input id="dt" class="{{dtCls}}" value="{{dText}}" onChange="{{onDText}}" placeholder="e.g. Scratch on glass panel"></div>
+<div><label class="lbl" for="dw">Where</label><input id="dw" class="{{dwCls}}" value="{{dWhere}}" onChange="{{onDWhere}}" placeholder="e.g. Room 204, east wall"></div>
+<sc-if value="{{d.hasCrew}}" hint-placeholder-val="{{ true }}">
+<div><span class="lbl">Who's fixing it</span><div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{dWhoOpts}}" as="ao" hint-placeholder-count="3"><button type="button" class="{{ao.cls}}" aria-pressed="{{ao.on}}" onClick="{{ao.pick}}">{{ao.label}}</button></sc-for></div></div>
+</sc-if>
+<label class="btn" style="align-self: flex-start">{{dPhotoText}}<input type="file" accept="image/*" capture="environment" onChange="{{onDPhoto}}" style="position: absolute; width: 1px; height: 1px; opacity: 0"></label>
+<sc-if value="{{dErr}}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 0; color: #b42318; font-size: 14px">Say what's wrong and where.</p></sc-if>
+<div><button type="submit" class="btn pri">Add to list</button></div>
+</form>
+</sc-if>
+<sc-if value="{{d.noDefs}}" hint-placeholder-val="{{ false }}"><p style="margin: 6px 0 0; font-size: 15px; color: #4a4d46">{{d.noDefsText}}</p></sc-if>
+<sc-for list="{{d.defs}}" as="df" hint-placeholder-count="2">
+<div class="{{df.cls}}">
+<sc-if value="{{df.hasPhoto}}" hint-placeholder-val="{{ false }}"><img class="thumb" src="{{df.photo}}" alt="Photo of this deficiency"></sc-if>
+<div style="flex: 1; min-width: 0">
+<div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap"><strong class="dtext" style="font-size: 16px">{{df.text}}</strong><span class="{{df.tagCls}}">{{df.status}}</span></div>
+<span style="display: block; font-size: 14px; color: #2b2d28; margin-top: 3px">{{df.where}}</span>
+<span style="display: block; font-size: 13px; color: #4a4d46; margin-top: 3px">{{df.meta}}</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; align-items: flex-end">
+<button type="button" class="btn sm" onClick="{{df.toggle}}">{{df.toggleText}}</button>
+<button type="button" onClick="{{df.remove}}" style="border: 0; background: none; padding: 6px 0; font: 500 13px Inter, sans-serif; color: #b42318; cursor: pointer">{{df.removeText}}</button>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{isReport}}" hint-placeholder-val="{{ false }}">
+<section style="padding: 26px max(4vw, 16px) 56px">
+<div style="max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px">
+<nav class="noprint" aria-label="Breadcrumb" style="font-size: 14px; color: #4a4d46"><a href="#">My jobs</a> › <a href="{{rp.jobHref}}">{{rp.name}}</a> › Today's report</nav>
+<div class="noprint" style="display: flex; gap: 10px; flex-wrap: wrap">
+<button type="button" class="btn pri" onClick="{{copyReport}}">{{copyText}}</button>
+<sc-if value="{{rp.hasPmEmail}}" hint-placeholder-val="{{ true }}"><a class="btn" href="{{rp.mailHref}}">Email to {{rp.pmName}}</a></sc-if>
+<button type="button" class="btn" onClick="{{printIt}}">Print or save as PDF</button>
+</div>
+<sc-if value="{{showFallback}}" hint-placeholder-val="{{ false }}"><textarea class="inp noprint" rows="8" readonly="readonly" aria-label="Report text to copy" id="rtext" value="{{rp.text}}"></textarea></sc-if>
+<article style="border: 1px solid #dcdfd6; border-radius: 12px; padding: clamp(18px, 4vw, 36px)">
+<p style="margin: 0; font-size: 14px; color: #4a4d46">Site report · {{rp.date}}</p>
+<h1 style="margin: 6px 0 4px; font-family: 'Space Grotesk', sans-serif; font-size: clamp(28px, 4vw, 40px); line-height: 1.1">{{rp.name}}</h1>
+<p style="margin: 0; font-size: 15px; color: #2b2d28">{{rp.meta}}</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 20px 0">
+<sc-for list="{{rp.figs}}" as="fg" hint-placeholder-count="4"><div style="padding: 12px; background: #f6f7f3; border-radius: 10px"><strong style="display: block; font: 700 28px/1 'Space Grotesk', sans-serif">{{fg.n}}</strong><span style="font-size: 14px; color: #2b2d28">{{fg.label}}</span></div></sc-for>
+</div>
+<sc-for list="{{rp.sections}}" as="sec" hint-placeholder-count="4">
+<h2 style="margin: 22px 0 6px; font-size: 18px; border-bottom: 2px solid #121212; padding-bottom: 6px">{{sec.title}}</h2>
+<sc-if value="{{sec.empty}}" hint-placeholder-val="{{ false }}"><p style="margin: 6px 0; font-size: 15px; color: #4a4d46">{{sec.emptyText}}</p></sc-if>
+<sc-for list="{{sec.items}}" as="it" hint-placeholder-count="2"><div style="padding: 8px 0; border-bottom: 1px solid #e6e8e1"><strong style="display: block; font-size: 15px">{{it.title}}</strong><sc-if value="{{it.hasSub}}" hint-placeholder-val="{{ true }}"><span style="display: block; font-size: 14px; color: #2b2d28; white-space: pre-wrap">{{it.sub}}</span></sc-if></div></sc-for>
+<sc-if value="{{sec.hasPhotos}}" hint-placeholder-val="{{ false }}"><div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px"><sc-for list="{{sec.photos}}" as="ph" hint-placeholder-count="2"><img class="thumb" style="width: 120px; height: 120px" src="{{ph.src}}" alt="Site photo from today"></sc-for></div></sc-if>
+</sc-for>
+</article>
 </div>
 </section>
 </sc-if>
@@ -231,37 +369,49 @@ input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px soli
 </template>
 <div id="app"></div>
 <script src="dc-lite.js"></script>
-<script type="text/x-dc" id="logic" data-props='{"$preview":{"width":1280,"height":2000}}'>
+<script type="text/x-dc" id="logic" data-props='{"$preview":{"width":1280,"height":2400}}'>
 class Component extends DCLogic {
-  state = { docs: null, jobs: [], route: '', f: null, tried: false, showScan: false, showOffline: false, confirmDel: false, open: {}, pq: '', packOpen: {} };
+  state = { docs: null, jobs: [], route: '', f: null, tried: false, showScan: false, showOffline: false, showShare: false, confirmDel: false, open: {}, pq: '', packOpen: {}, view: 'list', defFilter: 'open', showDefForm: false, df: { text: '', where: '', who: '', photo: '' }, dTried: false, confirmDef: '', copied: false, showFallback: false };
   PRODS = [
     ['w-solid', 'Walls', 'Solid walls', 'Solid walls'], ['w-glass', 'Walls', 'Glass walls', 'Glass walls'], ['w-other', 'Walls', 'Other wall types', 'Leaf, seismic and other walls'], ['w-comp', 'Walls', 'Components', 'Wall components'], ['w-tech', 'Walls', 'Add-ons & tech', 'Wall add-ons and tech'],
     ['d-slide', 'Doors', 'Sliding (barn)', 'Sliding (barn) doors'], ['d-pivot', 'Doors', 'Pivot', 'Pivot doors'], ['d-swing', 'Doors', 'Swing (butt hinge)', 'Swing doors'], ['d-spectra', 'Doors', 'Spectra thin-profile', 'Spectra thin-profile doors'], ['d-inspire', 'Doors', 'Inspire', 'Inspire doors'], ['d-hw', 'Doors', 'Hardware', 'Door hardware'],
     ['casework', 'Casework', '', 'Casework'], ['power', 'Power & tech', '', 'Power and tech'], ['floor', 'Floor', '', 'Floor'], ['timber', 'Timber frame', '', 'Timber frame']
   ];
   ls(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || 'null'); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
-  ymd(add) { const n = new Date(); n.setDate(n.getDate() + add); return n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0'); }
+  ymd(add) { const n = new Date(); n.setDate(n.getDate() + (add || 0)); return n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0'); }
+  now() { const n = new Date(); return this.ymd(0) + ' ' + String(n.getHours()).padStart(2, '0') + ':' + String(n.getMinutes()).padStart(2, '0'); }
+  seed() {
+    const t = this.ymd(0), y = this.ymd(-1);
+    return [
+      { id: 'ex1', v: 2, example: true, name: 'Riverside clinic fit-out, Level 2', site: 'Example: medical clinic, 14 exam rooms', start: this.ymd(-1), end: this.ymd(8), prods: ['w-glass', 'w-solid', 'd-slide', 'power'],
+        checks: { b1: true, b2: true, b3: true, s1: true }, at: { b1: y + ' 08:10', b2: y + ' 08:25', b3: t + ' 07:45', s1: t + ' 09:20' }, by: { b1: 'Jordan', b2: 'Jordan', b3: 'Sam', s1: 'Sam' },
+        notes: { b1: 'Ceiling height varies 20 mm along the east corridor. Flagged to PM.', s1: 'Two cornice boxes short on delivery. PM told.' }, noteAt: { s1: t + ' 09:22' }, photos: {},
+        crew: ['Jordan', 'Sam'], assign: { 'p-w-glass': 'Jordan', 'p-d-slide': 'Sam' },
+        contacts: { pm: { name: 'Alex Martin', phone: '555-0142', email: 'alex.martin@example.com' }, rep: { name: 'Priya Shah', phone: '555-0178', email: 'priya.shah@example.com' }, site: { name: 'Clinic front desk', phone: '555-0110', email: '' } },
+        defects: [{ id: 'd1', text: 'Scratch on glass panel', where: 'Room 204, east wall', who: 'Sam', status: 'open', at: t + ' 10:05', photo: '' }, { id: 'd2', text: 'Door closer shuts too fast', where: 'Exam room 3', who: 'Jordan', status: 'fixed', at: y + ' 15:40', fixedAt: t + ' 11:30', photo: '' }] },
+      { id: 'ex2', v: 2, example: true, name: 'Northgate office refresh', site: 'Example: open office and two meeting rooms', start: this.ymd(4), end: this.ymd(10), prods: ['w-solid', 'd-spectra', 'd-hw'],
+        checks: {}, at: {}, by: {}, notes: {}, noteAt: {}, photos: {}, crew: ['Jordan'], assign: {},
+        contacts: { pm: { name: 'Alex Martin', phone: '555-0142', email: 'alex.martin@example.com' }, rep: { name: '', phone: '', email: '' }, site: { name: '', phone: '', email: '' } }, defects: [] }
+    ];
+  }
   componentDidMount() {
     let jobs = this.ls('mockup-jobs');
-    if (!jobs) {
-      jobs = [
-        { id: 'ex1', example: true, name: 'Riverside clinic fit-out, Level 2', site: 'Example: medical clinic, 14 exam rooms', start: this.ymd(2), end: this.ymd(11), prods: ['w-glass', 'w-solid', 'd-slide', 'power'], checks: { b1: true, b2: true }, notes: { b1: 'Ceiling height varies 20 mm along the east corridor. Flagged to PM.' }, photos: {} },
-        { id: 'ex2', example: true, name: 'Northgate office refresh', site: 'Example: open office and two meeting rooms', start: this.ymd(18), end: this.ymd(24), prods: ['w-solid', 'd-spectra', 'd-hw'], checks: {}, notes: {}, photos: {} }
-      ];
-      this.ls('mockup-jobs', jobs);
-    }
-    this.setState({ jobs, route: (location.hash || '').slice(1) });
-    this.onHash = () => { this.setState({ route: (location.hash || '').slice(1), tried: false, confirmDel: false, showOffline: false, pq: '', open: {}, packOpen: {}, f: null }); try { window.scrollTo(0, 0); } catch (e) {} };
+    if (!jobs) jobs = this.seed();
+    else if (jobs.some((j) => j.example && j.v !== 2)) { const ex = this.seed(); jobs = jobs.map((j) => (j.example ? ex.find((e) => e.id === j.id) || j : j)); }
+    this.ls('mockup-jobs', jobs);
+    const view = this.ls('mockup-jobs-view') || 'list';
+    this.setState({ jobs, view, route: (location.hash || '').slice(1) });
+    this.onHash = () => { this.setState({ route: (location.hash || '').slice(1), tried: false, confirmDel: false, showOffline: false, showShare: false, pq: '', open: {}, packOpen: {}, f: null, showDefForm: false, df: { text: '', where: '', who: '', photo: '' }, dTried: false, confirmDef: '', copied: false, showFallback: false }); try { window.scrollTo(0, 0); } catch (e) {} };
     window.addEventListener('hashchange', this.onHash);
     Vault.docs().then((d) => { d.forEach((o) => { o.h = (o.t + ' ' + o.d + ' ' + o.k).toLowerCase(); }); this.setState({ docs: d }); }).catch(() => this.setState({ docs: [] }));
   }
   componentWillUnmount() { window.removeEventListener('hashchange', this.onHash); }
   saveJobs(jobs) { this.ls('mockup-jobs', jobs); this.setState({ jobs }); }
   patch(id, fn) { const jobs = this.state.jobs.map((j) => (j.id === id ? fn(JSON.parse(JSON.stringify(j))) : j)); this.saveJobs(jobs); }
-  addPhoto(jobId, stepId, file) {
+  shrink(file, done) {
     if (!file) return;
     const rd = new FileReader();
-    rd.onload = () => { const im = new Image(); im.onload = () => { const s = Math.min(1, 480 / Math.max(im.width, im.height)); const c = document.createElement('canvas'); c.width = Math.round(im.width * s); c.height = Math.round(im.height * s); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); const url = c.toDataURL('image/jpeg', 0.7); this.patch(jobId, (j) => { j.photos = j.photos || {}; j.photos[stepId] = (j.photos[stepId] || []).concat(url).slice(-4); return j; }); }; im.src = rd.result; };
+    rd.onload = () => { const im = new Image(); im.onload = () => { const s = Math.min(1, 480 / Math.max(im.width, im.height)); const c = document.createElement('canvas'); c.width = Math.round(im.width * s); c.height = Math.round(im.height * s); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); done(c.toDataURL('image/jpeg', 0.7)); }; im.src = rd.result; };
     rd.readAsDataURL(file);
   }
   renderVals() {
@@ -270,8 +420,12 @@ class Component extends DCLogic {
     const P = this.PRODS;
     const byKey = Object.fromEntries(P.map((p) => [p[0], p]));
     const label = (k) => (byKey[k] ? byKey[k][3] : k);
-    const fmt = (u) => { if (!u) return ''; const [y, m, d] = u.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); };
-    const when = (j) => j.start && j.end ? fmt(j.start) + ' to ' + fmt(j.end) : j.start ? 'Starts ' + fmt(j.start) : 'No dates yet';
+    const today = this.ymd(0);
+    const pd = (u) => { const [y, m, d] = u.split('-').map(Number); return new Date(y, m - 1, d); };
+    const fmt = (u) => (u ? pd(u.slice(0, 10)).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : '');
+    const tm = (a) => (a ? (a.slice(0, 10) === today ? 'today ' : fmt(a) + ' ') + a.slice(11, 16) : '');
+    const days = (u) => Math.round((pd(u) - pd(today)) / 86400000);
+    const when = (j) => (j.start && j.end ? fmt(j.start) + ' to ' + fmt(j.end) : j.start ? 'Starts ' + fmt(j.start) : 'No dates yet');
     const ft = (f) => f === 'pdf' ? ['pdf', 'PDF'] : f === 'dwg' ? ['dwg', 'DWG'] : /^xls/.test(f) ? ['xls', 'XLS'] : /^(doc|dot)/.test(f) ? ['doc', 'DOC'] : ['x', (f || 'file').slice(0, 4).toUpperCase()];
     const touch = (i) => { try { const r = JSON.parse(localStorage.getItem('mydirtt-recent') || '[]').filter((x) => x !== i); r.unshift(i); localStorage.setItem('mydirtt-recent', JSON.stringify(r.slice(0, 8))); } catch (e) {} };
     const view = (o, extra) => { const [c, x] = ft(o.f); return Object.assign({ t: o.t, meta: o.k, fcls: 'ft ft-' + c, fx: x, url: 'doc.html?id=' + o.i, view: () => touch(o.i) }, extra || {}); };
@@ -279,73 +433,148 @@ class Component extends DCLogic {
     const packFor = (j) => { const out = []; const seen = new Set(); (j.prods || []).forEach((k) => { const p = byKey[k]; if (!p) return; docs.forEach((o) => { if (o.p === p[1] && (!p[2] || o.g === p[2]) && !seen.has(o.i) && ['Install guide', 'Tech sheet', 'Release & alert', 'Glossary', 'Drawing', 'Guide'].includes(o.k)) { seen.add(o.i); out.push([o, p[3]]); } }); }); return out; };
     const alertsOf = (pack) => pack.filter(([o]) => o.k === 'Release & alert' && /alert/i.test(o.t)).sort((a, b) => (b[0].u || '').localeCompare(a[0].u || '') || a[0].t.localeCompare(b[0].t));
     const stepsFor = (j) => [
-      ['Before you go', [['b1', 'Confirm site dimensions and conditions', [10690]], ['b2', 'Read the alerts for this job\'s products', [], 'Listed at the top of this page'], ['b3', 'Review the install guides in the job pack', []], ['b4', 'Check the drawings against the site', []]]],
+      ['Before you go', [['b1', 'Confirm site dimensions and conditions', [10690]], ['b2', 'Read the alerts for this job\'s products', [], 'Listed near the top of this page'], ['b3', 'Review the install guides in the job pack', []], ['b4', 'Check the drawings against the site', []]]],
       ['On site', [['s1', 'Check deliveries against the packing labels', [12310]]].concat((j.prods || []).map((k) => ['p-' + k, 'Install ' + label(k).toLowerCase(), [], 'Install guides for this are in the job pack'])).concat([['s9', 'Record any change orders', [10700]]])],
-      ['Close-out', [['c1', 'Log deficiencies', [10701]], ['c2', 'Walk through with the client', [10705]], ['c3', 'Get the project sign-off', [10704]], ['c4', 'Leave the care and cleaning guide', [10415]]]]
+      ['Close-out', [['c1', 'Clear the deficiency list', [], 'Use the Deficiencies list at the bottom of this page'], ['c2', 'Walk through with the client', [10705]], ['c3', 'Get the project sign-off', [10704]], ['c4', 'Leave the care and cleaning guide', [10415]]]]
     ];
-    const progressOf = (j) => { const all = stepsFor(j).flatMap((s) => s[1]); const done = all.filter((s) => j.checks && j.checks[s[0]]).length; return [done, all.length]; };
+    const allSteps = (j) => stepsFor(j).flatMap((s) => s[1]);
+    const progressOf = (j) => { const all = allSteps(j); return [all.filter((s) => j.checks && j.checks[s[0]]).length, all.length]; };
+    const openDefs = (j) => (j.defects || []).filter((x) => x.status === 'open').length;
     const certs = [{ name: 'DIRTT Certified Interior Technician', status: 'Current, renews March 2027', dot: '#16733a' }, { name: 'DIRTT Power', status: 'Current', dot: '#16733a' }, { name: 'Spectra thin-profile doors', status: 'Training needed before installing', dot: '#b5470b' }];
-    const PROBLEMS = [[['sag', 'sagging', 'droop', 'dropping'], ['sag', 'adjust', 'roller']], [['level', 'uneven', 'crooked', 'out of plumb', 'leveling'], ['level', 'leveler', 'adjust']], [['close', 'closing', 'slam', 'closer', 'swing back'], ['closer', 'soft close', 'pneumatic']], [['lock', 'locking', 'latch', 'key'], ['lock', 'latch', 'cylinder']], [['gap', 'gaps', 'draft', 'seal', 'light leak'], ['seal', 'gasket', 'trim']], [['noise', 'sound', 'rattle', 'squeak', 'acoustic'], ['acoustic', 'stc', 'seal']], [['loose', 'wobble', 'wobbly', 'shaking'], ['bracket', 'spacer', 'clip', 'connection']], [['power', 'outlet', 'electrical', 'no power', 'wiring'], ['power', 'electrical', 'wiring', 'zone box']], [['clean', 'cleaning', 'stain', 'scratch'], ['clean', 'care']], [['track', 'off track', 'stuck', 'sliding'], ['track', 'roller', 'stop']]];
+    const PROBLEMS = [[['sag', 'sagging', 'droop', 'dropping'], ['sag', 'adjust', 'roller']], [['level', 'uneven', 'crooked', 'out of plumb'], ['level', 'leveler', 'adjust']], [['close', 'closing', 'slam', 'closer', 'swing back'], ['closer', 'soft close', 'pneumatic']], [['lock', 'locking', 'latch', 'key'], ['lock', 'latch', 'cylinder']], [['gap', 'gaps', 'draft', 'seal', 'light leak'], ['seal', 'gasket', 'trim']], [['noise', 'sound', 'rattle', 'squeak', 'acoustic'], ['acoustic', 'stc', 'seal']], [['loose', 'wobble', 'wobbly', 'shaking'], ['bracket', 'spacer', 'clip', 'connection']], [['power', 'outlet', 'electrical', 'no power', 'wiring'], ['power', 'electrical', 'wiring', 'zone box']], [['clean', 'cleaning', 'stain', 'scratch'], ['clean', 'care']], [['track', 'off track', 'stuck', 'sliding'], ['track', 'roller', 'stop']]];
     const problemSearch = (q, pool) => {
       const ql = q.toLowerCase().trim(); if (ql.length < 3) return null;
       const hit = PROBLEMS.find(([phr]) => phr.some((p) => ql.includes(p)));
       const terms = hit ? hit[1] : ql.split(/\s+/).filter((t) => t.length > 2);
-      const res_ = terms.map((t) => new RegExp('\\b' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'));
+      const rx = terms.map((t) => new RegExp('\\b' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'));
       const want = /\bdoors?\b/.test(ql) ? 'Doors' : /\bwalls?\b/.test(ql) ? 'Walls' : /casework|cabinet/.test(ql) ? 'Casework' : null;
-      const rank = (o) => (res_[0].test(o.t) ? 0 : 2) + (o.k === 'Release & alert' ? 0 : o.k === 'Install guide' ? 0.5 : 1);
-      const res = pool.filter(([o]) => (!want || o.p === want) && res_.some((r) => r.test(o.h))).sort((a, b) => rank(a[0]) - rank(b[0]) || (b[0].u || '').localeCompare(a[0].u || '')).slice(0, 6);
+      const rank = (o) => (rx[0].test(o.t) ? 0 : 2) + (o.k === 'Release & alert' ? 0 : o.k === 'Install guide' ? 0.5 : 1);
+      const res = pool.filter(([o]) => (!want || o.p === want) && rx.some((r) => r.test(o.h))).sort((a, b) => rank(a[0]) - rank(b[0]) || (b[0].u || '').localeCompare(a[0].u || '')).slice(0, 6);
       return { title: res.length ? (hit ? 'These may help with that:' : 'Matching documents in this job pack:') : 'Nothing in this job pack matches. Try other words, or search all documents from the home page.', docs: res.map(([o, pl]) => view(o, { meta: o.k + ' · ' + pl })) };
     };
     const route = S.route;
     const isForm = route === 'new' || route.startsWith('edit-');
-    const isDetail = route.startsWith('job-');
-    const job = isDetail ? S.jobs.find((j) => 'job-' + j.id === route) : route.startsWith('edit-') ? S.jobs.find((j) => 'edit-' + j.id === route) : null;
-    const vals = { isList: !isForm && !(isDetail && job), isForm, isDetail: isDetail && !!job, certs, showScan: S.showScan, toggleScan: () => this.setState({ showScan: !S.showScan }), loading: !S.docs };
-    vals.jobs = S.jobs.map((j) => { const [dn, tot] = progressOf(j); const al = docs.length ? alertsOf(packFor(j)).length : 0; return { name: j.name, href: '#job-' + j.id, example: !!j.example, when: when(j), prods: (j.prods || []).map(label).join(', '), pct: tot ? Math.round((dn / tot) * 100) : 0, progress: dn + ' of ' + tot + ' steps done', hasAlerts: al > 0, alertText: al + (al === 1 ? ' alert' : ' alerts') }; });
+    const find = (pre) => (route.startsWith(pre) ? S.jobs.find((j) => pre + j.id === route) : null);
+    const job = find('job-') || find('edit-') || find('report-');
+    const isDetail = route.startsWith('job-') && !!job;
+    const isReport = route.startsWith('report-') && !!job;
+    const vals = { isList: !isForm && !isDetail && !isReport, isForm, isDetail, isReport, certs, showScan: S.showScan, toggleScan: () => this.setState({ showScan: !S.showScan }), loading: !S.docs };
+
+    const setView = (v) => () => { this.ls('mockup-jobs-view', v); this.setState({ view: v }); };
+    Object.assign(vals, { isListView: String(S.view === 'list'), isCalView: String(S.view === 'cal'), listBtn: 'chip' + (S.view === 'list' ? ' on' : ''), calBtn: 'chip' + (S.view === 'cal' ? ' on' : ''), toList: setView('list'), toCal: setView('cal'), showListView: S.view !== 'cal', showCalView: S.view === 'cal' });
+    vals.jobs = S.jobs.map((j) => { const [dn, tot] = progressOf(j); const od = openDefs(j); return { name: j.name, href: '#job-' + j.id, example: !!j.example, when: when(j), prods: (j.prods || []).map(label).join(', '), pct: tot ? Math.round((dn / tot) * 100) : 0, progress: dn + ' of ' + tot + ' steps done', defText: od ? od + ' open ' + (od === 1 ? 'deficiency' : 'deficiencies') : '' }; });
     vals.hasExamples = S.jobs.some((j) => j.example); vals.noJobs = S.jobs.length === 0;
+    const rem = [];
+    S.jobs.forEach((j) => {
+      if (!j.start) return; const ds = days(j.start); const de = j.end ? days(j.end) : ds;
+      const before = stepsFor(j)[0][1].filter((s) => !(j.checks && j.checks[s[0]])).map((s) => s[1].toLowerCase());
+      const al = docs.length ? alertsOf(packFor(j)).length : 0;
+      if (ds > 0 && ds <= 7) rem.push({ k: ds, name: j.name, href: '#job-' + j.id, color: '#8a5a00', when: ds === 1 ? 'Starts tomorrow' : 'Starts in ' + ds + ' days', todo: before.length ? 'Still to do before you go: ' + before.join('; ') + (al ? '. ' + al + ' alerts to read.' : '.') : 'Ready to go: everything before the job is ticked.' });
+      else if (ds <= 0 && de >= 0) { const [dn, tot] = progressOf(j); const od = openDefs(j); rem.push({ k: 0, name: j.name, href: '#job-' + j.id, color: '#0f4d27', when: 'On site now, day ' + (1 - ds) + ' of ' + (de - ds + 1), todo: (tot - dn) + ' steps left' + (od ? ', ' + od + ' open ' + (od === 1 ? 'deficiency' : 'deficiencies') : '') + '. Send today\'s report before you leave.' }); }
+    });
+    rem.sort((a, b) => a.k - b.k);
+    vals.reminders = rem; vals.hasReminders = rem.length > 0;
+    const t0 = pd(today); const mon = new Date(t0); mon.setDate(t0.getDate() - ((t0.getDay() + 6) % 7));
+    const dayList = Array.from({ length: 28 }, (_, i) => { const d = new Date(mon); d.setDate(mon.getDate() + i); return d; });
+    const iso = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    vals.calDays = dayList.map((d, i) => { const wk = d.getDay() === 0 || d.getDay() === 6; const isT = iso(d) === today; return { top: i === 0 || d.getDate() === 1 ? d.toLocaleDateString('en-US', { month: 'short' }) : 'MTWTFSS'[i % 7], num: d.getDate(), hstyle: 'grid-column: ' + (i + 2) + '; padding: 6px 0; text-align: center; font-size: 12px; line-height: 1.3; color: ' + (isT ? '#ffffff' : '#4a4d46') + '; background: ' + (isT ? '#121212' : wk ? '#eceee8' : 'transparent') + '; font-weight: ' + (isT ? '700' : '500') }; });
+    const dated = S.jobs.filter((j) => j.start);
+    vals.calRows = dated.map((j) => {
+      const s = Math.round((pd(j.start) - mon) / 86400000); const e = Math.round((pd(j.end || j.start) - mon) / 86400000);
+      const a = Math.max(0, s), b = Math.min(27, e); const show = b >= 0 && a <= 27 && a <= b;
+      const [dn, tot] = progressOf(j);
+      return { name: j.name, href: '#job-' + j.id, show, col: (a + 2) + ' / ' + (b + 3), color: dn === tot ? '#16733a' : days(j.start) > 0 ? '#8f928a' : '#121212', aria: j.name + ', ' + when(j),
+        cells: dayList.map((d, i) => ({ style: 'grid-row: 1; grid-column: ' + (i + 2) + '; background: ' + (iso(d) === today ? '#fff4d6' : (d.getDay() === 0 || d.getDay() === 6) ? '#f6f7f3' : 'transparent') + '; border-left: 1px solid #f0f1ec' })) };
+    });
+    vals.calRange = 'Four weeks from ' + mon.toLocaleDateString('en-US', { month: 'long', day: 'numeric' }) + '. Black bars are on now, grey bars are coming up, green bars are done';
+    const undated = S.jobs.length - dated.length; vals.hasUndated = undated > 0; vals.undatedText = undated + (undated === 1 ? ' job has' : ' jobs have') + ' no dates yet, so ' + (undated === 1 ? 'it isn\'t' : 'they aren\'t') + ' shown.';
+
     if (isForm) {
-      const f = S.f || (job ? { name: job.name, site: job.site || '', start: job.start || '', end: job.end || '', prods: (job.prods || []).slice() } : { name: '', site: '', start: this.ymd(1), end: '', prods: [] });
+      const src = route.startsWith('edit-') ? job : null;
+      const blank = { name: '', phone: '', email: '' };
+      const f = S.f || (src ? { name: src.name, site: src.site || '', start: src.start || '', end: src.end || '', prods: (src.prods || []).slice(), crew: (src.crew || []).join(', '), contacts: JSON.parse(JSON.stringify(src.contacts || { pm: blank, rep: blank, site: blank })) } : { name: '', site: '', start: this.ymd(1), end: '', prods: [], crew: '', contacts: { pm: Object.assign({}, blank), rep: Object.assign({}, blank), site: Object.assign({}, blank) } });
       const setF = (k) => (e) => this.setState({ f: Object.assign({}, f, { [k]: e.target.value }) });
+      const setC = (who, k) => (e) => { const c = JSON.parse(JSON.stringify(f.contacts)); c[who] = Object.assign({}, blank, c[who], { [k]: e.target.value }); this.setState({ f: Object.assign({}, f, { contacts: c }) }); };
       const groups = [['Walls', P.filter((p) => p[1] === 'Walls')], ['Doors', P.filter((p) => p[1] === 'Doors')], ['Other products', P.filter((p) => !['Walls', 'Doors'].includes(p[1]))]];
       const bad = !f.name.trim() || f.prods.length === 0;
+      const crewList = f.crew.split(',').map((x) => x.trim()).filter(Boolean);
       Object.assign(vals, {
-        formTitle: job ? 'Edit job' : 'Add a job', fName: f.name, fSite: f.site, fStart: f.start, fEnd: f.end,
-        onName: setF('name'), onSite: setF('site'), onStart: setF('start'), onEnd: setF('end'),
-        nameCls: 'inp' + (S.tried && !f.name.trim() ? ' bad' : ''), formErr: S.tried && bad, cancelHref: job ? '#job-' + job.id : '#',
+        formTitle: src ? 'Edit job' : 'Add a job', fName: f.name, fSite: f.site, fStart: f.start, fEnd: f.end, fCrew: f.crew,
+        onName: setF('name'), onSite: setF('site'), onStart: setF('start'), onEnd: setF('end'), onCrew: setF('crew'),
+        nameCls: 'inp' + (S.tried && !f.name.trim() ? ' bad' : ''), formErr: S.tried && bad, cancelHref: src ? '#job-' + src.id : '#',
         pickGroups: groups.map(([lab, items]) => ({ label: lab, items: items.map((p) => ({ label: p[3], on: f.prods.includes(p[0]), toggle: () => this.setState({ f: Object.assign({}, f, { prods: f.prods.includes(p[0]) ? f.prods.filter((x) => x !== p[0]) : f.prods.concat(p[0]) }) }) })) })),
-        saveJob: (e) => { e.preventDefault(); if (bad) { this.setState({ f, tried: true }); return; } if (job) { this.patch(job.id, (j) => Object.assign(j, { name: f.name.trim(), site: f.site.trim(), start: f.start, end: f.end, prods: f.prods })); location.hash = 'job-' + job.id; } else { const id = 'j' + Date.now().toString(36); this.saveJobs([{ id, name: f.name.trim(), site: f.site.trim(), start: f.start, end: f.end, prods: f.prods, checks: {}, notes: {}, photos: {} }].concat(S.jobs)); location.hash = 'job-' + id; } }
+        contactFields: [['pm', 'Project manager'], ['rep', 'DIRTT rep'], ['site', 'Site contact']].map(([k, lab]) => { const c = f.contacts[k] || blank; return { label: lab, name: c.name || '', phone: c.phone || '', email: c.email || '', idName: 'c-' + k + '-n', idPhone: 'c-' + k + '-p', idEmail: 'c-' + k + '-e', ariaName: lab + ' name', ariaPhone: lab + ' phone', ariaEmail: lab + ' email', onName: setC(k, 'name'), onPhone: setC(k, 'phone'), onEmail: setC(k, 'email') }; }),
+        saveJob: (e) => {
+          e.preventDefault(); if (bad) { this.setState({ f, tried: true }); return; }
+          const data = { name: f.name.trim(), site: f.site.trim(), start: f.start, end: f.end, prods: f.prods, crew: crewList, contacts: f.contacts };
+          if (src) { this.patch(src.id, (j) => Object.assign(j, data)); location.hash = 'job-' + src.id; }
+          else { const id = 'j' + Date.now().toString(36); this.saveJobs([Object.assign({ id, checks: {}, at: {}, by: {}, notes: {}, noteAt: {}, photos: {}, assign: {}, defects: [] }, data)].concat(S.jobs)); location.hash = 'job-' + id; }
+        }
       });
     }
-    if (isDetail && job) {
+
+    const photoList = (j, sid) => ((j.photos && j.photos[sid]) || []).map((p) => (typeof p === 'string' ? { src: p, at: '' } : p));
+    const contactsOf = (j) => [['pm', 'Project manager'], ['rep', 'DIRTT rep'], ['site', 'Site contact']].map(([k, role]) => { const c = (j.contacts || {})[k] || {}; return c.name || c.phone || c.email ? { role, name: c.name || role, phone: c.phone || '', email: c.email || '', hasPhone: !!c.phone, hasEmail: !!c.email, tel: 'tel:' + (c.phone || '').replace(/[^\d+]/g, ''), mail: 'mailto:' + (c.email || '') } : null; }).filter(Boolean);
+    if (isDetail) {
       const pack = packFor(job);
       const alerts = alertsOf(pack);
       const [dn, tot] = progressOf(job);
+      const crew = job.crew || [];
       const GROUPS = [['Install guides', ['Install guide']], ['Alerts and updates', ['Release & alert']], ['Tech sheets, guides and glossaries', ['Tech sheet', 'Guide', 'Glossary']], ['Drawings', ['Drawing']]];
       const prob = problemSearch(S.pq, pack);
+      const defs = job.defects || [];
+      const nOpen = defs.filter((x) => x.status === 'open').length, nFixed = defs.length - nOpen;
+      const shown = defs.filter((x) => S.defFilter === 'all' || x.status === S.defFilter).sort((a, b) => (b.at || '').localeCompare(a.at || ''));
+      const dfState = S.df;
+      const dBad = !dfState.text.trim() || !dfState.where.trim();
       Object.assign(vals, {
         pq: S.pq, onPq: (e) => this.setState({ pq: e.target.value }), hasProblem: !!prob, problemTitle: prob ? prob.title : '', problemDocs: prob ? prob.docs : [],
         showOffline: S.showOffline, toggleOffline: () => this.setState({ showOffline: !S.showOffline }),
-        delCls: 'btn warn', delText: S.confirmDel ? 'Tap again to delete' : 'Delete job',
+        showShare: S.showShare, toggleShare: () => this.setState({ showShare: !S.showShare }),
+        delText: S.confirmDel ? 'Tap again to delete' : 'Delete job',
         del: () => { if (!S.confirmDel) { this.setState({ confirmDel: true }); return; } this.saveJobs(S.jobs.filter((j) => j.id !== job.id)); location.hash = ''; },
+        showDefForm: S.showDefForm, defFormText: S.showDefForm ? 'Close' : 'Add a deficiency', toggleDefForm: () => this.setState({ showDefForm: !S.showDefForm, dTried: false }),
+        dText: dfState.text, dWhere: dfState.where, onDText: (e) => this.setState({ df: Object.assign({}, dfState, { text: e.target.value }) }), onDWhere: (e) => this.setState({ df: Object.assign({}, dfState, { where: e.target.value }) }),
+        dtCls: 'inp' + (S.dTried && !dfState.text.trim() ? ' bad' : ''), dwCls: 'inp' + (S.dTried && !dfState.where.trim() ? ' bad' : ''), dErr: S.dTried && dBad,
+        dWhoOpts: ['Nobody yet'].concat(crew).map((c) => { const v = c === 'Nobody yet' ? '' : c; return { label: c, on: String(dfState.who === v), cls: 'chip' + (dfState.who === v ? ' on' : ''), pick: () => this.setState({ df: Object.assign({}, dfState, { who: v }) }) }; }),
+        dPhotoText: dfState.photo ? 'Photo added' : 'Add photo', onDPhoto: (e) => this.shrink(e.target.files && e.target.files[0], (u) => this.setState({ df: Object.assign({}, this.state.df, { photo: u }) })),
+        addDef: (e) => { e.preventDefault(); if (dBad) { this.setState({ dTried: true }); return; } const item = { id: 'd' + Date.now().toString(36), text: dfState.text.trim(), where: dfState.where.trim(), who: dfState.who, status: 'open', at: this.now(), photo: dfState.photo }; this.patch(job.id, (j) => { j.defects = [item].concat(j.defects || []); return j; }); this.setState({ df: { text: '', where: '', who: '', photo: '' }, dTried: false, showDefForm: false, defFilter: 'open' }); },
         d: {
-          name: job.name, meta: [job.site, when(job)].filter(Boolean).join(' · '), prods: (job.prods || []).map(label).join(', '), editHref: '#edit-' + job.id,
+          name: job.name, meta: [job.site, when(job)].filter(Boolean).join(' · '), prods: (job.prods || []).map(label).join(', '), editHref: '#edit-' + job.id, reportHref: '#report-' + job.id,
           pct: tot ? Math.round((dn / tot) * 100) : 0, progress: dn + ' of ' + tot + ' done', packCount: pack.length,
           packText: S.docs ? pack.length + ' documents for the products on this job.' : '',
           needsTraining: (job.prods || []).includes('d-spectra'),
+          contacts: contactsOf(job), noContacts: contactsOf(job).length === 0,
+          crew: crew.map((c) => { const n = allSteps(job).filter((s) => (job.assign || {})[s[0]] === c).length; return { name: c, count: n ? n + (n === 1 ? ' step' : ' steps') : '' }; }), noCrew: crew.length === 0, hasCrew: crew.length > 0,
           hasAlerts: alerts.length > 0, alerts: alerts.slice(0, 5).map(([o, pl]) => view(o, { prod: pl })),
+          defSummary: nOpen + ' open · ' + nFixed + ' fixed',
+          defFilters: [['open', 'Open (' + nOpen + ')'], ['fixed', 'Fixed (' + nFixed + ')'], ['all', 'All (' + defs.length + ')']].map(([k, lab]) => ({ label: lab, on: String(S.defFilter === k), cls: 'chip' + (S.defFilter === k ? ' on' : ''), pick: () => this.setState({ defFilter: k }) })),
+          noDefs: shown.length === 0, noDefsText: defs.length ? 'Nothing in this list.' : 'No deficiencies logged. Add one when you spot something that needs fixing.',
+          defs: shown.map((x) => ({
+            text: x.text, where: x.where, status: x.status === 'open' ? 'Open' : 'Fixed', tagCls: 'tag ' + x.status, cls: 'def' + (x.status === 'fixed' ? ' fixed' : ''),
+            meta: (x.who ? 'Fixing: ' + x.who + ' · ' : '') + 'Logged ' + tm(x.at) + (x.fixedAt ? ' · Fixed ' + tm(x.fixedAt) : ''), hasPhoto: !!x.photo, photo: x.photo || '',
+            toggleText: x.status === 'open' ? 'Mark fixed' : 'Reopen',
+            toggle: () => this.patch(job.id, (j) => { j.defects = j.defects.map((y) => (y.id === x.id ? Object.assign(y, y.status === 'open' ? { status: 'fixed', fixedAt: this.now() } : { status: 'open', fixedAt: '' }) : y)); return j; }),
+            removeText: S.confirmDef === x.id ? 'Tap again to remove' : 'Remove',
+            remove: () => { if (S.confirmDef !== x.id) { this.setState({ confirmDef: x.id }); return; } this.patch(job.id, (j) => { j.defects = j.defects.filter((y) => y.id !== x.id); return j; }); this.setState({ confirmDef: '' }); }
+          })),
           stages: stepsFor(job).map(([lab, steps]) => ({
             label: lab, count: steps.filter((s) => job.checks && job.checks[s[0]]).length + ' of ' + steps.length,
             steps: steps.map(([sid, slabel, ids, hint]) => {
-              const done = !!(job.checks && job.checks[sid]); const note = (job.notes && job.notes[sid]) || ''; const photos = (job.photos && job.photos[sid]) || []; const open = !!S.open[sid];
+              const done = !!(job.checks && job.checks[sid]); const note = (job.notes && job.notes[sid]) || ''; const photos = photoList(job, sid); const open = !!S.open[sid];
+              const who = (job.assign || {})[sid] || ''; const by = (job.by || {})[sid] || ''; const at = (job.at || {})[sid] || '';
+              const metaText = [who && !done ? 'Assigned to ' + who : '', done && (by || at) ? 'Ticked' + (by ? ' by ' + by : '') + (at ? ', ' + tm(at) : '') : ''].filter(Boolean).join(' · ');
+              const hintText = sid === 'c1' ? hint + ' (' + nOpen + ' open)' : hint;
               return {
-                id: sid, domId: 'ck-' + sid, noteId: 'note-' + sid, label: slabel, done, cls: 'step' + (done ? ' done' : ''),
-                docs: ids.map((i) => byId.get(i)).filter(Boolean).map((o) => view(o)), hasHint: !!hint, hint: hint || '',
-                note, hasNote: !!note && !open, photos: photos.map((src) => ({ src })), hasPhotos: photos.length > 0, open,
-                openText: open ? 'Done' : (note || photos.length ? 'Edit note or photos' : 'Add note or photo'),
-                toggle: () => this.patch(job.id, (j) => { j.checks = j.checks || {}; j.checks[sid] = !done; return j; }),
+                domId: 'ck-' + sid, noteId: 'note-' + sid, label: slabel, done, cls: 'step' + (done ? ' done' : ''),
+                docs: ids.map((i) => byId.get(i)).filter(Boolean).map((o) => view(o)), hasHint: !!hint, hint: hintText || '', hasMeta: !!metaText, metaText,
+                note, hasNote: !!note && !open, photos, hasPhotos: photos.length > 0, open,
+                openText: open ? 'Done' : (note || photos.length || who ? 'Edit note, photos or crew' : 'Add note, photo or crew'),
+                assignOpts: ['Nobody'].concat(crew).map((c) => { const v = c === 'Nobody' ? '' : c; return { label: c, on: String(who === v), cls: 'chip' + (who === v ? ' on' : ''), pick: () => this.patch(job.id, (j) => { j.assign = j.assign || {}; j.assign[sid] = v; return j; }) }; }),
+                toggle: () => this.patch(job.id, (j) => { j.checks = j.checks || {}; j.at = j.at || {}; j.by = j.by || {}; j.checks[sid] = !done; if (!done) { j.at[sid] = this.now(); j.by[sid] = 'You'; } else { delete j.at[sid]; delete j.by[sid]; } return j; }),
                 openIt: () => this.setState({ open: Object.assign({}, S.open, { [sid]: !open }) }),
-                onNote: (e) => { const v = e.target.value; this.patch(job.id, (j) => { j.notes = j.notes || {}; j.notes[sid] = v; return j; }); },
-                onPhoto: (e) => this.addPhoto(job.id, sid, e.target.files && e.target.files[0]),
+                onNote: (e) => { const v = e.target.value; this.patch(job.id, (j) => { j.notes = j.notes || {}; j.noteAt = j.noteAt || {}; j.notes[sid] = v; j.noteAt[sid] = this.now(); return j; }); },
+                onPhoto: (e) => this.shrink(e.target.files && e.target.files[0], (u) => this.patch(job.id, (j) => { j.photos = j.photos || {}; j.photos[sid] = photoList(j, sid).concat({ src: u, at: this.now() }).slice(-4); return j; })),
                 clearPhotos: () => this.patch(job.id, (j) => { if (j.photos) delete j.photos[sid]; return j; })
               };
             })
@@ -355,6 +584,41 @@ class Component extends DCLogic {
             const openG = !!S.packOpen[lab];
             return { label: lab, n: String(list.length), docs: (openG ? list : list.slice(0, 5)).map(([o, pl]) => view(o, { meta: o.k + ' · ' + pl })), more: list.length > 5, moreText: openG ? 'Show fewer' : 'Show all ' + list.length, toggle: () => this.setState({ packOpen: Object.assign({}, S.packOpen, { [lab]: !openG }) }) };
           }).filter((g) => g.n !== '0')
+        }
+      });
+    }
+
+    if (isReport) {
+      const isToday = (a) => !!a && a.slice(0, 10) === today;
+      const labels = Object.fromEntries(allSteps(job).map((s) => [s[0], s[1]]));
+      const doneToday = allSteps(job).filter((s) => job.checks && job.checks[s[0]] && isToday((job.at || {})[s[0]])).sort((a, b) => job.at[a[0]].localeCompare(job.at[b[0]]));
+      const notesToday = Object.keys(job.notes || {}).filter((k) => job.notes[k] && isToday((job.noteAt || {})[k]));
+      const photosToday = allSteps(job).flatMap((s) => photoList(job, s[0]).filter((p) => isToday(p.at))).concat((job.defects || []).filter((x) => x.photo && isToday(x.at)).map((x) => ({ src: x.photo })));
+      const defs = job.defects || [];
+      const loggedToday = defs.filter((x) => isToday(x.at)); const fixedToday = defs.filter((x) => x.status === 'fixed' && isToday(x.fixedAt)); const stillOpen = defs.filter((x) => x.status === 'open');
+      const next = allSteps(job).filter((s) => !(job.checks && job.checks[s[0]])).slice(0, 4);
+      const [dn, tot] = progressOf(job);
+      const pm = (job.contacts || {}).pm || {};
+      const dateLong = pd(today).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+      const sections = [
+        { title: 'Done today', items: doneToday.map((s) => ({ title: s[1], sub: (job.by[s[0]] ? job.by[s[0]] + ', ' : '') + job.at[s[0]].slice(11, 16) })), emptyText: 'No steps ticked today.' },
+        { title: 'Notes', items: notesToday.map((k) => ({ title: labels[k] || 'Note', sub: job.notes[k] })), emptyText: 'No notes added today.' },
+        { title: 'Deficiencies', items: loggedToday.map((x) => ({ title: (x.status === 'fixed' && isToday(x.fixedAt) ? 'Logged and fixed: ' : x.status === 'fixed' ? 'Logged, since fixed: ' : 'Logged: ') + x.text, sub: x.where + (x.who ? ' · ' + x.who + (x.status === 'open' ? ' fixing' : '') : '') })).concat(fixedToday.filter((x) => !isToday(x.at)).map((x) => ({ title: 'Fixed: ' + x.text, sub: x.where }))).concat(stillOpen.filter((x) => !isToday(x.at)).map((x) => ({ title: 'Still open: ' + x.text, sub: x.where }))), emptyText: 'No deficiencies.' },
+        { title: 'Next up', items: next.map((s) => ({ title: s[1], sub: (job.assign || {})[s[0]] ? 'Assigned to ' + job.assign[s[0]] : '' })), emptyText: 'Every step is ticked.' },
+        { title: 'Photos from today', items: [], emptyText: 'No photos added today.', photos: photosToday.slice(0, 12) }
+      ].map((s) => Object.assign(s, { empty: s.items.length === 0 && !(s.photos && s.photos.length), hasPhotos: !!(s.photos && s.photos.length), photos: s.photos || [], items: s.items.map((it) => Object.assign(it, { hasSub: !!it.sub })) }));
+      const lines = ['Site report: ' + job.name, dateLong, [job.site, when(job)].filter(Boolean).join(' · '), '', 'Progress: ' + dn + ' of ' + tot + ' steps done (' + doneToday.length + ' today). Deficiencies: ' + stillOpen.length + ' open, ' + fixedToday.length + ' fixed today.'];
+      sections.forEach((s) => { if (s.title === 'Photos from today') { if (photosToday.length) lines.push('', photosToday.length + ' photos taken today (see the job in myDIRTT).'); return; } lines.push('', s.title.toUpperCase()); if (!s.items.length) lines.push('- ' + s.emptyText); s.items.forEach((it) => lines.push('- ' + it.title + (it.sub ? ' (' + it.sub.replace(/\n/g, ' ') + ')' : ''))); });
+      const text = lines.join('\n');
+      Object.assign(vals, {
+        copyText: S.copied ? 'Copied' : 'Copy report', showFallback: S.showFallback,
+        copyReport: () => { try { navigator.clipboard.writeText(text).then(() => this.setState({ copied: true }), () => this.setState({ showFallback: true })); } catch (e) { this.setState({ showFallback: true }); } },
+        printIt: () => { try { window.print(); } catch (e) {} },
+        rp: {
+          name: job.name, jobHref: '#job-' + job.id, date: dateLong, meta: [job.site, when(job)].filter(Boolean).join(' · '), text,
+          hasPmEmail: !!pm.email, pmName: pm.name || 'PM', mailHref: 'mailto:' + (pm.email || '') + '?subject=' + encodeURIComponent('Site report: ' + job.name + ', ' + dateLong) + '&body=' + encodeURIComponent(text),
+          figs: [{ n: doneToday.length, label: 'steps done today' }, { n: dn + '/' + tot, label: 'steps done overall' }, { n: stillOpen.length, label: 'open deficiencies' }, { n: fixedToday.length, label: 'fixed today' }],
+          sections
         }
       });
     }

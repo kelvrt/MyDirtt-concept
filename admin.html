@@ -40,6 +40,35 @@ input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{out
 </div>
 </section>
 
+<section style="padding: 32px max(4vw, 16px) 8px">
+<div style="max-width: 1240px; margin: 0 auto">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px">Site insights</h2>
+<button type="button" onClick="{{clearStats}}" style="border: 0; background: none; padding: 8px 0; font: 600 14px Inter, sans-serif; color: #b42318; cursor: pointer">{{clearText}}</button>
+</div>
+<p style="margin: 6px 0 18px; font-size: 15px; color: #4a4d46; max-width: 70ch">What people search for and open. On the finished site this covers everyone; in this preview it counts searches and documents opened on this device.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 22px">
+<sc-for list="{{figs}}" as="fg" hint-placeholder-count="4"><div style="padding: 14px; background: #f1f2ec; border-radius: 10px"><strong style="display: block; font: 700 30px/1 'Space Grotesk', sans-serif">{{fg.n}}</strong><span style="font-size: 14px; color: #2b2d28">{{fg.label}}</span></div></sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px">
+<sc-for list="{{lists}}" as="ls" hint-placeholder-count="3">
+<div>
+<h3 style="margin: 0 0 4px; font-size: 17px; padding-bottom: 6px; border-bottom: 2px solid #121212">{{ls.title}}</h3>
+<p style="margin: 4px 0 6px; font-size: 13px; color: #4a4d46">{{ls.sub}}</p>
+<sc-if value="{{ls.empty}}" hint-placeholder-val="{{ false }}"><p style="margin: 8px 0; font-size: 15px; color: #4a4d46">{{ls.emptyText}}</p></sc-if>
+<sc-for list="{{ls.rows}}" as="rw" hint-placeholder-count="4">
+<div style="display: flex; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px solid #e6e8e1">
+<span style="flex: 1; min-width: 0; font-size: 15px; overflow-wrap: anywhere">{{rw.label}}</span>
+<span style="width: 70px; flex: none; height: 8px; background: #e6e8e1; border-radius: 99px; overflow: hidden"><span style="display: block; height: 100%; width: {{rw.pct}}%; background: {{rw.color}}"></span></span>
+<span style="width: 34px; text-align: right; font-size: 14px; font-variant-numeric: tabular-nums">{{rw.n}}</span>
+</div>
+</sc-for>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
 <section style="padding: 32px max(4vw, 16px) 56px">
 <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
 <form onSubmit="{{submit}}" novalidate="novalidate" style="flex: 999 1 520px; max-width: 680px; display: flex; flex-direction: column; gap: 18px">
@@ -110,13 +139,13 @@ input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{out
 </template>
 <div id="app"></div>
 <script src="dc-lite.js"></script>
-<script type="text/x-dc" id="logic" data-props='{"$preview":{"width":1280,"height":1300}}'>
+<script type="text/x-dc" id="logic" data-props='{"$preview":{"width":1280,"height":2000}}'>
 class Component extends DCLogic {
   today() { const n = new Date(); return n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0'); }
-  state = { t: '', d: '', f: 'pdf', u: '', p: '', k: '', g: 'General', r: [], m: [], tried: false, saved: false, added: [] };
+  state = { t: '', d: '', f: 'pdf', u: '', p: '', k: '', g: 'General', r: [], m: [], tried: false, saved: false, added: [], docs: null, stats: 0, confirmClear: false };
   load() { try { return JSON.parse(localStorage.getItem('mockup-added') || '[]'); } catch (e) { return []; } }
   save(list) { try { localStorage.setItem('mockup-added', JSON.stringify(list)); } catch (e) {} this.setState({ added: list }); }
-  componentDidMount() { this.setState({ u: this.today(), added: this.load() }); }
+  componentDidMount() { this.setState({ u: this.today(), added: this.load() }); Vault.docs().then((d) => this.setState({ docs: d })).catch(() => this.setState({ docs: [] })); }
   renderVals() {
     const S = this.state;
     const FAMS = { 'Walls': ['General', 'Solid walls', 'Glass walls', 'Other wall types', 'Components', 'Add-ons & tech', 'Engineering reports'], 'Doors': ['General', 'Sliding (barn)', 'Pivot', 'Swing (butt hinge)', 'Spectra thin-profile', 'Inspire', 'Hardware'] };
@@ -134,7 +163,28 @@ class Component extends DCLogic {
       this.save(list);
       this.setState({ t: '', d: '', p: '', k: '', g: 'General', r: [], m: [], tried: false, saved: true });
     };
+    const rd = (k, dflt) => { try { return JSON.parse(localStorage.getItem(k) || 'null') || dflt; } catch (e) { return dflt; } };
+    const searches = rd('mockup-searches', []); const opens = rd('mockup-opens', {}); const jobs = rd('mockup-jobs', []);
+    const titles = new Map((S.docs || []).map((o) => [String(o.i), o.t]));
+    const tally = {}; searches.forEach((x) => { tally[x.q] = tally[x.q] || { n: 0, hits: x.n }; tally[x.q].n += 1; tally[x.q].hits = x.n; });
+    const top = Object.entries(tally).sort((a, b) => b[1].n - a[1].n).slice(0, 8);
+    const none = Object.entries(tally).filter(([, v]) => v.hits === 0).sort((a, b) => b[1].n - a[1].n).slice(0, 8);
+    const opened = Object.entries(opens).sort((a, b) => b[1] - a[1]).slice(0, 8);
+    const rows = (arr, getL, getN, color) => { const mx = Math.max(1, ...arr.map(getN)); return arr.map((x) => ({ label: getL(x), n: getN(x), pct: Math.round((getN(x) / mx) * 100), color })); };
+    const totalOpens = Object.values(opens).reduce((s, n) => s + n, 0);
+    const defsOpen = jobs.reduce((s, j) => s + (j.defects || []).filter((x) => x.status === 'open').length, 0);
+    const insight = {
+      figs: [{ n: searches.length, label: 'searches' }, { n: none.length, label: 'searches with no results' }, { n: totalOpens, label: 'documents opened' }, { n: jobs.length, label: 'jobs, ' + defsOpen + ' open deficiencies' }],
+      lists: [
+        { title: 'Top searches', sub: 'What people look for most.', rows: rows(top, (x) => x[0], (x) => x[1].n, '#121212'), emptyText: 'No searches yet. Try a few on the home page.' },
+        { title: 'Searches with no results', sub: 'Missing or badly named documents. Fix these first.', rows: rows(none, (x) => x[0], (x) => x[1].n, '#b42318'), emptyText: 'Every search so far found something.' },
+        { title: 'Most opened documents', sub: 'Worth keeping up to date and easy to find.', rows: rows(opened, (x) => titles.get(x[0]) || 'Document ' + x[0], (x) => x[1], '#1747b8'), emptyText: 'No documents opened yet.' }
+      ].map((l) => Object.assign(l, { empty: l.rows.length === 0 })),
+      clearText: S.confirmClear ? 'Tap again to clear' : 'Clear these numbers',
+      clearStats: () => { if (!S.confirmClear) { this.setState({ confirmClear: true }); return; } try { localStorage.removeItem('mockup-searches'); localStorage.removeItem('mockup-opens'); } catch (e) {} this.setState({ confirmClear: false, stats: S.stats + 1 }); }
+    };
     return {
+      ...insight,
       t: S.t, d: S.d, f: S.f, u: S.u, p: S.p, k: S.k, g: S.g,
       onT: f('t'), onD: f('d'), onF: f('f'), onU: f('u'), onP: (e) => this.setState({ p: e.target.value, g: 'General', saved: false }), onK: f('k'), onG: f('g'),
       tCls: bad('t'), pCls: bad('p'), kCls: bad('k'), uCls: bad('u'),
