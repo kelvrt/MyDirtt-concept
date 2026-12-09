@@ -1,4 +1,5 @@
 html,body{height:auto;min-height:100%}
+#app{overflow-wrap:break-word}
 .cbar{background:#fff4d6;color:#3d2800;font:14px/1.4 Inter,system-ui,sans-serif;padding:8px max(4vw,16px);border-bottom:1px solid #e9d9a6}
 .cbar-in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px}
 .cbar-tag{font-weight:700}

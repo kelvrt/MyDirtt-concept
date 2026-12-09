@@ -79,7 +79,7 @@ input:focus,button:focus-visible,a:focus-visible{outline:3px solid #1747b8;outli
 </sc-if>
 <nav aria-label="On this page" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px">
 <sc-for list="{{stages}}" as="item" hint-placeholder-count="5">
-<a href="#{{item.id}}" style="display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; border: 1px solid #dcdfd6; border-radius: 10px; text-decoration: none; color: #121212; min-height: 72px">
+<a href="#{{item.id}}" onClick="{{item.jump}}" style="display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; border: 1px solid #dcdfd6; border-radius: 10px; text-decoration: none; color: #121212; min-height: 72px">
 <span style="font-weight: 600; font-size: 16px">{{item.label}}</span>
 <span style="font-size: 14px; color: #4a4d46">{{item.countText}}</span>
 </a>
@@ -179,6 +179,7 @@ class Component extends DCLogic {
       const shown = open || toks.length ? list : list.slice(0, 8);
       return {
         id: 'stage-' + id, label, sub, has: list.length > 0,
+        jump: (e) => { e.preventDefault(); const el = document.getElementById('stage-' + id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); },
         countText: list.length ? list.length + (list.length === 1 ? ' document' : ' documents') : 'None here',
         docs: shown.map(view), more: list.length > 8 && !toks.length,
         moreText: open ? 'Show fewer' : 'Show all ' + list.length,
